@@ -8527,7 +8527,10 @@ div:has(> #tableVervalPD)::-webkit-scrollbar-thumb:hover {
     </h5>
     <div class="d-flex align-items-center gap-2 flex-wrap">
       <button class="btn btn-sm btn-success" onclick="brkExport()"><i class="bi bi-file-earmark-excel"></i> Export Excel</button>
+      <button class="btn btn-sm btn-outline-success" onclick="brkUnduhTemplate()"><i class="bi bi-download"></i> Template Excel</button>
+      <label class="btn btn-sm btn-primary mb-0" title="Import ceklis berkas dari Excel"><i class="bi bi-file-earmark-arrow-up"></i> Import Excel<input type="file" hidden accept=".xlsx,.xls" onchange="brkImportExcel(event)"></label>
       <button class="btn btn-sm btn-secondary" onclick="brkPrint()"><i class="bi bi-printer"></i> Cetak Ceklis</button>
+      <button class="btn btn-sm btn-success" onclick="brkBuatPesanWA()"><i class="bi bi-whatsapp"></i> Pesan WA</button>
       <button class="btn btn-sm btn-primary" onclick="loadBerkasSantri()"><i class="bi bi-arrow-clockwise"></i> Refresh</button>
     </div>
   </div>
@@ -8576,12 +8579,21 @@ div:has(> #tableVervalPD)::-webkit-scrollbar-thumb:hover {
         <div class="col-6 col-md-2"><label class="form-label small mb-1 text-muted">Status</label>
           <select class="form-select form-select-sm" id="brkFilterStatus" onchange="brkApplyFilter()">
             <option value="all">Semua</option><option value="lengkap">Lengkap</option><option value="belum">Belum lengkap</option></select></div>
-        <div class="col-8 col-md-3"><label class="form-label small mb-1 text-muted">Yang belum punya berkas</label>
+        <div class="col-6 col-md-2"><label class="form-label small mb-1 text-muted">Ketidaklengkapan</label>
+          <select class="form-select form-select-sm" id="brkKategori" onchange="brkApplyFilter()">
+            <option value="all">Semua</option><option value="tinggi">Tinggi</option><option value="sedang">Sedang</option><option value="rendah">Rendah</option><option value="lengkap">Lengkap</option></select></div>
+        <div class="col-6 col-md-2"><label class="form-label small mb-1 text-muted">Urutkan</label>
+          <select class="form-select form-select-sm" id="brkUrutan" onchange="brkApplyFilter()">
+            <option value="kelas">Kelas & nama</option><option value="prioritas">Prioritas (paling kurang dulu)</option><option value="lengkap">Paling lengkap dulu</option></select></div>
+        <div class="col-6 col-md-2"><label class="form-label small mb-1 text-muted">Yang belum punya berkas</label>
           <select class="form-select form-select-sm" id="brkFilterBerkas" onchange="brkApplyFilter()"><option value="all">Semua berkas</option></select></div>
         <div class="col-4 col-md-1"><button class="btn btn-sm btn-warning text-white w-100" onclick="brkResetFilter()" title="Reset filter"><i class="bi bi-arrow-counterclockwise"></i></button></div>
       </div>
     </div>
   </div>
+
+  <!-- Rekomendasi follow-up -->
+  <div id="brk-rekomendasi" class="row g-3 mb-3"></div>
 
   <!-- Tabel ceklis -->
   <div class="card-dashboard-premium card-gradient-white" style="background: var(--bg-card);">
@@ -11558,10 +11570,6 @@ body.sbx-collapsed .sbx-item {
         <nav id="sbxNav"></nav>
         <div id="sbxEmpty"><i class="bi bi-search"></i>Menu tidak ditemukan</div>
     </div>
-    <div class="sbx-foot">
-        <button type="button" class="sbx-item" id="sbxDark" title="Mode gelap / terang"><i class="bi bi-moon-stars-fill"></i><span class="sbx-text">Tema</span></button>
-        <button type="button" class="sbx-item sbx-logout" id="sbxLogout" title="Keluar"><i class="bi bi-box-arrow-right"></i><span class="sbx-text">Keluar</span></button>
-    </div>
 </aside>
 <div id="sbxBackdrop"></div>
 <button type="button" id="sbxHamburger" aria-label="Buka menu"><i class="bi bi-list"></i></button>
@@ -11773,8 +11781,6 @@ body.sbx-collapsed .sbx-item {
     document.getElementById('sbxCloseBtn').addEventListener('click', function () { body.classList.remove('sbx-open'); });
     document.getElementById('sbxBackdrop').addEventListener('click', function () { body.classList.remove('sbx-open'); });
     window.addEventListener('resize', function () { if (!isMobile()) body.classList.remove('sbx-open'); });
-    document.getElementById('sbxDark').addEventListener('click', function () { var b = document.getElementById('darkModeToggle'); if (b) b.click(); });
-    document.getElementById('sbxLogout').addEventListener('click', function () { var b = document.getElementById('logoutBtn'); if (b) b.click(); });
 
     try { if (localStorage.getItem('sbxCollapsed') === '1') body.classList.add('sbx-collapsed'); } catch (e) {}
 
@@ -11806,11 +11812,11 @@ body.sbx-collapsed .sbx-item {
 
     <!-- LIBRARIES -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
@@ -11830,6 +11836,7 @@ body.sbx-collapsed .sbx-item {
             endBefore, 
             limitToLast,
             getCountFromServer,
+            onSnapshot,
             where,
             serverTimestamp,
             Timestamp,
@@ -11845,6 +11852,119 @@ body.sbx-collapsed .sbx-item {
             setPersistence, 
             browserSessionPersistence 
         } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+        // ===== CACHE DATA: dibaca sekali, diperbarui otomatis oleh listener real-time =====
+        const liveDocs = {};     // collName -> array dokumen terbaru
+        const liveReady = {};    // collName -> Promise (resolve saat snapshot pertama tiba)
+        const liveUnsub = {};    // collName -> fungsi berhenti mendengarkan
+        const fotoCache = new Map(); // santriId -> dataUrl foto ('' jika tidak ada)
+
+        // ----- foto: satu pengambilan per santri, lalu dari memori -----
+        async function getFotoCached(santriId) {
+            if (!santriId) return '';
+            if (fotoCache.has(santriId)) return fotoCache.get(santriId);
+            const fotoDoc = await getDoc(doc(db, "foto_santri", santriId));
+            const f = fotoDoc.exists() ? (fotoDoc.data().foto || '') : '';
+            fotoCache.set(santriId, f);
+            return f;
+        }
+        // bentuk seperti DocumentSnapshot (exists/data) agar kode pemanggil tidak perlu diubah
+        async function getFotoDocCached(santriId) {
+            const f = await getFotoCached(santriId);
+            return { exists: () => !!f, data: () => ({ foto: f }) };
+        }
+
+        // ----- konfigurasi (logo, kop surat, background, watermark): cache localStorage, berlaku 1 jam -----
+        const KONF_TTL_MS = 60 * 60 * 1000;
+        const konfKey = (collName, docId) => `konf:${collName}/${docId}`;
+        async function getDocShimLS(collName, docId) {
+            const key = konfKey(collName, docId);
+            let data;
+            try {
+                const raw = localStorage.getItem(key);
+                if (raw) {
+                    const c = JSON.parse(raw);
+                    if (Date.now() - c.at < KONF_TTL_MS) data = c.data;
+                }
+            } catch (e) {}
+            if (data === undefined) {
+                const snap = await getDoc(doc(db, collName, docId));
+                data = snap.exists() ? snap.data() : null;
+                try { localStorage.setItem(key, JSON.stringify({ at: Date.now(), data })); } catch (e) {}
+            }
+            return { exists: () => data !== null && data !== undefined, data: () => data };
+        }
+        // tulis lewat sini agar cache lokal langsung dihapus
+        async function setKonfDoc(collName, docId, payload) {
+            await setDoc(doc(db, collName, docId), payload);
+            try { localStorage.removeItem(konfKey(collName, docId)); } catch (e) {}
+        }
+        async function delKonfDoc(collName, docId) {
+            await deleteDoc(doc(db, collName, docId));
+            try { localStorage.removeItem(konfKey(collName, docId)); } catch (e) {}
+        }
+
+        function ensureLive(collName) {
+            if (liveReady[collName]) return liveReady[collName];
+            liveReady[collName] = new Promise((resolve, reject) => {
+                let pertama = true;
+                liveUnsub[collName] = onSnapshot(collection(db, collName), (snap) => {
+                    liveDocs[collName] = snap.docs;
+                    if (pertama) { pertama = false; resolve(); }
+                }, (err) => {
+                    console.error(`Listener ${collName} gagal:`, err);
+                    delete liveReady[collName];
+                    if (liveUnsub[collName]) { try { liveUnsub[collName](); } catch (e) {} delete liveUnsub[collName]; }
+                    if (pertama) { pertama = false; reject(err); }
+                });
+            });
+            return liveReady[collName];
+        }
+
+        // ambil semua dokumen koleksi dari cache; jika listener gagal, fallback ke getDocs
+        async function getCollectionDocs(collName) {
+            try {
+                await ensureLive(collName);
+                return liveDocs[collName] || [];
+            } catch (e) {
+                console.warn(`Fallback getDocs untuk ${collName}:`, e);
+                const snap = await getDocs(collection(db, collName));
+                return snap.docs;
+            }
+        }
+
+        // Adapter: hasil cache dibungkus seperti QuerySnapshot (forEach, docs, size, empty)
+        async function getSnapCached(collName) {
+            const docs = await getCollectionDocs(collName);
+            return {
+                docs,
+                size: docs.length,
+                empty: docs.length === 0,
+                forEach(cb) { docs.forEach(cb); }
+            };
+        }
+
+        function stopLiveListeners() {
+            Object.keys(liveUnsub).forEach(k => { try { liveUnsub[k](); } catch (e) {} delete liveUnsub[k]; });
+            Object.keys(liveReady).forEach(k => delete liveReady[k]);
+            Object.keys(liveDocs).forEach(k => delete liveDocs[k]);
+            fotoCache.clear();
+        }
+
+        // filter tabel sebagai pasangan [field, nilai] (sama dengan buildFilterConstraints)
+        function buildFilterPairs() {
+            const pairs = [];
+            const daftar = [
+                ['fKls', 'kls_now'], ['fJj', 'jenjang'], ['fJk', 'jk'],
+                ['fStat', 'stat_akhir'], ['fEmis', 'ket'], ['fProgram', 'program']
+            ];
+            daftar.forEach(([id, field]) => {
+                const el = document.getElementById(id);
+                const v = el ? el.value : '';
+                if (v) pairs.push([field, v]);
+            });
+            return pairs;
+        }
 
         // ===== FIREBASE CONFIG =====
         const firebaseConfig = {
@@ -11981,7 +12101,7 @@ window.refreshMonitoringIfActive = function() {
                 updated_at: new Date().toISOString()
             };
 
-            setDoc(doc(db, "struktur_lembaga", "konfigurasi"), data)
+            setKonfDoc("struktur_lembaga", "konfigurasi", data)
                 .then(() => {
                     alert(`Tanda tangan ${jenis === 'kepala' ? 'Kepala Lembaga' : 'Staff'} berhasil dihapus!`);
                     loadStrukturLembaga();
@@ -12034,6 +12154,7 @@ window.refreshMonitoringIfActive = function() {
             } else {
                 appWrapper.classList.remove('visible');
                 logoutBtn.classList.add('d-none');
+                stopLiveListeners();
                 window.tampilkanModalLogin();
                 loginBtn.classList.remove('loading');
                 loginBtn.disabled = false;
@@ -12149,7 +12270,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         window.loadStrukturLembaga = async () => {
             try {
-                const docSnap = await getDoc(doc(db, "struktur_lembaga", "konfigurasi"));
+                const docSnap = await getDocShimLS("struktur_lembaga", "konfigurasi");
                 if (docSnap.exists()) {
                     const data = docSnap.data();
                     document.getElementById('previewKopSurat').src = data.kopSurat || '';
@@ -12190,7 +12311,7 @@ document.addEventListener('DOMContentLoaded', function() {
             };
 
             try {
-                await setDoc(doc(db, "struktur_lembaga", "konfigurasi"), data);
+                await setKonfDoc("struktur_lembaga", "konfigurasi", data);
                 alert("Data struktur berhasil disimpan!");
                 if (typeof dataStrukturGlobal !== 'undefined') {
                     dataStrukturGlobal = { ...dataStrukturGlobal, ...data };
@@ -12204,6 +12325,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         // ===== SHOW APP =====
         function showApp() {
+            window.perfMulai();
             appWrapper.classList.add('visible');
             loginModal.hide();
             logoutBtn.classList.remove('d-none');
@@ -12213,6 +12335,8 @@ document.addEventListener('DOMContentLoaded', function() {
             loadLogoLogin();
             populateKTSSelect();
             loadFilterPanelState();
+            // dashboard yang sudah terbuka sebelum login perlu dirender ulang setelah data siap
+            if (document.body.classList.contains('on-dashboard')) renderDashboard();
         }
 
         // ===== FILTER PANEL TOGGLE =====
@@ -12302,18 +12426,36 @@ if (hideTabs.includes(activeTab)) {
 
 
 // ===== SWITCH SUB-TAB DATA SANTRI =====
+// ===== SPINNER DI DALAM TABEL SAAT PINDAH SUB-TAB =====
+// baris spinner langsung di tbody, lalu diganti oleh data ketika selesai dimuat
+function tampilkanMemuatTabel(tbodyId) {
+    const tbody = document.getElementById(tbodyId);
+    if (!tbody) return;
+    const cols = (tbody.closest('table') && tbody.closest('table').rows[0] && tbody.closest('table').rows[0].cells.length) || 10;
+    tbody.innerHTML = `<tr class="memuat-tabel-row"><td colspan="${cols}" class="text-center py-5">
+        <div class="spinner-border text-primary" role="status"></div>
+        <div class="small text-muted mt-2">Memuat data...</div>
+    </td></tr>`;
+}
+
 window.switchDataSubTab = function(subTab) {
     // Update currentTab agar filter/search tahu tabel mana yang aktif
+    window.subTabQuiet = true; // spinner tabel saja, tanpa overlay layar penuh
     if (subTab === 'aktif') {
         currentTab = 'tab-input';
+        tampilkanMemuatTabel('tbodySantri');
         loadDataPaging('data_santri', 'tbodySantri', 0, currentPage['tbodySantri'] || 1);
     } else if (subTab === 'lulus') {
         currentTab = 'tab-lulus';
+        tampilkanMemuatTabel('tbodyLulus');
         loadDataPaging('data_santri_lulus', 'tbodyLulus', 0, currentPage['tbodyLulus'] || 1);
     } else if (subTab === 'mutasi') {
         currentTab = 'tab-mutasi';
+        tampilkanMemuatTabel('tbodyMutasi');
         loadDataPaging('data_santri_mutasi', 'tbodyMutasi', 0, currentPage['tbodyMutasi'] || 1);
     }
+
+    window.subTabQuiet = false;
 
     // Update visibility tombol bulk (Luluskan/Mutasi)
     updateBulkMoveButtonsVisibility();
@@ -12325,19 +12467,19 @@ window.switchDataSubTab = function(subTab) {
 // ===== UPDATE BADGE JUMLAH DATA DI SUB-TAB =====
 window.updateDataSubTabBadges = async function() {
     try {
-        const [snapAktif, snapLulus, snapMutasi] = await Promise.all([
-            getCountFromServer(collection(db, 'data_santri')),
-            getCountFromServer(collection(db, 'data_santri_lulus')),
-            getCountFromServer(collection(db, 'data_santri_mutasi'))
+        const [aktifArr, lulusArr, mutasiArr] = await Promise.all([
+            getCollectionDocs('data_santri'),
+            getCollectionDocs('data_santri_lulus'),
+            getCollectionDocs('data_santri_mutasi')
         ]);
 
         const elAktif = document.getElementById('badge-count-aktif');
         const elLulus = document.getElementById('badge-count-lulus');
         const elMutasi = document.getElementById('badge-count-mutasi');
 
-        if (elAktif) elAktif.textContent = snapAktif.data().count;
-        if (elLulus) elLulus.textContent = snapLulus.data().count;
-        if (elMutasi) elMutasi.textContent = snapMutasi.data().count;
+        if (elAktif) elAktif.textContent = aktifArr.length;
+        if (elLulus) elLulus.textContent = lulusArr.length;
+        if (elMutasi) elMutasi.textContent = mutasiArr.length;
     } catch (e) {
         console.warn('Gagal update badge sub-tab:', e);
     }
@@ -12533,19 +12675,23 @@ window.updateDataSubTabBadges = async function() {
         }
 
         window.renderDashboard = async () => {
-            loadKTSWatermark();
+            // belum login: jangan pasang listener Firestore dulu (akan gagal karena izin)
+            if (!auth.currentUser) return;
+            // watermark KTS tidak dibutuhkan untuk dashboard: dimuat sedikit setelah tampilan awal
+            setTimeout(() => loadKTSWatermark(), 1500);
             const loader = document.getElementById('loader');
-            loader.style.display = 'flex';
+            if (!liveDocs['data_santri']) loader.style.display = 'flex';
 
             try {
-                await loadLogoLogin();
+                Promise.resolve().then(() => loadLogoLogin()).catch(e => console.warn('Logo login:', e));
 
                 const now = new Date();
                 const options = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
                 document.getElementById('dashboardDate').innerText = now.toLocaleDateString('id-ID', options);
 
-                const q = query(collection(db, "data_santri"));
-                const snapshot = await getDocs(q);
+                const santriArr = await getCollectionDocs('data_santri');
+                console.info('[dashboard] data_santri:', santriArr.length, '| Chart:', typeof Chart);
+                const snapshot = { docs: santriArr, forEach: fn => santriArr.forEach(fn) };
 
                 let stats = {
                     total: 0, L: 0, P: 0,
@@ -12600,10 +12746,12 @@ window.updateDataSubTabBadges = async function() {
                 document.getElementById('p-tahfidz').innerText = stats.prog.tahfidz;
                 document.getElementById('p-arab').innerText = stats.prog.arab;
 
-                const snapLulus = await getCountFromServer(collection(db, "data_santri_lulus"));
-                const snapMutasi = await getCountFromServer(collection(db, "data_santri_mutasi"));
-                document.getElementById('stat-lulus').innerText = snapLulus.data().count;
-                document.getElementById('stat-mutasi').innerText = snapMutasi.data().count;
+                const [lulusArr, mutasiArr] = await Promise.all([
+                    getCollectionDocs('data_santri_lulus'),
+                    getCollectionDocs('data_santri_mutasi')
+                ]);
+                document.getElementById('stat-lulus').innerText = lulusArr.length;
+                document.getElementById('stat-mutasi').innerText = mutasiArr.length;
 
                 document.getElementById('stat-emis-masuk').innerText = stats.emis.masuk;
                 document.getElementById('stat-emis-tidak').innerText = stats.emis.tidak;
@@ -12662,6 +12810,7 @@ window.updateDataSubTabBadges = async function() {
                 renderGenderPerKelas(snapshot.docs);
                 renderDashboardCharts(stats);
                 animateDashboardCounts();
+                perfCatat('dashboard siap');
 
             } catch (error) {
                 console.error("Dashboard Error:", error);
@@ -12906,6 +13055,7 @@ window.simpanFotoKeKoleksi = async (santriId, base64Foto) => {
             foto: base64Foto,
             updated_at: serverTimestamp()
         });
+        fotoCache.set(santriId, base64Foto);
         return santriId;
     } catch (error) {
         console.error("Gagal simpan foto:", error);
@@ -12918,7 +13068,7 @@ window.ambilFotoDariKoleksi = async (santriId) => {
     if (!santriId) return null;
     
     try {
-        const fotoDoc = await getDoc(doc(db, "foto_santri", santriId));
+        const fotoDoc = await getFotoDocCached(santriId);
         if (fotoDoc.exists()) {
             return fotoDoc.data().foto || null;
         }
@@ -12934,6 +13084,7 @@ window.hapusFotoDariKoleksi = async (santriId) => {
     if (!santriId) return;
     try {
         await deleteDoc(doc(db, "foto_santri", santriId));
+        fotoCache.set(santriId, '');
     } catch (error) {
         console.error("Gagal hapus foto:", error);
     }
@@ -14823,18 +14974,22 @@ window.loadDataPaging = async (collName, tbodyId, direction = 0, goToPage = null
     isLoadingPaging[tbodyId] = true;
 
     const loader = document.getElementById('loader');
-    if (!isSearch) {
+    if (!isSearch && !liveDocs[collName] && !window.subTabQuiet) {
         loader.style.display = 'flex';
     }
 
     try {
-        const collRef = collection(db, collName);
-        const constraints = buildFilterConstraints();
         const searchTerm = document.getElementById('globalSearch').value.trim().toLowerCase();
-        
-        let q = query(collRef, ...constraints);
-        const snapshot = await getDocs(q);
-        let docs = snapshot.docs;
+
+        // data diambil dari cache (listener), difilter di memori; tidak ada pembacaan ulang ke Firestore
+        let docs = (await getCollectionDocs(collName)).slice();
+        const pairs = buildFilterPairs();
+        if (pairs.length) {
+            docs = docs.filter(d => {
+                const x = d.data();
+                return pairs.every(([f, v]) => x[f] === v);
+            });
+        }
         
         if (searchTerm) {
             docs = docs.filter(doc => {
@@ -14896,36 +15051,27 @@ window.loadDataPaging = async (collName, tbodyId, direction = 0, goToPage = null
         // ============================================================
         // ===== AMBIL FOTO DARI KOLEKSI TERPISAH SECARA PARALEL =====
         // ============================================================
-        const docsNeedFoto = pageDocs.filter(docSnap => {
-            const data = docSnap.data();
-            return !data.foto || !data.foto.startsWith('data:image');
-        });
-
         const fotoMap = {};
-        if (docsNeedFoto.length > 0 && collName === 'data_santri') {
-            try {
-                const fotoPromises = docsNeedFoto.map(async (docSnap) => {
-                    try {
-                        const fotoDoc = await getDoc(doc(db, "foto_santri", docSnap.id));
-                        if (fotoDoc.exists()) {
-                            return { id: docSnap.id, foto: fotoDoc.data().foto || '' };
-                        }
-                    } catch (e) {
-                        console.warn(`Gagal load foto untuk ${docSnap.id}:`, e);
-                    }
-                    return { id: docSnap.id, foto: '' };
-                });
-
-                const fotoResults = await Promise.all(fotoPromises);
-                fotoResults.forEach(result => {
-                    if (result.foto) {
-                        fotoMap[result.id] = result.foto;
-                    }
-                });
-            } catch (e) {
-                console.error("Gagal batch load foto:", e);
-            }
+        if (collName === 'data_santri') {
+            const perluFoto = pageDocs.filter(d => {
+                const x = d.data();
+                const sudahAdaInline = x.foto && x.foto.startsWith('data:image');
+                return !sudahAdaInline && !fotoCache.has(d.id);
+            });
+            await Promise.all(perluFoto.map(async (docSnap) => {
+                try {
+                    const fotoDoc = await getFotoDocCached(docSnap.id);
+                    fotoCache.set(docSnap.id, fotoDoc.exists() ? (fotoDoc.data().foto || '') : '');
+                } catch (e) {
+                    console.warn(`Gagal load foto untuk ${docSnap.id}:`, e);
+                }
+            }));
+            pageDocs.forEach(d => {
+                const f = fotoCache.get(d.id);
+                if (f) fotoMap[d.id] = f;
+            });
         }
+
         
         // Render baris dengan foto yang sudah di-load
         pageDocs.forEach((docSnap, index) => {
@@ -15887,7 +16033,7 @@ document.getElementById('importExcel').addEventListener('change', async function
                 }
 
                 // Ambil data existing untuk cek duplikat
-                const snapshot = await getDocs(collection(db, "data_santri"));
+                const snapshot = await getSnapCached("data_santri");
                 const existingData = { nama: new Map(), nik: new Map(), nisn: new Map() };
 
                 snapshot.forEach(doc => {
@@ -19375,7 +19521,7 @@ window.exportAllFromFirestore = async (collName, fileName) => {
             return;
         }
 
-        const querySnapshot = await getDocs(collection(db, collName));
+        const querySnapshot = await getSnapCached(collName);
         const allData = [friendlyHeaders];
 
         querySnapshot.forEach((doc) => {
@@ -19537,7 +19683,7 @@ window.validateKodePos = async function(kodePosValue, fieldLabel = 'Kode Pos', f
                     reader.readAsDataURL(file);
                 });
 
-                await setDoc(doc(db, "konfigurasi", "logo_lembaga"), {
+                await setKonfDoc("konfigurasi", "logo_lembaga", {
                     logo: base64String,
                     fileName: file.name,
                     fileType: file.type,
@@ -19577,7 +19723,7 @@ window.validateKodePos = async function(kodePosValue, fieldLabel = 'Kode Pos', f
                     reader.readAsDataURL(file);
                 });
 
-                await setDoc(doc(db, "konfigurasi", "logo_login"), {
+                await setKonfDoc("konfigurasi", "logo_login", {
                     logo: base64String,
                     fileName: file.name,
                     fileType: file.type,
@@ -19603,7 +19749,7 @@ window.validateKodePos = async function(kodePosValue, fieldLabel = 'Kode Pos', f
 
         window.loadLogoLogin = async () => {
             try {
-                const logoDoc = await getDoc(doc(db, "konfigurasi", "logo_login"));
+                const logoDoc = await getDocShimLS("konfigurasi", "logo_login");
                 if (logoDoc.exists()) {
                     const logoData = logoDoc.data();
                     if (logoData.logo) {
@@ -19631,7 +19777,7 @@ window.validateKodePos = async function(kodePosValue, fieldLabel = 'Kode Pos', f
             loader.style.display = 'flex';
             
             try {
-                await deleteDoc(doc(db, "konfigurasi", "logo_login"));
+                await delKonfDoc("konfigurasi", "logo_login");
                 
                 const loginLogo = document.querySelector('.login-logo');
                 if (loginLogo) {
@@ -19734,7 +19880,7 @@ window.validateKodePos = async function(kodePosValue, fieldLabel = 'Kode Pos', f
             try {
                 const dataUrl = await compressLoginBackground(file);
 
-                await setDoc(doc(db, "konfigurasi", "login_background"), {
+                await setKonfDoc("konfigurasi", "login_background", {
                     image: dataUrl,
                     fileName: file.name,
                     updated_at: serverTimestamp()
@@ -19756,7 +19902,7 @@ window.validateKodePos = async function(kodePosValue, fieldLabel = 'Kode Pos', f
 
         window.loadLoginBackground = async () => {
             try {
-                const bgDoc = await getDoc(doc(db, "konfigurasi", "login_background"));
+                const bgDoc = await getDocShimLS("konfigurasi", "login_background");
                 const image = bgDoc.exists() ? bgDoc.data().image : null;
                 applyLoginBackground(image || null);
 
@@ -19795,7 +19941,7 @@ window.validateKodePos = async function(kodePosValue, fieldLabel = 'Kode Pos', f
             loader.style.display = 'flex';
 
             try {
-                await deleteDoc(doc(db, "konfigurasi", "login_background"));
+                await delKonfDoc("konfigurasi", "login_background");
 
                 applyLoginBackground(null);
                 const preview = document.getElementById('previewBgLogin');
@@ -19812,7 +19958,7 @@ window.validateKodePos = async function(kodePosValue, fieldLabel = 'Kode Pos', f
 
         window.loadLogoFromFirestore = async () => {
             try {
-                const logoDoc = await getDoc(doc(db, "konfigurasi", "logo_lembaga"));
+                const logoDoc = await getDocShimLS("konfigurasi", "logo_lembaga");
                 if (logoDoc.exists()) {
                     const logoData = logoDoc.data();
                     if (logoData.logo) {
@@ -20005,18 +20151,24 @@ window.handleBulkPhotoUpload = async (input) => {
         // ===== CETAK SURAT =====
         window.siapkanCetakSurat = async () => {
             const loader = document.getElementById('loader');
-            loader.style.display = 'flex';
+            const ids = ['pilihSantriSkbb', 'pilihSantriSka', 'pilihSantriMutasi'];
+            // tampilkan loader hanya jika data belum pernah dimuat (sisanya langsung dari cache)
+            if (!liveDocs['data_santri']) loader.style.display = 'flex';
 
             try {
-                const snap = await getDocs(query(collection(db, "data_santri"), orderBy("nama")));
-                const selects = ['pilihSantriSkbb', 'pilihSantriSka', 'pilihSantriMutasi'];
+                // ambil dari cache, urutkan nama seperti sebelumnya (dokumen tanpa field nama tidak ikut)
+                const docs = (await getCollectionDocs('data_santri'))
+                    .filter(d => d.data().nama !== undefined)
+                    .sort((a, b) => {
+                        const x = a.data().nama, y = b.data().nama;
+                        return x < y ? -1 : x > y ? 1 : 0;
+                    });
 
-                selects.forEach(id => {
-                    const select = document.getElementById(id);
-                    select.innerHTML = '<option value="">-- Pilih Santri --</option>';
-                });
+                // bangun opsi sekali, lalu salin ke ketiga dropdown
+                const frag = document.createDocumentFragment();
+                frag.appendChild(new Option('-- Pilih Santri --', ''));
 
-                snap.forEach((doc) => {
+                docs.forEach((doc) => {
                     const data = doc.data();
                     const vNama = data.nama || 'Tanpa Nama';
                     const vKelas = data.kls_now || data.kelas || '-';
@@ -20033,14 +20185,14 @@ window.handleBulkPhotoUpload = async (input) => {
                         tempatLahir: vTempatLahir, tanggalLahir: vTanggalLahir,
                         namaOrangTua: vNamaOrtu, namaWali: vNamaWali
                     });
+                    frag.appendChild(new Option(optionText, optionValue));
+                });
 
-                    const opt = document.createElement('option');
-                    opt.value = optionValue;
-                    opt.textContent = optionText;
-
-                    ['pilihSantriSkbb', 'pilihSantriSka', 'pilihSantriMutasi'].forEach(id => {
-                        document.getElementById(id).appendChild(opt.cloneNode(true));
-                    });
+                ids.forEach(id => {
+                    const select = document.getElementById(id);
+                    if (!select) return;
+                    select.innerHTML = '';
+                    select.appendChild(frag.cloneNode(true));
                 });
             } catch (error) {
                 alert("Gagal memuat daftar santri: " + error.message);
@@ -20838,7 +20990,7 @@ window.validateAndFixAllDates = async () => {
         let detailPerKoleksi = [];
 
         for (const collName of collections) {
-            const snapshot = await getDocs(collection(db, collName));
+            const snapshot = await getSnapCached(collName);
             const batch = writeBatch(db);
             let updated = 0;
 
@@ -20975,11 +21127,17 @@ window.toggleElementsForTab = (tabId) => {
         // ===== CETAK KTS =====
 window.populateKTSSelect = async () => {
     try {
-        const snap = await getDocs(query(collection(db, "data_santri"), orderBy("nama")));
+        // ambil dari cache, urutkan nama (dokumen tanpa field nama tidak ikut)
+        const docs = (await getCollectionDocs("data_santri"))
+            .filter(d => d.data().nama !== undefined)
+            .sort((a, b) => {
+                const x = a.data().nama, y = b.data().nama;
+                return x < y ? -1 : x > y ? 1 : 0;
+            });
         const select = document.getElementById('ktsPilihSantri');
         select.innerHTML = '<option value="all">-- Semua Santri --</option>';
         
-        snap.forEach((doc) => {
+        docs.forEach((doc) => {
             const data = doc.data();
             const nama = data.nama || 'Tanpa Nama';
             const kelas = data.kls_now || '-';
@@ -21136,7 +21294,7 @@ window.loadKTSWatermark = async () => {
     if (ktsWmLoaded) return;
     ktsWmLoaded = true;
     try {
-        const snap = await getDoc(doc(db, 'konfigurasi', 'kts_watermark'));
+        const snap = await getDocShimLS("konfigurasi", "kts_watermark");
         if (snap.exists() && snap.data().image && !ktsWmDirty) {
             const d = snap.data();
             const img = await ktsWmLoadImage(d.image);
@@ -21163,7 +21321,7 @@ async function ktsWmPersist() {
     const loader = document.getElementById('loader');
     loader.style.display = 'flex';
     try {
-        await setDoc(doc(db, 'konfigurasi', 'kts_watermark'), {
+        await setKonfDoc("konfigurasi", "kts_watermark", {
             image: ktsWatermark.image,
             w: ktsWatermark.w,
             h: ktsWatermark.h,
@@ -21262,7 +21420,7 @@ window.removeKTSWatermark = async () => {
     const loader = document.getElementById('loader');
     loader.style.display = 'flex';
     try {
-        await setDoc(doc(db, 'konfigurasi', 'kts_watermark'), { image: null, updated_at: serverTimestamp() });
+        await setKonfDoc("konfigurasi", "kts_watermark", { image: null, updated_at: serverTimestamp() });
         ktsWatermark = null;
         ktsWmDirty = false;
         document.getElementById('ktsWmFile').value = '';
@@ -21316,7 +21474,7 @@ window.updateKTSData = async () => {
                 } else {
                     // Ambil dari koleksi foto_santri
                     try {
-                        const fotoDoc = await getDoc(doc(db, "foto_santri", docSnap.id));
+                        const fotoDoc = await getFotoDocCached(docSnap.id);
                         if (fotoDoc.exists()) {
                             foto = fotoDoc.data().foto || '';
                         }
@@ -22513,7 +22671,7 @@ window.cekWajibKodeAbsenUnikPerKelas = async function(options = {}) {
     // ============================================================
     const duplikatDiServer = [];
     try {
-        const snapshot = await getDocs(collection(db, collName));
+        const snapshot = await getSnapCached(collName);
 
         // Bangun map dari data server: { "kelas||kode": { docId, nama } }
         const serverMap = {};
@@ -23989,13 +24147,25 @@ document.getElementById('modalEditData')?.addEventListener('shown.bs.modal', fun
         // ===== INIT =====
 window.loadAllData = async () => {
     createHeader();
-    await Promise.all([
+    // tidak memunculkan overlay layar penuh untuk tiap koleksi (cukup satu indikator)
+    window.subTabQuiet = true;
+    const semua = Promise.all([
         loadDataPaging("data_santri", "tbodySantri", 0, 1),
         loadDataPaging("data_santri_lulus", "tbodyLulus", 0, 1),
         loadDataPaging("data_santri_mutasi", "tbodyMutasi", 0, 1)
     ]);
+    window.subTabQuiet = false;
+    await semua;
+    perfCatat('tabel santri (aktif, lulus, mutasi) siap');
     populateKTSSelect();
-    updateDataSubTabBadges();  // ← TAMBAHKAN INI
+    updateDataSubTabBadges();
+};
+
+// ===== LOG WAKTU LOGIN (lihat di Console, tag [perf]) =====
+window.perfMulai = () => { window.__loginT0 = performance.now(); };
+window.perfCatat = (label) => {
+    if (window.__loginT0 == null) return;
+    console.info(`[perf] ${label}: ${Math.round(performance.now() - window.__loginT0)} ms`);
 };
 
 
@@ -24899,7 +25069,7 @@ document.getElementById('importUpdateExcel').addEventListener('change', async fu
                 }).join(' + ');
 
                 // ===== AMBIL DATA EXISTING DARI FIRESTORE =====
-                const snapshot = await getDocs(collection(db, "data_santri"));
+                const snapshot = await getSnapCached("data_santri");
                 const santriMap = {};
                 snapshot.forEach(doc => {
                     const d = doc.data();
@@ -25827,7 +25997,7 @@ window.loadMonitoringIdentitas = async function() {
     if (loader) loader.style.display = 'flex';
 
     try {
-        const snapshot = await getDocs(collection(db, "data_santri"));
+        const snapshot = await getSnapCached("data_santri");
         monitoringDataCache = [];
 
         snapshot.forEach(docSnap => {
@@ -26216,7 +26386,7 @@ window.bukaModalEditDariMonitoring = async function(docId) {
         } else {
             // Coba ambil dari koleksi foto_santri
             try {
-                const fotoDoc = await getDoc(doc(db, "foto_santri", docId));
+                const fotoDoc = await getFotoDocCached(docId);
                 if (fotoDoc.exists() && fotoDoc.data().foto) {
                     fotoPreview.src = fotoDoc.data().foto;
                     fotoPreview.style.display = 'block';
@@ -26537,7 +26707,7 @@ window.loadVervalPD = async function() {
 
     try {
         // 1. Load daftar santri aktif
-        const snapSantri = await getDocs(collection(db, "data_santri"));
+        const snapSantri = await getSnapCached("data_santri");
         vervalpdSantriList = [];
         snapSantri.forEach(docSnap => {
             const d = docSnap.data();
@@ -26553,7 +26723,7 @@ window.loadVervalPD = async function() {
         vervalpdSantriList.sort((a, b) => a.nama.localeCompare(b.nama));
 
         // 2. Load data vervalpd dari Firestore
-        const snapVpd = await getDocs(collection(db, "vervalpd"));
+        const snapVpd = await getSnapCached("vervalpd");
         const vpdMap = {};
         snapVpd.forEach(docSnap => {
             const data = docSnap.data();
@@ -26961,7 +27131,7 @@ window.hapusKolomVervalPD = async function(key) {
         // ============================================================
         // ✅ HAPUS FIELD DARI FIRESTORE (SEMUA DOKUMEN VERVALPD)
         // ============================================================
-        const snap = await getDocs(collection(db, "vervalpd"));
+        const snap = await getSnapCached("vervalpd");
         const CHUNK_SIZE = 400;
         const docs = snap.docs;
         let deletedCount = 0;
@@ -28157,7 +28327,7 @@ window.loadKelengkapanKolom = async function() {
     if (loader) loader.style.display = 'flex';
 
     try {
-        const snap = await getDocs(collection(db, 'data_santri'));
+        const snap = await getSnapCached('data_santri');
         kelengkapanDataCache = [];
         snap.forEach(docSnap => {
             kelengkapanDataCache.push({ docId: docSnap.id, ...docSnap.data() });
@@ -29001,13 +29171,32 @@ function brkSortKelas(a, b) {
     if (!isNaN(nb)) return 1;
     return String(a).localeCompare(String(b));
 }
+// kategori ketidaklengkapan berdasarkan jumlah berkas yang BELUM ada
+// Tinggi = kurang 4-7 | Sedang = kurang 2-3 | Rendah = kurang 1 | Lengkap = tidak kurang
+function brkKategori(s) {
+    const kurang = BRK_LIST.length - brkCount(s);
+    if (kurang <= 0) return 'lengkap';
+    if (kurang >= 4) return 'tinggi';
+    if (kurang >= 2) return 'sedang';
+    return 'rendah';
+}
+const BRK_KAT_INFO = {
+    tinggi:  { label: 'Tinggi',  badge: 'bg-danger',          aksi: 'Prioritas utama: hubungi wali santri dan jadwalkan pelengkapan berkas.' },
+    sedang:  { label: 'Sedang',  badge: 'bg-warning text-dark', aksi: 'Ingatkan wali santri untuk melengkapi berkas.' },
+    rendah:  { label: 'Rendah',  badge: 'bg-info text-dark',  aksi: 'Hampir lengkap, tinggal satu berkas lagi.' },
+    lengkap: { label: 'Lengkap', badge: 'bg-success',         aksi: 'Tidak perlu tindak lanjut.' }
+};
+function brkKatBadgeHTML(s) {
+    const i = BRK_KAT_INFO[brkKategori(s)];
+    return `<span class="brk-kat badge ${i.badge}" style="font-size:.6rem;">${i.label}</span>`;
+}
 function brkBarColor(p) { return p >= 100 ? '#2ecc71' : p >= 60 ? '#f39c12' : '#e74c3c'; }
 
 window.loadBerkasSantri = async function() {
     const loader = document.getElementById('loader');
     if (loader) loader.style.display = 'flex';
     try {
-        const snap = await getDocs(collection(db, 'data_santri'));
+        const snap = await getSnapCached('data_santri');
         brkData = [];
         snap.forEach(d => {
             const x = d.data();
@@ -29016,6 +29205,9 @@ window.loadBerkasSantri = async function() {
                 nama: x.nama || '(tanpa nama)',
                 kode_absen: x.kode_absen || '',
                 kls_now: x.kls_now || '',
+                stat_awal: x.stat_awal || '',
+                hp_ayah: x.hp_ayah || '',
+                hp_ibu: x.hp_ibu || '',
                 berkas: (x.berkas && typeof x.berkas === 'object') ? x.berkas : {}
             });
         });
@@ -29055,14 +29247,24 @@ window.brkApplyFilter = function(keepPage) {
     const st = document.getElementById('brkFilterStatus').value;
     const bk = document.getElementById('brkFilterBerkas').value;
 
+    const urut = document.getElementById('brkUrutan') ? document.getElementById('brkUrutan').value : 'kelas';
+    const kat = document.getElementById('brkKategori') ? document.getElementById('brkKategori').value : 'all';
+    const byKelasNama = (a, b) => brkSortKelas(brkKelasLabel(a), brkKelasLabel(b)) || a.nama.localeCompare(b.nama);
+    const sorter = urut === 'prioritas'
+        ? (a, b) => brkCount(a) - brkCount(b) || byKelasNama(a, b)
+        : urut === 'lengkap'
+            ? (a, b) => brkCount(b) - brkCount(a) || byKelasNama(a, b)
+            : byKelasNama;
+
     brkFiltered = brkData.filter(s => {
         if (q && !(s.nama.toLowerCase().includes(q) || String(s.kode_absen).toLowerCase().includes(q))) return false;
         if (kls && brkKelasLabel(s) !== kls) return false;
         if (st === 'lengkap' && !brkIsLengkap(s)) return false;
         if (st === 'belum' && brkIsLengkap(s)) return false;
         if (bk !== 'all' && s.berkas[bk] === true) return false;
+        if (kat !== 'all' && brkKategori(s) !== kat) return false;
         return true;
-    }).sort((a, b) => brkSortKelas(brkKelasLabel(a), brkKelasLabel(b)) || a.nama.localeCompare(b.nama));
+    }).sort(sorter);
 
     if (!keepPage) brkPage = 1;
     brkRenderTable();
@@ -29073,6 +29275,8 @@ window.brkResetFilter = function() {
     document.getElementById('brkFilterKelas').value = '';
     document.getElementById('brkFilterStatus').value = 'all';
     document.getElementById('brkFilterBerkas').value = 'all';
+    document.getElementById('brkUrutan').value = 'kelas';
+    document.getElementById('brkKategori').value = 'all';
     brkApplyFilter();
 };
 
@@ -29095,7 +29299,7 @@ function brkRowHTML(s, no) {
     ).join('');
     return `<tr id="brk-row-${s.docId}">
         <td class="text-center text-muted">${no}</td>
-        <td><div class="fw-semibold">${brkEsc(s.nama)}</div>${s.kode_absen ? `<div class="small text-muted">${brkEsc(s.kode_absen)}</div>` : ''}</td>
+        <td><div class="fw-semibold">${brkEsc(s.nama)}</div>${s.kode_absen ? `<div class="small text-muted">${brkEsc(s.kode_absen)}</div>` : ''}<div class="mt-1">${brkKatBadgeHTML(s)}</div></td>
         <td class="text-center">${brkEsc(brkKelasLabel(s))}</td>
         ${cells}
         <td class="brk-progress-cell">${brkProgressHTML(s)}</td>
@@ -29107,9 +29311,10 @@ function brkProgressHTML(s) {
     return `<div class="d-flex align-items-center gap-2"><div class="brk-bar flex-grow-1"><div style="width:${p}%;background:${brkBarColor(p)};"></div></div><span class="small fw-semibold" style="min-width:34px;">${jml}/${BRK_LIST.length}</span></div>`;
 }
 function brkActionHTML(s) {
-    return brkCount(s) === BRK_LIST.length
+    const aksi = brkCount(s) === BRK_LIST.length
         ? `<button class="btn btn-sm btn-outline-danger py-0 px-2" style="font-size:.7rem;" onclick="brkSetAll('${s.docId}',false)"><i class="bi bi-x-circle"></i> Kosongkan</button>`
         : `<button class="btn btn-sm btn-outline-success py-0 px-2" style="font-size:.7rem;" onclick="brkSetAll('${s.docId}',true)"><i class="bi bi-check-all"></i> Semua</button>`;
+    return aksi + `<button class="btn btn-sm btn-success py-0 px-2 ms-1" style="font-size:.7rem;" onclick="brkWaSantri('${s.docId}')" title="Pesan WA ke wali santri"><i class="bi bi-whatsapp"></i> WA</button>`;
 }
 
 function brkRenderTable() {
@@ -29135,6 +29340,8 @@ function brkRefreshRow(s) {
     row.querySelector('.brk-progress-cell').innerHTML = brkProgressHTML(s);
     row.querySelector('.brk-action-cell').innerHTML = brkActionHTML(s);
     row.querySelectorAll('.brk-check').forEach((cb, i) => { cb.checked = s.berkas[BRK_LIST[i].key] === true; });
+    const nb = row.querySelector('.brk-kat');
+    if (nb) nb.outerHTML = brkKatBadgeHTML(s);
 }
 
 function brkRenderSummary() {
@@ -29148,6 +29355,7 @@ function brkRenderSummary() {
     document.getElementById('brk-persen').textContent = persen + '%';
     const badge = document.getElementById('badge-count-berkas');
     if (badge) badge.textContent = n - lengkap;
+    brkRenderRekomendasi();
 
     // per jenis berkas
     document.getElementById('brk-rekap-berkas').innerHTML = BRK_LIST.map(b => {
@@ -29186,6 +29394,18 @@ function brkRenderSummary() {
 window.brkToggle = async function(docId, key, checked) {
     const s = brkData.find(x => x.docId === docId);
     if (!s) return;
+    const labelBerkas = (BRK_LIST.find(b => b.key === key) || {}).label || key;
+    const yakin = await showConfirmModal({
+        title: checked ? 'Tandai Berkas' : 'Hapus Tanda Berkas',
+        message: checked
+            ? `Tandai "${labelBerkas}" sebagai sudah ada?`
+            : `Hapus tanda "${labelBerkas}" (belum ada)?`,
+        details: `<b>${brkEsc(s.nama)}</b>${s.kode_absen ? ' · ' + brkEsc(s.kode_absen) : ''}`,
+        type: checked ? 'success' : 'danger',
+        okText: checked ? 'Ya, Tandai' : 'Ya, Hapus Tanda',
+        icon: checked ? 'bi-check-circle-fill' : 'bi-exclamation-triangle-fill'
+    });
+    if (!yakin) { brkRefreshRow(s); return; }   // kembalikan centang sesuai data
     const prev = s.berkas[key] === true;
     s.berkas[key] = checked;
     brkRefreshRow(s); brkRenderSummary();
@@ -29206,6 +29426,17 @@ window.brkToggle = async function(docId, key, checked) {
 window.brkSetAll = async function(docId, val) {
     const s = brkData.find(x => x.docId === docId);
     if (!s) return;
+    const yakin = await showConfirmModal({
+        title: val ? 'Centang Semua Berkas' : 'Kosongkan Semua Berkas',
+        message: val
+            ? `Centang semua ${BRK_LIST.length} berkas untuk santri ini?`
+            : `Kosongkan semua ${BRK_LIST.length} berkas untuk santri ini?`,
+        details: `<b>${brkEsc(s.nama)}</b>${s.kode_absen ? ' · ' + brkEsc(s.kode_absen) : ''}`,
+        type: val ? 'success' : 'danger',
+        okText: val ? 'Ya, Centang Semua' : 'Ya, Kosongkan',
+        icon: val ? 'bi-check-all' : 'bi-exclamation-triangle-fill'
+    });
+    if (!yakin) { brkRefreshRow(s); return; }
     const prev = { ...s.berkas };
     BRK_LIST.forEach(b => s.berkas[b.key] = val);
     brkRefreshRow(s); brkRenderSummary();
@@ -29218,6 +29449,549 @@ window.brkSetAll = async function(docId, val) {
         s.berkas = prev;
         brkRefreshRow(s); brkRenderSummary();
         showToast({ title: 'Gagal menyimpan', message: err.message, type: 'error' });
+    }
+};
+
+// ---- rekomendasi follow-up (kartu ringkasan) ----
+function brkRenderRekomendasi() {
+    const el = document.getElementById('brk-rekomendasi');
+    if (!el) return;
+    const hitung = { tinggi: 0, sedang: 0, rendah: 0, lengkap: 0 };
+    brkData.forEach(s => hitung[brkKategori(s)]++);
+    const kartu = ['tinggi', 'sedang', 'rendah'].map(k => {
+        const i = BRK_KAT_INFO[k];
+        const rentang = k === 'tinggi' ? '4-7 berkas kurang' : k === 'sedang' ? '2-3 berkas kurang' : '1 berkas kurang';
+        return `<div class="col-md-4">
+          <div class="card-dashboard-premium h-100 p-3" role="button" style="cursor:pointer;" onclick="brkPilihKategori('${k}')">
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="badge ${i.badge}">Ketidaklengkapan ${i.label}</span>
+              <span class="fw-bold fs-4" style="color: var(--text-primary);">${hitung[k]}</span>
+            </div>
+            <div class="small text-muted mt-2">${rentang}</div>
+            <div class="small mt-1" style="color: var(--text-primary);">${i.aksi}</div>
+          </div>
+        </div>`;
+    }).join('');
+    el.innerHTML = kartu + `<div class="col-12 small text-muted">Lengkap: <b>${hitung.lengkap}</b> santri. Klik kartu untuk menampilkan daftarnya di tabel.</div>`;
+}
+window.brkPilihKategori = function(k) {
+    document.getElementById('brkKategori').value = k;
+    brkApplyFilter();
+};
+
+// ---- pesan WA per santri ke wali ----
+function brkNomorWA(hp) {
+    let d = String(hp || '').replace(/\D/g, '');
+    if (!d) return '';
+    if (d.startsWith('0')) d = '62' + d.slice(1);
+    else if (d.startsWith('8')) d = '62' + d;
+    return d;
+}
+
+// nomor tujuan: HP ayah, jika kosong pakai HP ibu
+function brkNomorWali(s) {
+    const ayah = brkNomorWA(s.hp_ayah);
+    if (ayah) return { nomor: ayah, sumber: 'Ayah' };
+    const ibu = brkNomorWA(s.hp_ibu);
+    if (ibu) return { nomor: ibu, sumber: 'Ibu' };
+    return { nomor: '', sumber: '' };
+}
+
+function brkSusunPesanSantri(s) {
+    const total = BRK_LIST.length;
+    const jml = brkCount(s);
+    const kurang = BRK_LIST.filter(b => s.berkas[b.key] !== true);
+    const kat = brkKategori(s);
+    const pembukaKat = {
+        tinggi: 'Mohon perhatian Bapak/Ibu untuk segera melengkapi berkas tersebut. Kami tunggu kedatangannya di sekretariat.',
+        sedang: 'Mohon kiranya dapat dilengkapi pada kesempatan terdekat.',
+        rendah: 'Tinggal satu berkas lagi. Mohon kiranya dapat dilengkapi agar administrasi putra/putri Bapak/Ibu menjadi lengkap.',
+        lengkap: 'Alhamdulillah, seluruh berkas administrasi sudah lengkap.'
+    }[kat];
+
+    const bagian = [
+        `*Assalamu'alaikum Warahmatullahi Wabarakatuh.*`,
+        `Yth. Bapak/Ibu Wali Santri,`,
+        `*${s.nama}*\n_Kelas ${brkKelasLabel(s)}_`,
+        `Kami informasikan kelengkapan berkas administrasi putra/putri Bapak/Ibu per ${brkWaTanggal()}.`,
+        `*Progres berkas : ${jml}/${total} (${Math.round(jml / total * 100)}%)*`
+    ];
+    if (kurang.length) {
+        bagian.push(`*Berkas yang masih perlu dilengkapi:*\n` + kurang.map((b, i) => `${i + 1}. ${b.label}`).join('\n'));
+    }
+    bagian.push(pembukaKat);
+    bagian.push(`Terima kasih atas perhatian dan kerja sama Bapak/Ibu.`);
+    bagian.push(`*Wassalamu'alaikum Warahmatullahi Wabarakatuh.*`);
+    return bagian.join('\n\n');
+}
+
+function brkEnsureWaSantriModal() {
+    if (document.getElementById('modalWaSantri')) return;
+    document.body.insertAdjacentHTML('beforeend', `
+<div class="modal fade" id="modalWaSantri" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content" style="border-radius:16px; border:none;">
+      <div class="modal-header" style="background: linear-gradient(135deg, #1a2639, #2c3e50); color:#fff;">
+        <h5 class="modal-title"><i class="bi bi-whatsapp me-2" style="color:#25d366;"></i>Pesan WhatsApp ke Wali Santri</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" style="background: var(--bg-card);">
+        <div id="waSantriInfo" class="small mb-2"></div>
+        <textarea id="waSantriText" class="form-control" rows="16" style="font-size:.9rem;"></textarea>
+        <div class="small text-muted mt-2">Pesan bisa diedit sebelum dikirim.</div>
+      </div>
+      <div class="modal-footer" style="background: var(--bg-card);">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><i class="bi bi-x-circle me-1"></i> Tutup</button>
+        <button type="button" class="btn btn-outline-secondary" onclick="brkWaSantriReset()"><i class="bi bi-arrow-counterclockwise me-1"></i> Reset pesan</button>
+        <button type="button" class="btn btn-outline-primary" onclick="brkWaSantriSalin()"><i class="bi bi-clipboard me-1"></i> Salin</button>
+        <button type="button" class="btn btn-success" onclick="brkWaSantriKirim()"><i class="bi bi-send me-1"></i> Kirim ke WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</div>`);
+}
+
+window.brkWaSantri = function(docId) {
+    const s = brkData.find(x => x.docId === docId);
+    if (!s) return;
+    brkEnsureWaSantriModal();
+    const el = document.getElementById('modalWaSantri');
+    el.dataset.docId = docId;
+    brkWaSantriReset();
+    new bootstrap.Modal(el).show();
+};
+
+window.brkWaSantriReset = function() {
+    const docId = document.getElementById('modalWaSantri').dataset.docId;
+    const s = brkData.find(x => x.docId === docId);
+    if (!s) return;
+    document.getElementById('waSantriText').value = brkSusunPesanSantri(s);
+    const kat = BRK_KAT_INFO[brkKategori(s)];
+    const { nomor, sumber } = brkNomorWali(s);
+    document.getElementById('waSantriInfo').innerHTML =
+        `<span class="badge ${kat.badge} me-2">${kat.label}</span>` +
+        `<b>${brkEsc(s.nama)}</b> · Kelas ${brkEsc(brkKelasLabel(s))} · ${brkCount(s)}/${BRK_LIST.length} berkas · ` +
+        (nomor ? `<span class="text-success">No. WA ${sumber}: ${nomor}${sumber === 'Ibu' ? ' (HP ayah kosong)' : ''}</span>`
+               : `<span class="text-warning">No. HP ayah dan ibu kosong, pilih kontak manual saat kirim</span>`);
+};
+
+window.brkWaSantriSalin = async function() {
+    const el = document.getElementById('waSantriText');
+    try {
+        await navigator.clipboard.writeText(el.value);
+        showToast({ title: 'Disalin', message: 'Pesan sudah disalin', type: 'success' });
+    } catch (e) {
+        el.select();
+        document.execCommand('copy');
+        showToast({ title: 'Disalin', message: 'Pesan sudah disalin', type: 'success' });
+    }
+};
+
+window.brkWaSantriKirim = function() {
+    const docId = document.getElementById('modalWaSantri').dataset.docId;
+    const s = brkData.find(x => x.docId === docId);
+    const teks = document.getElementById('waSantriText').value;
+    const nomor = s ? brkNomorWali(s).nomor : '';
+    const url = (nomor ? `https://wa.me/${nomor}` : 'https://wa.me/') + '?text=' + encodeURIComponent(teks);
+    window.open(url, '_blank');
+};
+
+// ---- pesan WA: rekap kelengkapan berkas (bisa difilter & dikustom) ----
+function brkEnsureWaModal() {
+    if (document.getElementById('modalPesanWaBerkas')) return;
+    document.body.insertAdjacentHTML('beforeend', `
+<div class="modal fade" id="modalPesanWaBerkas" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-xl">
+    <div class="modal-content" style="border-radius:16px; border:none;">
+      <div class="modal-header" style="background: linear-gradient(135deg, #1a2639, #2c3e50); color:#fff;">
+        <h5 class="modal-title"><i class="bi bi-whatsapp me-2" style="color:#25d366;"></i>Pesan WhatsApp Berkas Santri</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" style="background: var(--bg-card);">
+        <div class="row g-3">
+          <div class="col-lg-5">
+            <div class="mb-3">
+              <label class="form-label fw-semibold small">Yang dikirim</label>
+              <select id="waKelompok" class="form-select form-select-sm" onchange="brkRenderWaPreview()">
+                <option value="semua" selected>Semua (sudah & belum lengkap)</option>
+                <option value="sudah">Sudah lengkap saja</option>
+                <option value="belum">Belum lengkap saja</option>
+              </select>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-6">
+                <label class="form-label fw-semibold small">Status awal</label>
+                <select id="waStatus" class="form-select form-select-sm" onchange="brkRenderWaPreview()">
+                  <option value="all" selected>Semua</option>
+                  <option value="Santri Baru">Santri Baru</option>
+                  <option value="Santri Mutasi">Santri Mutasi</option>
+                </select>
+              </div>
+              <div class="col-6">
+                <label class="form-label fw-semibold small">Kelas</label>
+                <select id="waKelas" class="form-select form-select-sm" onchange="brkRenderWaPreview()"></select>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold small">Urutan daftar</label>
+              <select id="waUrutan" class="form-select form-select-sm" onchange="brkRenderWaPreview()">
+                <option value="kelas" selected>Per kelas (rapi per kelas)</option>
+                <option value="prioritas">Prioritas: paling kurang berkas dulu</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold small">Salam pembuka</label>
+              <textarea id="waPembuka" class="form-control form-control-sm" rows="4" oninput="brkRenderWaPreview()"></textarea>
+            </div>
+            <div class="mb-1">
+              <label class="form-label fw-semibold small">Salam penutup</label>
+              <textarea id="waPenutup" class="form-control form-control-sm" rows="4" oninput="brkRenderWaPreview()"></textarea>
+            </div>
+            <div class="small text-muted">Mengubah pilihan atau salam akan menyusun ulang pesan di sebelah kanan.</div>
+          </div>
+          <div class="col-lg-7">
+            <label class="form-label fw-semibold small">Pratinjau pesan (bisa diedit)</label>
+            <textarea id="waPreview" class="form-control" rows="20" style="font-size:.88rem; font-family: ui-monospace, Menlo, Consolas, monospace;"></textarea>
+            <div class="small text-muted mt-2" id="waInfo"></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer" style="background: var(--bg-card);">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><i class="bi bi-x-circle me-1"></i> Tutup</button>
+        <button type="button" class="btn btn-outline-primary" onclick="brkSalinPesanWA()"><i class="bi bi-clipboard me-1"></i> Salin</button>
+        <button type="button" class="btn btn-success" onclick="brkKirimPesanWA()"><i class="bi bi-send me-1"></i> Kirim ke WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</div>`);
+}
+
+function brkWaTanggal() {
+    return new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+function brkWaFilter() {
+    const kel = document.getElementById('waKelompok').value;
+    const st = document.getElementById('waStatus').value;
+    const kls = document.getElementById('waKelas').value;
+    return brkData.filter(s => {
+        if (st !== 'all' && s.stat_awal !== st) return false;
+        if (kls && brkKelasLabel(s) !== kls) return false;
+        const lengkap = brkIsLengkap(s);
+        if (kel === 'sudah' && !lengkap) return false;
+        if (kel === 'belum' && lengkap) return false;
+        return true;
+    }).sort((a, b) => brkSortKelas(brkKelasLabel(a), brkKelasLabel(b)) || a.nama.localeCompare(b.nama));
+}
+
+function brkSusunPesanWA() {
+    const list = brkWaFilter();
+    const sudah = list.filter(brkIsLengkap);
+    const belum = list.filter(s => !brkIsLengkap(s));
+    const pembuka = document.getElementById('waPembuka').value.trim();
+    const penutup = document.getElementById('waPenutup').value.trim();
+    const kel = document.getElementById('waKelompok').value;
+    const st = document.getElementById('waStatus').value;
+    const kls = document.getElementById('waKelas').value;
+    const garis = '━━━━━━━━━━━━━━━━━━━━';
+
+    const kelompokLbl = { semua: 'Sudah & belum lengkap', sudah: 'Sudah lengkap', belum: 'Belum lengkap' }[kel];
+    const bagian = [];
+
+    // judul
+    bagian.push(`*📋 REKAP KELENGKAPAN BERKAS SANTRI*\n_Per ${brkWaTanggal()}_`);
+
+    // cakupan pesan
+    bagian.push(`*CAKUPAN*\n` +
+        `• Kelompok : ${kelompokLbl}\n` +
+        `• Status awal : ${st === 'all' ? 'Semua' : st}\n` +
+        `• Kelas : ${kls ? 'Kelas ' + kls : 'Semua kelas'}`);
+
+    if (!list.length) {
+        bagian.push('_Tidak ada data santri sesuai pilihan._');
+    } else {
+        // ringkasan
+        bagian.push(`*RINGKASAN*\n` +
+            `• Total santri : *${list.length}*\n` +
+            `• ✅ Sudah lengkap : *${sudah.length}*\n` +
+            `• ⏳ Belum lengkap : *${belum.length}*`);
+
+        const urutWa = document.getElementById('waUrutan').value;
+        const judulCakupan = urutWa === 'prioritas' ? 'Prioritas (paling kurang berkas dulu)' : 'Per kelas';
+        bagian[1] = bagian[1] + `\n• Urutan : ${judulCakupan}`;
+
+        if (urutWa === 'prioritas') {
+            // kelompokkan berdasarkan jumlah berkas, dari yang paling kurang
+            const level = {};
+            list.forEach(s => { const j = brkCount(s); (level[j] = level[j] || []).push(s); });
+            const total = BRK_LIST.length;
+            Object.keys(level).map(Number).sort((a, b) => a - b).forEach(j => {
+                const arr = level[j].sort((a, b) => brkSortKelas(brkKelasLabel(a), brkKelasLabel(b)) || a.nama.localeCompare(b.nama));
+                const ikon = j === total ? '✅' : j === 0 ? '🔴' : j < total - 1 ? '🟠' : '🟡';
+                const judul = j === total ? `LENGKAP ${j}/${total} BERKAS` : `${j}/${total} BERKAS`;
+                let blok = `${garis}\n*${ikon} ${judul}* _(${arr.length} santri)_\n${garis}\n`;
+                blok += arr.map((s, i) => {
+                    const kurang = BRK_LIST.filter(b => s.berkas[b.key] !== true).map(b => b.short);
+                    return `${i + 1}. ${s.nama} _(Kelas ${brkKelasLabel(s)})_` +
+                        (kurang.length ? `\n    ↳ _kurang: ${kurang.join(', ')}_` : '');
+                }).join('\n');
+                bagian.push(blok);
+            });
+        }
+
+        // rincian per kelas
+        const perKelas = {};
+        list.forEach(s => {
+            const k = brkKelasLabel(s);
+            (perKelas[k] = perKelas[k] || []).push(s);
+        });
+        const kelasKeys = Object.keys(perKelas).sort(brkSortKelas);
+
+        if (document.getElementById('waUrutan').value !== 'prioritas') kelasKeys.forEach(k => {
+            const arr = perKelas[k];
+            const sd = arr.filter(brkIsLengkap);
+            const bl = arr.filter(s => !brkIsLengkap(s));
+            let blok = `${garis}\n*KELAS ${k}* _(${arr.length} santri)_\n${garis}`;
+            if (sd.length) {
+                blok += `\n\n✅ *Sudah lengkap (${sd.length})*\n` +
+                    sd.map((s, i) => `${i + 1}. ${s.nama}`).join('\n');
+            }
+            if (bl.length) {
+                blok += `\n\n⏳ *Belum lengkap (${bl.length})*\n` +
+                    bl.map((s, i) => {
+                        const kurang = BRK_LIST.filter(b => s.berkas[b.key] !== true).map(b => b.short);
+                        return `${i + 1}. ${s.nama}\n    ↳ _kurang: ${kurang.join(', ')}_`;
+                    }).join('\n');
+            }
+            bagian.push(blok);
+        });
+
+        // rekap per kelas dalam bentuk tabel
+        if (kelasKeys.length > 1) {
+            const wK = Math.max(5, ...kelasKeys.map(k => k.length));
+            const header = `${'Kelas'.padEnd(wK)} | ${'Total'.padStart(5)} | ${'Lengkap'.padStart(7)} | ${'Belum'.padStart(5)}`;
+            const rows = kelasKeys.map(k => {
+                const arr = perKelas[k];
+                const lg = arr.filter(brkIsLengkap).length;
+                return `${k.padEnd(wK)} | ${String(arr.length).padStart(5)} | ${String(lg).padStart(7)} | ${String(arr.length - lg).padStart(5)}`;
+            });
+            bagian.push(`*REKAP PER KELAS*\n\`\`\`\n${[header, '-'.repeat(header.length), ...rows].join('\n')}\n\`\`\``);
+        }
+    }
+
+    return [pembuka, ...bagian, penutup].filter(Boolean).join('\n\n');
+}
+
+window.brkRenderWaPreview = function() {
+    const teks = brkSusunPesanWA();
+    document.getElementById('waPreview').value = teks;
+    const n = brkWaFilter().length;
+    document.getElementById('waInfo').textContent =
+        `${n} santri sesuai pilihan. Jika pesan diedit langsung, perubahan akan tertimpa saat pilihan diubah.`;
+};
+
+window.brkBuatPesanWA = function() {
+    if (!brkData.length) {
+        showToast({ title: 'Kosong', message: 'Data santri belum dimuat', type: 'warning' });
+        return;
+    }
+    brkEnsureWaModal();
+
+    // isi pilihan kelas sesuai data terbaru
+    const selKls = document.getElementById('waKelas');
+    const kelasSebelumnya = selKls.value;
+    const daftarKelas = [...new Set(brkData.map(brkKelasLabel))].sort(brkSortKelas);
+    selKls.innerHTML = '<option value="">Semua kelas</option>' +
+        daftarKelas.map(k => `<option value="${brkEsc(k)}">Kelas ${brkEsc(k)}</option>`).join('');
+    if (daftarKelas.includes(kelasSebelumnya)) selKls.value = kelasSebelumnya;
+
+    // salam default hanya saat pertama kali dibuka (agar kustomisasi tidak hilang)
+    const pembuka = document.getElementById('waPembuka');
+    if (!pembuka.value) {
+        pembuka.value = `*Assalamu'alaikum Warahmatullahi Wabarakatuh.*\n\n` +
+            `Yth. Bapak/Ibu Wali Santri,\n\n` +
+            `Berikut kami sampaikan rekapitulasi kelengkapan berkas santri sebagai berikut.`;
+    }
+    const penutup = document.getElementById('waPenutup');
+    if (!penutup.value) {
+        penutup.value = `Mohon kiranya berkas yang belum lengkap dapat segera dilengkapi. ` +
+            `Terima kasih atas kerja sama dan kepercayaan Bapak/Ibu.\n\n` +
+            `Semoga putra-putri kita senantiasa diberikan kemudahan dan keberkahan dalam menuntut ilmu.\n\n` +
+            `*Wassalamu'alaikum Warahmatullahi Wabarakatuh.*`;
+    }
+
+    brkRenderWaPreview();
+    new bootstrap.Modal(document.getElementById('modalPesanWaBerkas')).show();
+};
+
+window.brkSalinPesanWA = async function() {
+    const el = document.getElementById('waPreview');
+    if (!el.value.trim()) return;
+    try {
+        await navigator.clipboard.writeText(el.value);
+        showToast({ title: 'Disalin', message: 'Pesan sudah disalin, tempel di WhatsApp', type: 'success' });
+    } catch (e) {
+        el.select();
+        document.execCommand('copy');
+        showToast({ title: 'Disalin', message: 'Pesan sudah disalin', type: 'success' });
+    }
+};
+
+window.brkKirimPesanWA = function() {
+    const teks = document.getElementById('waPreview').value;
+    if (!teks.trim()) return;
+    window.open('https://wa.me/?text=' + encodeURIComponent(teks), '_blank');
+};
+
+// ---- template excel (berisi data saat ini + sheet petunjuk) ----
+window.brkUnduhTemplate = function() {
+    if (!brkData.length) { showToast({ title: 'Kosong', message: 'Data santri belum dimuat', type: 'warning' }); return; }
+    const urut = [...brkData].sort((a, b) => brkSortKelas(brkKelasLabel(a), brkKelasLabel(b)) || a.nama.localeCompare(b.nama));
+    const rows = urut.map(s => {
+        const row = { 'Kode Absen': s.kode_absen, 'Nama Santri': s.nama, 'Kelas': brkKelasLabel(s) };
+        BRK_LIST.forEach(b => row[b.label] = s.berkas[b.key] === true ? 'Lengkap' : 'Belum');
+        return row;
+    });
+    const wb = XLSX.utils.book_new();
+    const ws = XLSX.utils.json_to_sheet(rows);
+    ws['!cols'] = [{ wch: 14 }, { wch: 32 }, { wch: 10 }, ...BRK_LIST.map(() => ({ wch: 18 }))];
+    XLSX.utils.book_append_sheet(wb, ws, 'Ceklis Berkas');
+
+    const petunjuk = [
+        ['PETUNJUK IMPORT CEKLIS BERKAS SANTRI'],
+        [''],
+        ['1. Jangan mengubah nama kolom di baris pertama.'],
+        ['2. Isi kolom berkas dengan Lengkap atau Belum (Ada/Tidak juga diterima).'],
+        ['3. Kosongkan sel jika berkas tersebut tidak ingin diubah.'],
+        ['4. Santri dicocokkan berdasarkan Nama Santri dan Kelas. Keduanya harus sama dengan data di sistem.'],
+        ['5. Kolom Kode Absen hanya informasi dan tidak dipakai untuk pencocokan.'],
+        ['6. Setelah file diimport, sistem menampilkan pratinjau perubahan sebelum disimpan.']
+    ];
+    const wsP = XLSX.utils.aoa_to_sheet(petunjuk);
+    wsP['!cols'] = [{ wch: 95 }];
+    XLSX.utils.book_append_sheet(wb, wsP, 'Petunjuk');
+
+    XLSX.writeFile(wb, `Template_Ceklis_Berkas_${new Date().toISOString().slice(0, 10)}.xlsx`);
+};
+
+// ---- import excel ceklis berkas ----
+function brkParseNilai(v) {
+    if (v === null || v === undefined) return null;
+    if (typeof v === 'boolean') return v;
+    const t = String(v).trim().toLowerCase();
+    if (t === '') return null;                                        // kosong = tidak diubah
+    if (['lengkap', 'ada', 'ya', 'y', '1', 'true', '✓', '✔', 'x'].includes(t)) return true;
+    if (['belum', 'tidak', 'tdk', 'kosong', '0', 'false', '-', 'tidak ada', 'n'].includes(t)) return false;
+    return 'invalid';
+}
+
+window.brkImportExcel = async function(ev) {
+    const file = ev.target.files && ev.target.files[0];
+    ev.target.value = '';
+    if (!file) return;
+    if (!brkData.length) { showToast({ title: 'Kosong', message: 'Data santri belum dimuat', type: 'warning' }); return; }
+
+    const loader = document.getElementById('loader');
+    try {
+        if (loader) loader.style.display = 'flex';
+        const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+        const ws = wb.Sheets['Ceklis Berkas'] || wb.Sheets[wb.SheetNames[0]];
+        const rows = XLSX.utils.sheet_to_json(ws, { defval: '' });
+        if (!rows.length) { showToast({ title: 'Kosong', message: 'File tidak berisi data', type: 'warning' }); return; }
+
+        // kolom berkas yang ada di file (boleh label lengkap atau singkatan)
+        const headers = Object.keys(rows[0]);
+        const kolomBerkas = BRK_LIST.map(b => {
+            const h = headers.find(x => [b.label, b.short].some(n => n.toLowerCase() === x.trim().toLowerCase()));
+            return h ? { key: b.key, col: h } : null;
+        }).filter(Boolean);
+        if (!kolomBerkas.length) {
+            showToast({ title: 'Format salah', message: 'Kolom berkas tidak ditemukan. Gunakan file dari Template Excel.', type: 'error' });
+            return;
+        }
+
+        // pencocokan santri hanya memakai Nama + Kelas
+        const normKelas = k => String(k || '').trim().toLowerCase() || 'tanpa kelas';
+        const kunci = (nama, kelas) => `${String(nama).trim().toLowerCase()}|${normKelas(kelas)}`;
+        const indeks = new Map();
+        brkData.forEach(s => {
+            const k = kunci(s.nama, brkKelasLabel(s));
+            indeks.set(k, [...(indeks.get(k) || []), s]);
+        });
+
+        const updates = new Map();      // docId -> { s, berkasBaru }
+        let tidakCocok = [], nilaiInvalid = 0, barisKosong = 0, totalItem = 0;
+
+        rows.forEach(r => {
+            const nama = String(r['Nama Santri'] ?? '').trim();
+            const kelas = String(r['Kelas'] ?? '').trim();
+            if (!nama && !kelas) { barisKosong++; return; }
+
+            const kandidat = nama ? (indeks.get(kunci(nama, kelas)) || []) : [];
+            if (kandidat.length !== 1) {
+                const label = nama + (kelas ? ' (Kelas ' + kelas + ')' : '');
+                tidakCocok.push(kandidat.length > 1 ? label + ' [ganda]' : label);
+                return;
+            }
+            const s = kandidat[0];
+
+            const berkasBaru = { ...s.berkas };
+            let ada = false;
+            kolomBerkas.forEach(({ key, col }) => {
+                const nilai = brkParseNilai(r[col]);
+                if (nilai === null) return;
+                if (nilai === 'invalid') { nilaiInvalid++; return; }
+                if ((s.berkas[key] === true) !== nilai) {
+                    berkasBaru[key] = nilai;
+                    totalItem++;
+                    ada = true;
+                }
+            });
+            if (ada) updates.set(s.docId, { s, berkasBaru });
+        });
+
+        if (!updates.size) {
+            showToast({ title: 'Tidak ada perubahan', message: 'Semua data di file sudah sama dengan data saat ini', type: 'info' });
+            return;
+        }
+
+        const detail = `<b>${updates.size}</b> santri akan diperbarui (<b>${totalItem}</b> berkas)` +
+            (tidakCocok.length ? `<br><span class="text-danger">${tidakCocok.length} baris tidak ditemukan</span>` : '') +
+            (nilaiInvalid ? `<br><span class="text-warning">${nilaiInvalid} nilai tidak dikenali (dilewati)</span>` : '');
+
+        if (loader) loader.style.display = 'none'; // overlay jangan menutupi konfirmasi
+        const yakin = await showConfirmModal({
+            title: 'Import Ceklis Berkas',
+            message: 'Simpan perubahan dari file Excel ini?',
+            details: detail,
+            type: 'info',
+            okText: 'Ya, Simpan',
+            icon: 'bi-file-earmark-arrow-up'
+        });
+        if (!yakin) return;
+
+        // simpan per batch (maks 400 dokumen per batch)
+        const entries = [...updates.values()];
+        for (let i = 0; i < entries.length; i += 400) {
+            const batch = writeBatch(db);
+            entries.slice(i, i + 400).forEach(({ s, berkasBaru }) => {
+                const upd = { berkas_lengkap: BRK_LIST.every(b => berkasBaru[b.key] === true) };
+                BRK_LIST.forEach(b => upd['berkas.' + b.key] = berkasBaru[b.key] === true);
+                batch.update(doc(db, 'data_santri', s.docId), upd);
+            });
+            await batch.commit();
+        }
+
+        // perbarui tampilan tanpa menunggu pembacaan ulang
+        entries.forEach(({ s, berkasBaru }) => { s.berkas = berkasBaru; brkRefreshRow(s); });
+        brkRenderSummary();
+        brkApplyFilter(true);
+        showToast({ title: 'Berhasil', message: `${entries.length} santri diperbarui`, type: 'success' });
+    } catch (err) {
+        console.error('Import berkas gagal:', err);
+        showToast({ title: 'Gagal import', message: err.message, type: 'error' });
+    } finally {
+        if (loader) loader.style.display = 'none';
     }
 };
 
@@ -29279,5 +30053,83 @@ window.brkPrint = function() {
 };
 
     </script>
+
+<style>
+/* ===== SIDEBAR: buka/tutup halus, tanpa loncatan ===== */
+:root {
+    --sbx-dur: 0.3s;
+    --sbx-ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* lebar sidebar dan margin konten memakai durasi & easing yang sama */
+#appSidebar {
+    transition: width var(--sbx-dur) var(--sbx-ease),
+                transform var(--sbx-dur) var(--sbx-ease),
+                background-color var(--sbx-dur) var(--sbx-ease);
+}
+.app-wrapper.visible {
+    transition: margin-left var(--sbx-dur) var(--sbx-ease);
+}
+
+/* label: memudar dan menyusut, tidak langsung hilang */
+#appSidebar .sbx-text,
+#appSidebar .sbx-brand-text,
+#appSidebar .sbx-badge,
+#appSidebar .sbx-label-cap,
+#appSidebar .sbx-chev {
+    transition: opacity var(--sbx-dur) var(--sbx-ease),
+                max-width var(--sbx-dur) var(--sbx-ease),
+                margin var(--sbx-dur) var(--sbx-ease);
+    max-width: 220px;
+}
+#appSidebar .sbx-item {
+    transition: background-color var(--sbx-dur) var(--sbx-ease),
+                color var(--sbx-dur) var(--sbx-ease),
+                box-shadow var(--sbx-dur) var(--sbx-ease),
+                padding var(--sbx-dur) var(--sbx-ease),
+                gap var(--sbx-dur) var(--sbx-ease);
+}
+#appSidebar .sbx-item.active::before {
+    transition: left var(--sbx-dur) var(--sbx-ease);
+}
+
+@media (min-width: 992px) {
+    body.sbx-collapsed .sbx-brand-text,
+    body.sbx-collapsed .sbx-text,
+    body.sbx-collapsed .sbx-badge,
+    body.sbx-collapsed .sbx-label-cap,
+    body.sbx-collapsed .sbx-foot .sbx-text,
+    body.sbx-collapsed .sbx-chev {
+        display: block !important;
+        opacity: 0 !important;
+        max-width: 0 !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+        white-space: nowrap !important;
+        pointer-events: none !important;
+    }
+
+    /* ikon tetap di posisi kiri, hanya padding yang berubah, jadi tidak ada perpindahan mendadak */
+    body.sbx-collapsed .sbx-item {
+        justify-content: flex-start;
+        padding: 11px 0 11px 18px;
+        gap: 0;
+    }
+    body.sbx-collapsed .sbx-item.active::before {
+        left: -10px;
+    }
+}
+
+/* hormati pengaturan "kurangi gerakan" */
+@media (prefers-reduced-motion: reduce) {
+    #appSidebar,
+    #appSidebar *,
+    .app-wrapper.visible {
+        transition-duration: 0.01ms !important;
+    }
+}
+</style>
+
+
 </body>
 </html>
