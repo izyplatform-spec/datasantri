@@ -16,10 +16,10 @@
         --primary-color: #1a2639;
         --secondary-color: #2c3e50;
         --accent-color: #3498db;
-        --gold-color: #c9a84c;
-        --gold-dark: #a8893a;
-        --gold-light: #f0e6c8;
-        --gold-gradient: linear-gradient(135deg, #c9a84c 0%, #f0e6c8 50%, #c9a84c 100%);
+        --gold-color: #4f8cff;
+        --gold-dark: #3b6fd4;
+        --gold-light: #dbe8ff;
+        --gold-gradient: linear-gradient(135deg, #4f8cff 0%, #dbe8ff 50%, #4f8cff 100%);
         --success-color: #2ecc71;
         --warning-color: #f39c12;
         --danger-color: #e74c3c;
@@ -243,7 +243,7 @@
     }
 
     [data-theme="dark"] .card-dashboard-premium.card-gradient-gold {
-        background: linear-gradient(145deg, #a8893a 0%, #8a6f2a 100%) !important;
+        background: linear-gradient(145deg, #3b6fd4 0%, #8a6f2a 100%) !important;
     }
 
     [data-theme="dark"] .card-dashboard-premium.card-gradient-green {
@@ -324,7 +324,7 @@
 
     [data-theme="dark"] .kts-card .kts-header {
         color: #e6edf3 !important;
-        border-bottom-color: rgba(201, 168, 76, 0.2) !important;
+        border-bottom-color: rgba(79,140,255, 0.2) !important;
     }
 
     [data-theme="dark"] .kts-card .kts-nama {
@@ -344,7 +344,7 @@
     }
 
     [data-theme="dark"] .kts-card .kts-footer {
-        border-top-color: rgba(201, 168, 76, 0.1) !important;
+        border-top-color: rgba(79,140,255, 0.1) !important;
         color: #8b949e !important;
     }
 
@@ -808,7 +808,7 @@ html, body {
         gap: 20px;
         position: relative;
         overflow: hidden;
-        box-shadow: inset 0 0 80px rgba(201, 168, 76, 0.05);
+        box-shadow: inset 0 0 80px rgba(79,140,255, 0.05);
     }
 
     .kts-preview-wrapper::before {
@@ -819,11 +819,11 @@ html, body {
         right: 0;
         bottom: 0;
         background-image:
-            radial-gradient(2px 2px at 20% 30%, rgba(201, 168, 76, 0.15), transparent),
-            radial-gradient(2px 2px at 40% 70%, rgba(201, 168, 76, 0.10), transparent),
-            radial-gradient(2px 2px at 60% 20%, rgba(201, 168, 76, 0.15), transparent),
-            radial-gradient(2px 2px at 80% 80%, rgba(201, 168, 76, 0.10), transparent),
-            radial-gradient(3px 3px at 50% 50%, rgba(201, 168, 76, 0.05), transparent),
+            radial-gradient(2px 2px at 20% 30%, rgba(79,140,255, 0.15), transparent),
+            radial-gradient(2px 2px at 40% 70%, rgba(79,140,255, 0.10), transparent),
+            radial-gradient(2px 2px at 60% 20%, rgba(79,140,255, 0.15), transparent),
+            radial-gradient(2px 2px at 80% 80%, rgba(79,140,255, 0.10), transparent),
+            radial-gradient(3px 3px at 50% 50%, rgba(79,140,255, 0.05), transparent),
             radial-gradient(1px 1px at 10% 90%, rgba(255, 255, 255, 0.08), transparent),
             radial-gradient(1px 1px at 90% 10%, rgba(255, 255, 255, 0.08), transparent),
             radial-gradient(1px 1px at 30% 50%, rgba(255, 255, 255, 0.06), transparent),
@@ -846,7 +846,7 @@ html, body {
         left: -50%;
         width: 200%;
         height: 200%;
-        background: radial-gradient(ellipse at center, rgba(201, 168, 76, 0.03) 0%, transparent 70%);
+        background: radial-gradient(ellipse at center, rgba(79,140,255, 0.03) 0%, transparent 70%);
         pointer-events: none;
         animation: rotateGlow 20s linear infinite;
     }
@@ -858,7 +858,7 @@ html, body {
 
     .kts-preview-wrapper .ornament {
         position: absolute;
-        color: rgba(201, 168, 76, 0.06);
+        color: rgba(79,140,255, 0.06);
         font-size: 120px;
         font-family: 'Cormorant Garamond', serif;
         pointer-events: none;
@@ -897,10 +897,10 @@ html, body {
             0 8px 40px rgba(0,0,0,0.25),
             0 2px 10px rgba(0,0,0,0.08),
             inset 0 1px 0 rgba(255,255,255,0.9),
-            0 0 60px rgba(201, 168, 76, 0.05);
+            0 0 60px rgba(79,140,255, 0.05);
         padding: 12px 10px;
         text-align: center;
-        border: 1px solid rgba(201, 168, 76, 0.2);
+        border: 1px solid rgba(79,140,255, 0.2);
         position: relative;
         transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         flex-shrink: 0;
@@ -918,9 +918,9 @@ html, body {
         right: 0;
         bottom: 0;
         background-image:
-            radial-gradient(circle at 20% 30%, rgba(201, 168, 76, 0.03) 0%, transparent 50%),
-            radial-gradient(circle at 80% 70%, rgba(201, 168, 76, 0.03) 0%, transparent 50%),
-            radial-gradient(circle at 50% 50%, rgba(201, 168, 76, 0.02) 0%, transparent 70%);
+            radial-gradient(circle at 20% 30%, rgba(79,140,255, 0.03) 0%, transparent 50%),
+            radial-gradient(circle at 80% 70%, rgba(79,140,255, 0.03) 0%, transparent 50%),
+            radial-gradient(circle at 50% 50%, rgba(79,140,255, 0.02) 0%, transparent 70%);
         pointer-events: none;
         z-index: 0;
     }
@@ -932,7 +932,7 @@ html, body {
         transform: translate(-50%, -50%);
         font-family: 'Cormorant Garamond', serif;
         font-size: 80px;
-        color: rgba(201, 168, 76, 0.04);
+        color: rgba(79,140,255, 0.04);
         pointer-events: none;
         z-index: 0;
         letter-spacing: 10px;
@@ -976,7 +976,7 @@ html, body {
 
     .kts-card:hover {
         transform: translateY(-8px) scale(1.02);
-        box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 0 80px rgba(201, 168, 76, 0.08);
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 0 80px rgba(79,140,255, 0.08);
         z-index: 10;
     }
 
@@ -986,7 +986,7 @@ html, body {
         left: 8px;
         right: 8px;
         bottom: 8px;
-        border: 1px solid rgba(201, 168, 76, 0.1);
+        border: 1px solid rgba(79,140,255, 0.1);
         border-radius: 14px;
         pointer-events: none;
         z-index: 1;
@@ -1061,7 +1061,7 @@ html, body {
         letter-spacing: 2px;
         margin-bottom: 4px;
         padding-bottom: 4px;
-        border-bottom: 2px solid rgba(201, 168, 76, 0.2);
+        border-bottom: 2px solid rgba(79,140,255, 0.2);
         flex-shrink: 0;
         position: relative;
         z-index: 1;
@@ -1088,7 +1088,7 @@ html, body {
         object-fit: cover;
         border-radius: 12px;
         margin: 6px auto 4px;
-        border: 2px solid rgba(201, 168, 76, 0.2);
+        border: 2px solid rgba(79,140,255, 0.2);
         background: linear-gradient(135deg, #f8f9fa, #e9ecef);
         flex-shrink: 0;
         box-shadow: 0 4px 15px rgba(0,0,0,0.06);
@@ -1099,7 +1099,7 @@ html, body {
 
     .kts-card .kts-foto:hover {
         border-color: var(--gold-color);
-        box-shadow: 0 4px 25px rgba(201, 168, 76, 0.15);
+        box-shadow: 0 4px 25px rgba(79,140,255, 0.15);
     }
 
     .kts-card .kts-nama {
@@ -1244,12 +1244,12 @@ html, body {
         font-size: 4.8px;
         color: #6c757d;
         margin-top: auto;
-        border-top: 1px solid rgba(201, 168, 76, 0.12);
+        border-top: 1px solid rgba(79,140,255, 0.12);
         padding-top: 4px;
         flex-shrink: 0;
         position: relative;
         z-index: 1;
-        background: linear-gradient(180deg, transparent, rgba(201, 168, 76, 0.02));
+        background: linear-gradient(180deg, transparent, rgba(79,140,255, 0.02));
         border-radius: 0 0 18px 18px;
     }
 
@@ -1319,7 +1319,7 @@ html, body {
             break-inside: avoid;
             page-break-inside: avoid;
             box-shadow: 0 2px 12px rgba(0,0,0,0.04) !important;
-            border: 1px solid rgba(201, 168, 76, 0.15) !important;
+            border: 1px solid rgba(79,140,255, 0.15) !important;
         }
         .kts-card:hover {
             transform: none !important;
@@ -2060,14 +2060,14 @@ html, body {
     }
 
     /* Warna ikon per tab */
-    .nav-tabs .nav-link[data-bs-target="#tab-dashboard"] i { color: #3498db; }
-    .nav-tabs .nav-link[data-bs-target="#tab-input"] i { color: #2ecc71; }
-    .nav-tabs .nav-link[data-bs-target="#tab-lulus"] i { color: #9b59b6; }
-    .nav-tabs .nav-link[data-bs-target="#tab-mutasi"] i { color: #e67e22; }
-    .nav-tabs .nav-link[data-bs-target="#tab-struktur"] i { color: #1abc9c; }
-    .nav-tabs .nav-link[data-bs-target="#tab-cetak-kts"] i { color: #e74c3c; }
-    .nav-tabs .nav-link[data-bs-target="#tab-tren"] i { color: #f1c40f; }
-    .nav-tabs .nav-link[data-bs-target="#tab-surat"] i { color: #34495e; }
+    .nav-tabs .nav-link[data-bs-target="#tab-dashboard"] i { color: #4f8cff; }
+    .nav-tabs .nav-link[data-bs-target="#tab-input"] i { color: #4f8cff; }
+    .nav-tabs .nav-link[data-bs-target="#tab-lulus"] i { color: #4f8cff; }
+    .nav-tabs .nav-link[data-bs-target="#tab-mutasi"] i { color: #4f8cff; }
+    .nav-tabs .nav-link[data-bs-target="#tab-struktur"] i { color: #4f8cff; }
+    .nav-tabs .nav-link[data-bs-target="#tab-cetak-kts"] i { color: #4f8cff; }
+    .nav-tabs .nav-link[data-bs-target="#tab-tren"] i { color: #4f8cff; }
+    .nav-tabs .nav-link[data-bs-target="#tab-surat"] i { color: #4f8cff; }
 
     /* Dark mode navbar utama */
     [data-theme="dark"] .nav-tabs .nav-link {
@@ -2483,7 +2483,7 @@ body.on-dashboard .tab-content {
         border-radius: 20px;
         font-size: 0.75rem;
         letter-spacing: 0.5px;
-        box-shadow: 0 2px 12px rgba(201, 168, 76, 0.2);
+        box-shadow: 0 2px 12px rgba(79,140,255, 0.2);
     }
 
     .card-dashboard-premium {
@@ -2585,7 +2585,7 @@ body.on-dashboard .tab-content {
         color: white;
     }
     .card-gradient-gold {
-        background: linear-gradient(145deg, #c9a84c 0%, #a8893a 100%);
+        background: linear-gradient(145deg, #4f8cff 0%, #3b6fd4 100%);
         color: white;
     }
     .card-gradient-green {
@@ -3693,7 +3693,7 @@ body.on-dashboard .tab-content {
         left: 0;
         right: 0;
         bottom: 0;
-        background: linear-gradient(135deg, rgba(201, 168, 76, 0.03) 0%, transparent 50%);
+        background: linear-gradient(135deg, rgba(79,140,255, 0.03) 0%, transparent 50%);
         pointer-events: none;
         border-radius: 16px;
     }
@@ -4637,6 +4637,14 @@ body.on-dashboard .tab-content {
 }
 
 
+/* ===== BACKGROUND HALAMAN LOGIN (custom, dari Konfigurasi) ===== */
+.login-modal.login-has-bg {
+    background-color: #0b1d3a;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
 /* ===== LOGIN PAGE - BIRU TUA & BIRU MUDA ===== */
 .login-modal .modal-content {
     border-radius: 24px;
@@ -4905,7 +4913,7 @@ body.on-dashboard .tab-content {
 
 [data-theme="dark"] .kop-surat {
     background: linear-gradient(135deg, #041e42 0%, #0a3d91 50%, #1565c0 100%) !important;
-    border-bottom: 3px solid #c9a84c !important;
+    border-bottom: 3px solid #4f8cff !important;
 }
 
 
@@ -6374,6 +6382,7 @@ div:has(> #tableVervalPD)::-webkit-scrollbar-thumb:hover {
                 <span class="badge bg-light text-dark"><i class="bi bi-lock-fill me-1"></i> Secure Access</span>
             </div>
             <div class="modal-body">
+                <p class="login-welcome">Silakan masuk untuk melanjutkan</p>
                 <div id="loginAlert" class="login-alert alert alert-danger">
                     <i class="bi bi-exclamation-circle-fill me-2"></i>
                     <span id="loginAlertText">Email atau password salah.</span>
@@ -6618,11 +6627,19 @@ div:has(> #tableVervalPD)::-webkit-scrollbar-thumb:hover {
                 <div class="tab-pane fade show active" id="tab-dashboard" role="tabpanel">
                     <div class="dashboard-container">
                         <div class="dashboard-header">
-                            <h4><i class="bi bi-grid-1x2-fill"></i> Ringkasan Data Santri</h4>
-                            <span class="badge-date">
-                                <i class="bi bi-calendar3 me-1"></i>
-                                <span id="dashboardDate">Memuat...</span>
-                            </span>
+                            <div>
+                                <h4><i class="bi bi-grid-1x2-fill"></i> Ringkasan Data Santri</h4>
+                                <p class="dash-subtitle">Ringkasan seluruh data santri aktif, lulus, dan mutasi</p>
+                            </div>
+                            <div class="dash-header-actions">
+                                <span class="badge-date">
+                                    <i class="bi bi-calendar3 me-1"></i>
+                                    <span id="dashboardDate">Memuat...</span>
+                                </span>
+                                <button type="button" class="dash-refresh" onclick="renderDashboard()" title="Muat ulang data">
+                                    <i class="bi bi-arrow-clockwise"></i>
+                                </button>
+                            </div>
                         </div>
 
                         <div class="row g-4">
@@ -6721,8 +6738,8 @@ div:has(> #tableVervalPD)::-webkit-scrollbar-thumb:hover {
 
                             <div class="col-xl-4 col-lg-6 dashboard-card-animate">
                                 <div class="card-dashboard-premium card-gradient-white" style="height: 100%;">
-                                    <div class="corner-decor" style="background: radial-gradient(circle at top right, rgba(201,168,76,0.06) 0%, transparent 70%);"></div>
-                                    <div class="badge-float" style="background: rgba(201,168,76,0.12); color: #a8893a; border-color: rgba(201,168,76,0.15);">
+                                    <div class="corner-decor" style="background: radial-gradient(circle at top right, rgba(79,140,255,0.06) 0%, transparent 70%);"></div>
+                                    <div class="badge-float" style="background: rgba(79,140,255,0.12); color: #3b6fd4; border-color: rgba(79,140,255,0.15);">
                                         <i class="bi bi-star me-1"></i> Unggulan
                                     </div>
                                     <div class="card-body">
@@ -6741,7 +6758,7 @@ div:has(> #tableVervalPD)::-webkit-scrollbar-thumb:hover {
                                                 <span class="program-count" id="p-arab">0</span>
                                             </div>
                                         </div>
-                                        <i class="bi bi-award stat-icon" style="color: rgba(201,168,76,0.08);"></i>
+                                        <i class="bi bi-award stat-icon" style="color: rgba(79,140,255,0.08);"></i>
                                     </div>
                                 </div>
                             </div>
@@ -6794,6 +6811,32 @@ div:has(> #tableVervalPD)::-webkit-scrollbar-thumb:hover {
                                 </div>
                             </div>
                         </div>
+                        <div class="row g-4 mt-1">
+                            <div class="col-xl-4 col-lg-6 dashboard-card-animate">
+                                <div class="dash-panel">
+                                    <div class="dash-panel-head"><i class="bi bi-gender-ambiguous"></i> Jenis Kelamin</div>
+                                    <div class="dash-chart"><canvas id="chartGender"></canvas></div>
+                                </div>
+                            </div>
+                            <div class="col-xl-4 col-lg-6 dashboard-card-animate">
+                                <div class="dash-panel">
+                                    <div class="dash-panel-head"><i class="bi bi-diagram-3"></i> Program</div>
+                                    <div class="dash-chart"><canvas id="chartProgram"></canvas></div>
+                                </div>
+                            </div>
+                            <div class="col-xl-4 col-lg-12 dashboard-card-animate">
+                                <div class="dash-panel">
+                                    <div class="dash-panel-head"><i class="bi bi-database-check"></i> Validitas EMIS</div>
+                                    <div class="dash-chart"><canvas id="chartEmis"></canvas></div>
+                                </div>
+                            </div>
+                            <div class="col-12 dashboard-card-animate">
+                                <div class="dash-panel">
+                                    <div class="dash-panel-head"><i class="bi bi-bar-chart-line"></i> Jumlah Santri per Kelas</div>
+                                    <div class="dash-chart dash-chart-wide"><canvas id="chartKelas"></canvas></div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -6838,21 +6881,19 @@ div:has(> #tableVervalPD)::-webkit-scrollbar-thumb:hover {
         <!-- ===== SUB-TAB 1: SANTRI AKTIF ===== -->
         <div class="tab-pane fade show active" id="subtab-aktif" role="tabpanel">
             <div class="tab-toolbar">
-                <div class="btn-group">
+                <div class="tb-section" data-label="Data Santri"><div class="tb-btns">
                     <button class="btn btn-success" onclick="saveAllData()"><i class="bi bi-cloud-arrow-up"></i> Simpan</button>
                     <button class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#modalPromotion"><i class="bi bi-arrow-up-circle"></i> Kenaikan</button>
                     <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalTambahData"><i class="bi bi-plus-lg"></i> Tambah</button>
-                </div>
-                <div class="divider"></div>
-                <div class="btn-group">
+                </div></div>
+                <div class="tb-section" data-label="Foto"><div class="tb-btns">
                     <button class="btn btn-warning" onclick="document.getElementById('bulkPhotoInput').click()">
                         <i class="bi bi-images"></i> Upload Foto
                     </button>
                     <input type="file" id="bulkPhotoInput" hidden accept=".zip" onchange="handleBulkPhotoUpload(this)">
                     <button class="btn btn-secondary" onclick="downloadAllPhotos()"><i class="bi bi-download"></i> Backup Foto</button>
-                </div>
-                <div class="divider"></div>
-                <div class="btn-group">
+                </div></div>
+                <div class="tb-section" data-label="Excel"><div class="tb-btns">
                     <button class="btn btn-info text-white" onclick="exportExcel('santriTable', 'Santri_Aktif')"><i class="bi bi-file-earmark-excel"></i> Export</button>
                     <button class="btn btn-dark" onclick="exportAllFromFirestore('data_santri', 'Database_Santri_Total')"><i class="bi bi-download"></i> Export Semua</button>
                     <label class="btn btn-warning mb-0" id="importBtnLabel">
@@ -6863,11 +6904,10 @@ div:has(> #tableVervalPD)::-webkit-scrollbar-thumb:hover {
                         <i class="bi bi-arrow-repeat"></i> Import Update
                         <input type="file" hidden id="importUpdateExcel" accept=".xlsx, .xls">
                     </label>
-                </div>
-                <div class="divider"></div>
-                <div class="btn-group">
+                </div></div>
+                <div class="tb-section" data-label="Cetak"><div class="tb-btns">
                     <button class="btn btn-secondary" onclick="printSelectedBiodata()"><i class="bi bi-printer"></i> Cetak Biodata</button>
-                </div>
+                </div></div>
             </div>
             <div class="table-container">
                 <table class="table table-bordered editable-table" id="santriTable">
@@ -7110,20 +7150,21 @@ div:has(> #tableVervalPD)::-webkit-scrollbar-thumb:hover {
                     </div>
                 </form>
 
-                <!-- ===== LOGO LOGIN SECTION ===== -->
-                <div class="mt-4 pt-3 border-top">
+                <!-- ===== LOGO & BACKGROUND LOGIN ===== -->
+                <div class="row g-4">
+                <div class="col-lg-6 mt-4 pt-3 border-top">
                     <h5 class="fw-bold mb-3 text-uppercase text-primary">
                         <i class="bi bi-image me-2"></i> Logo Halaman Login
                     </h5>
                     <hr>
                     <div class="row align-items-center">
-                        <div class="col-md-6">
+                        <div class="col-12 mb-2">
                             <label class="form-label small fw-bold">Upload Logo Login</label>
                             <input type="file" id="logoLoginInput" class="form-control form-control-sm" accept="image/*"
                                    onchange="uploadLogoLogin(event)">
                             <small class="text-muted">Format: JPG, PNG, SVG | Maks: 500KB</small>
                         </div>
-                        <div class="col-md-6">
+                        <div class="col-12">
                             <div class="text-center border p-2 rounded-3" style="background: #fafafa; min-height: 80px;">
                                 <span class="small text-muted d-block mb-1">Pratinjau Logo Login:</span>
                                 <img id="previewLogoLogin" src="" alt="Belum ada logo"
@@ -7137,6 +7178,48 @@ div:has(> #tableVervalPD)::-webkit-scrollbar-thumb:hover {
                         <button class="btn btn-sm btn-danger" onclick="hapusLogoLogin()">
                             <i class="bi bi-trash me-1"></i> Hapus Logo
                         </button>
+                    </div>
+                </div>
+
+                <!-- ===== BACKGROUND LOGIN SECTION ===== -->
+                <div class="col-lg-6 mt-4 pt-3 border-top">
+                    <h5 class="fw-bold mb-3 text-uppercase text-primary">
+                        <i class="bi bi-card-image me-2"></i> Background Halaman Login
+                    </h5>
+                    <hr>
+                    <div class="mb-2">
+                        <label class="form-label small fw-bold">Upload Background Login</label>
+                        <input type="file" id="bgLoginInput" class="form-control form-control-sm" accept="image/*"
+                               onchange="uploadBgLogin(event)">
+                        <small class="text-muted">Format: JPG, PNG, WEBP | Foto otomatis dikompres agar muat (maks. 15MB)</small>
+                    </div>
+                    <div class="text-center border p-2 rounded-3" style="background: #fafafa; min-height: 120px;">
+                        <span class="small text-muted d-block mb-1">Pratinjau Background Login:</span>
+                        <img id="previewBgLogin" src="" alt="Belum ada background"
+                             style="max-height: 160px; max-width: 100%; object-fit: contain; border-radius: 8px; display: none;">
+                    </div>
+                    <div class="mt-2">
+                        <button type="button" class="btn btn-sm btn-danger" onclick="hapusBgLogin()">
+                            <i class="bi bi-trash me-1"></i> Hapus Background
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+                <!-- ===== LOGO KOP (CETAK) ===== -->
+                <div class="mt-4 pt-3 border-top">
+                    <h5 class="fw-bold mb-3 text-uppercase text-primary">
+                        <i class="bi bi-file-earmark-image me-2"></i> Logo Kop (Cetak)
+                    </h5>
+                    <hr>
+                    <div class="d-flex align-items-center gap-3 flex-wrap">
+                        <img id="previewLogoKop" alt="Logo kop" src="" style="width: 70px; height: 70px; object-fit: contain; border: 1px solid var(--border-color); border-radius: 12px; padding: 4px; background: #fff;">
+                        <div>
+                            <button type="button" class="btn btn-sm btn-primary" onclick="document.getElementById('logoInput').click()">
+                                <i class="bi bi-upload me-1"></i> Ganti Logo Kop
+                            </button>
+                            <div><small class="text-muted">Dipakai pada kop cetak (KTS, surat, dll). Format: JPG, PNG, SVG | Maks: 500KB</small></div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -7195,9 +7278,74 @@ div:has(> #tableVervalPD)::-webkit-scrollbar-thumb:hover {
                     <div class="col-md-3">
                         <label class="form-label">Ukuran Kertas</label>
                         <select id="ktsUkuran" class="form-select">
-                            <option value="A4">A4 (8 KTS)</option>
-                            <option value="F4">F4 (8 KTS)</option>
+                            <option value="A4">A4</option>
+                            <option value="F4">F4</option>
+                            <option value="Letter">Letter</option>
                         </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Orientasi</label>
+                        <select id="ktsOrientasi" class="form-select" onchange="onKTSOrientasiChange()">
+                            <option value="portrait" selected>Portrait (tegak)</option>
+                            <option value="landscape">Landscape (mendatar)</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Jumlah Kolom</label>
+                        <select id="ktsKolom" class="form-select" onchange="updateKTSLayoutInfo()">
+                            <option value="2">2 kolom</option>
+                            <option value="3">3 kolom</option>
+                            <option value="4" selected>4 kolom</option>
+                            <option value="5">5 kolom</option>
+                            <option value="6">6 kolom</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Margin Halaman (mm)</label>
+                        <input type="number" id="ktsMargin" class="form-control" value="2" min="0" max="30" step="0.5" oninput="updateKTSLayoutInfo()">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Jarak Antar Kartu (mm)</label>
+                        <input type="number" id="ktsGap" class="form-control" value="2" min="0" max="20" step="0.5" oninput="updateKTSLayoutInfo()">
+                    </div>
+                    <div class="col-12">
+                        <small id="ktsLayoutInfo" class="text-muted"></small>
+                        <div class="small text-muted mt-1">
+                            <i class="bi bi-info-circle me-1"></i>
+                            Jika jendela cetak masih menampilkan orientasi lain, pilih <strong>Orientasi</strong> yang sama di pengaturan printer browser.
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="kts-wm-box">
+                            <div class="fw-bold small mb-2"><i class="bi bi-droplet-half me-1"></i> Watermark KTS</div>
+                            <div class="row g-2 align-items-end">
+                                <div class="col-md-4">
+                                    <label class="form-label small">Gambar watermark</label>
+                                    <input type="file" id="ktsWmFile" class="form-control form-control-sm" accept="image/*" onchange="ktsWmFileChanged(this)">
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="form-label small">Lebar (mm)</label>
+                                    <input type="number" id="ktsWmW" class="form-control form-control-sm" value="50" min="3" max="120" step="0.5" oninput="ktsWmDimChanged('w')">
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="form-label small">Tinggi (mm)</label>
+                                    <input type="number" id="ktsWmH" class="form-control form-control-sm" value="30" min="3" max="120" step="0.5" oninput="ktsWmDimChanged('h')">
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="form-label small">Transparansi (%)</label>
+                                    <input type="number" id="ktsWmOpacity" class="form-control form-control-sm" value="10" min="0" max="100" step="5" oninput="ktsWmInputChanged()">
+                                </div>
+                                <div class="col-md-2 d-flex gap-1">
+                                    <button type="button" class="btn btn-sm btn-primary flex-fill" onclick="saveKTSWatermark()"><i class="bi bi-cloud-arrow-up"></i> Simpan</button>
+                                    <button type="button" class="btn btn-sm btn-outline-danger" onclick="removeKTSWatermark()" title="Hapus watermark"><i class="bi bi-trash"></i></button>
+                                </div>
+                            </div>
+                            <div class="form-check mt-2">
+                                <input class="form-check-input" type="checkbox" id="ktsWmLock" checked>
+                                <label class="form-check-label small" for="ktsWmLock">Kunci proporsi gambar (tanpa ruang kosong di sekitar watermark)</label>
+                            </div>
+                            <small id="ktsWmStatus" class="small d-block mt-2 text-muted">Memuat...</small>
+                        </div>
                     </div>
                     <div class="col-md-12">
                         <label class="form-label">Pilih Santri (opsional, kosongkan untuk semua)</label>
@@ -7209,7 +7357,7 @@ div:has(> #tableVervalPD)::-webkit-scrollbar-thumb:hover {
                         <div class="alert alert-info small mb-0">
                             <i class="bi bi-info-circle me-2"></i>
                             <strong>Jumlah Santri:</strong> <span id="ktsJumlahSantri">0</span> orang akan dicetak.
-                            Setiap lembar kertas berisi <strong>8 Kartu Tanda Santri</strong>.
+                            Perkiraan per lembar: <strong><span id="ktsPerHalamanInfo">-</span> Kartu Tanda Santri</strong>.
                         </div>
                     </div>
                 </div>
@@ -7221,8 +7369,8 @@ div:has(> #tableVervalPD)::-webkit-scrollbar-thumb:hover {
                     <div class="ornament orn-2">✦</div>
                     <div class="ornament orn-3">✦</div>
                     <div class="text-muted text-center w-100 py-5" style="color: rgba(255,255,255,0.4) !important; position: relative; z-index: 2;">
-                        <i class="bi bi-credit-card-2-front fs-1 d-block mb-3" style="color: rgba(201, 168, 76, 0.3);"></i>
-                        <p style="color: rgba(255,255,255,0.5);">Pilih filter dan klik <strong style="color: rgba(201, 168, 76, 0.7);">Preview</strong> untuk melihat tampilan KTS</p>
+                        <i class="bi bi-credit-card-2-front fs-1 d-block mb-3" style="color: rgba(79,140,255, 0.3);"></i>
+                        <p style="color: rgba(255,255,255,0.5);">Pilih filter dan klik <strong style="color: rgba(79,140,255, 0.7);">Preview</strong> untuk melihat tampilan KTS</p>
                         <p class="small" style="color: rgba(255,255,255,0.3);">Setiap KTS akan ditampilkan sesuai data santri yang dipilih</p>
                     </div>
                 </div>
@@ -7402,6 +7550,14 @@ div:has(> #tableVervalPD)::-webkit-scrollbar-thumb:hover {
                         onclick="switchAnalisisSubTab('kelengkapan')">
                     <i class="bi bi-clipboard-data me-1"></i> Kelengkapan Kolom
                     <span class="badge bg-warning text-dark ms-1" id="badge-count-kelengkapan" style="font-size: 0.6rem;">0</span>
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" id="sub-analisis-berkas" data-bs-toggle="tab"
+                        data-bs-target="#sub-analisis-berkas-pane" type="button"
+                        onclick="switchAnalisisSubTab('berkas')">
+                    <i class="bi bi-folder-check me-1"></i> Berkas Santri
+                    <span class="badge bg-danger ms-1" id="badge-count-berkas" style="font-size: 0.6rem;">0</span>
                 </button>
             </li>
         </ul>
@@ -8346,6 +8502,106 @@ div:has(> #tableVervalPD)::-webkit-scrollbar-thumb:hover {
             </div>
         </div>
     </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- ===== SUB TAB 6: CEKLIS & REKAP BERKAS SANTRI ===== -->
+<!-- ============================================================ -->
+<div class="tab-pane fade" id="sub-analisis-berkas-pane" role="tabpanel">
+  <style>
+    #sub-analisis-berkas-pane .brk-table { font-size: .82rem; color: var(--text-primary); margin-bottom: 0; }
+    #sub-analisis-berkas-pane .brk-table thead th { background: var(--bg-table-header, #2c3e50); color: #fff; font-size: .7rem; text-transform: uppercase; letter-spacing: .4px; white-space: nowrap; vertical-align: middle; border: none; }
+    #sub-analisis-berkas-pane .brk-table td { vertical-align: middle; border-color: var(--border-color); background: transparent; color: var(--text-primary); }
+    #sub-analisis-berkas-pane .brk-table tbody tr:hover td { background: var(--bg-card-hover); }
+    #sub-analisis-berkas-pane .brk-check { width: 1.25rem; height: 1.25rem; cursor: pointer; }
+    #sub-analisis-berkas-pane .brk-bar { height: 8px; border-radius: 6px; background: var(--border-color); overflow: hidden; }
+    #sub-analisis-berkas-pane .brk-bar > div { height: 100%; border-radius: 6px; transition: width .3s; }
+    #sub-analisis-berkas-pane .brk-kelas-row { cursor: pointer; }
+    #sub-analisis-berkas-pane .form-control, #sub-analisis-berkas-pane .form-select { background: var(--bg-input); color: var(--text-primary); border-color: var(--border-color); }
+  </style>
+
+  <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <h5 class="fw-bold mb-0" style="color: var(--text-primary);">
+      <i class="bi bi-folder-check me-2" style="color: var(--gold-color);"></i>
+      Ceklis & Rekap Berkas Santri
+    </h5>
+    <div class="d-flex align-items-center gap-2 flex-wrap">
+      <button class="btn btn-sm btn-success" onclick="brkExport()"><i class="bi bi-file-earmark-excel"></i> Export Excel</button>
+      <button class="btn btn-sm btn-secondary" onclick="brkPrint()"><i class="bi bi-printer"></i> Cetak Ceklis</button>
+      <button class="btn btn-sm btn-primary" onclick="loadBerkasSantri()"><i class="bi bi-arrow-clockwise"></i> Refresh</button>
+    </div>
+  </div>
+
+  <!-- Kartu ringkasan -->
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-md-3"><div class="stat-mini-box" style="border-left:4px solid #3498db;"><div class="stat-mini-number" id="brk-total" style="color:#3498db;">0</div><div class="stat-mini-label">Total Santri Aktif</div></div></div>
+    <div class="col-6 col-md-3"><div class="stat-mini-box" style="border-left:4px solid #2ecc71;"><div class="stat-mini-number" id="brk-lengkap" style="color:#2ecc71;">0</div><div class="stat-mini-label">Berkas Lengkap</div></div></div>
+    <div class="col-6 col-md-3"><div class="stat-mini-box" style="border-left:4px solid #e74c3c;"><div class="stat-mini-number" id="brk-belum" style="color:#e74c3c;">0</div><div class="stat-mini-label">Belum Lengkap</div></div></div>
+    <div class="col-6 col-md-3"><div class="stat-mini-box" style="border-left:4px solid #f39c12;"><div class="stat-mini-number" id="brk-persen" style="color:#f39c12;">0%</div><div class="stat-mini-label">Kelengkapan Keseluruhan</div></div></div>
+  </div>
+
+  <!-- Rekap per jenis berkas & per kelas -->
+  <div class="row g-3 mb-4">
+    <div class="col-lg-5">
+      <div class="card-dashboard-premium card-gradient-white" style="background: var(--bg-card); height:100%;">
+        <div class="card-body" style="padding:16px 18px;">
+          <div class="stat-label mb-3" style="color: var(--text-muted);"><i class="bi bi-bar-chart-steps me-1"></i> Rekap per Jenis Berkas</div>
+          <div id="brk-rekap-berkas"></div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-7">
+      <div class="card-dashboard-premium card-gradient-white" style="background: var(--bg-card); height:100%;">
+        <div class="card-body" style="padding:16px 18px;">
+          <div class="stat-label mb-2" style="color: var(--text-muted);"><i class="bi bi-table me-1"></i> Rekap per Kelas <span class="small">(klik baris untuk memfilter)</span></div>
+          <div style="overflow-x:auto; max-height:290px; overflow-y:auto;">
+            <table class="table brk-table">
+              <thead><tr><th>Kelas</th><th class="text-center">Santri</th><th class="text-center">Lengkap</th><th class="text-center">Belum</th><th style="min-width:130px;">Kelengkapan</th></tr></thead>
+              <tbody id="brk-rekap-kelas"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filter -->
+  <div class="card-dashboard-premium card-gradient-white mb-3" style="background: var(--bg-card);">
+    <div class="card-body" style="padding:14px 18px;">
+      <div class="row g-2 align-items-end">
+        <div class="col-md-4"><label class="form-label small mb-1 text-muted">Cari nama / kode absen</label>
+          <input type="text" class="form-control form-control-sm" id="brkSearch" placeholder="Ketik nama santri..." oninput="brkApplyFilter()"></div>
+        <div class="col-6 col-md-2"><label class="form-label small mb-1 text-muted">Kelas</label>
+          <select class="form-select form-select-sm" id="brkFilterKelas" onchange="brkApplyFilter()"><option value="">Semua</option></select></div>
+        <div class="col-6 col-md-2"><label class="form-label small mb-1 text-muted">Status</label>
+          <select class="form-select form-select-sm" id="brkFilterStatus" onchange="brkApplyFilter()">
+            <option value="all">Semua</option><option value="lengkap">Lengkap</option><option value="belum">Belum lengkap</option></select></div>
+        <div class="col-8 col-md-3"><label class="form-label small mb-1 text-muted">Yang belum punya berkas</label>
+          <select class="form-select form-select-sm" id="brkFilterBerkas" onchange="brkApplyFilter()"><option value="all">Semua berkas</option></select></div>
+        <div class="col-4 col-md-1"><button class="btn btn-sm btn-warning text-white w-100" onclick="brkResetFilter()" title="Reset filter"><i class="bi bi-arrow-counterclockwise"></i></button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabel ceklis -->
+  <div class="card-dashboard-premium card-gradient-white" style="background: var(--bg-card);">
+    <div class="card-body" style="padding:0;">
+      <div style="overflow-x:auto;">
+        <table class="table brk-table">
+          <thead id="brk-thead"></thead>
+          <tbody id="brk-tbody"><tr><td colspan="12" class="text-center text-muted py-4">Memuat data...</td></tr></tbody>
+        </table>
+      </div>
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 p-3" style="border-top:1px solid var(--border-color);">
+        <span class="small text-muted" id="brk-info">-</span>
+        <div class="d-flex gap-1">
+          <button class="btn btn-sm btn-outline-secondary" onclick="brkGoPage(-1)"><i class="bi bi-chevron-left"></i></button>
+          <span class="btn btn-sm disabled" id="brk-page-label" style="color: var(--text-primary);">1 / 1</span>
+          <button class="btn btn-sm btn-outline-secondary" onclick="brkGoPage(1)"><i class="bi bi-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
             
 </div>
@@ -10291,6 +10547,1248 @@ div:has(> #tableVervalPD)::-webkit-scrollbar-thumb:hover {
 
     </div><!-- end app-wrapper -->
 
+<!-- ============================================================ -->
+<!-- ===== SIDEBAR NAVIGASI (menggantikan tab bar atas) ===== -->
+<!-- ============================================================ -->
+<style>
+    :root { --sbx-w: 268px; }
+    /* geser konten */
+    .app-wrapper.visible { margin-left: var(--sbx-w); transition: margin-left .25s ease; }
+    /* sembunyikan tab bar lama (tetap ada di DOM, dikendalikan sidebar) */
+    #myTab, #dataSubTab, #strukturCetakSubTab, #analisisSubTab { display: none !important; }
+
+    #appSidebar { display: none; position: fixed; top: 0; left: 0; bottom: 0; width: var(--sbx-w); z-index: 1040;
+        flex-direction: column; background: linear-gradient(180deg, #0f1828 0%, #1a2639 100%); color: #d7deea;
+        box-shadow: 4px 0 24px rgba(0,0,0,.18); transition: width .25s ease, transform .25s ease;
+        font-family: 'Inter', sans-serif; overflow: hidden; }
+    body.sbx-on #appSidebar { display: flex; }
+
+    .sbx-top { display: flex; align-items: center; gap: 8px; padding: 16px 14px 10px; }
+    .sbx-brand { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+    .sbx-logo { position: relative; width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%; padding: 0; border: 2px solid #4f8cff;
+        background: linear-gradient(135deg, #4f8cff, #dbe8ff 55%, #4f8cff); color: #1a2639; font-size: 1.25rem; cursor: pointer; overflow: hidden;
+        display: grid; place-items: center; transition: transform .2s, box-shadow .2s; }
+    .sbx-logo:hover { transform: scale(1.06); box-shadow: 0 0 0 3px rgba(79,140,255,.3); }
+    .sbx-logo img { display: none; width: 100%; height: 100%; object-fit: contain; border-radius: 50%; background: #fff; padding: 2px; }
+    .sbx-logo.has-logo { background: #fff; }
+    .sbx-logo.has-logo img { display: block; }
+    .sbx-logo.has-logo .sbx-logo-ico { display: none; }
+    .sbx-logo-edit { position: absolute; inset: 0; border-radius: 50%; display: grid; place-items: center; background: rgba(15,24,40,.65); color: #dbe8ff;
+        font-size: .95rem; opacity: 0; transition: opacity .2s; }
+    .sbx-logo:hover .sbx-logo-edit { opacity: 1; }
+    /* logo upload dipindah ke sidebar: sembunyikan dari header (elemen asli tetap ada untuk fitur cetak) */
+    .kop-surat .row > .col-md-2 { display: none !important; }
+    @media (min-width: 768px) {
+        .kop-surat .row > .col-md-6 { flex: 1 1 0; width: auto; max-width: none; }
+        .kop-surat .row > .col-md-4 { flex: 0 0 auto; width: auto; }
+    }
+    .sbx-brand-text { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; white-space: nowrap; }
+    .sbx-brand-text b { color: #fff; font-size: .95rem; letter-spacing: .3px; }
+    .sbx-brand-text small { color: #4f8cff; font-size: .68rem; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; }
+
+    .sbx-icon-btn { width: 32px; height: 32px; flex: 0 0 32px; border: 0; border-radius: 9px; background: rgba(255,255,255,.07);
+        color: #d7deea; display: grid; place-items: center; cursor: pointer; transition: background .2s; }
+    .sbx-icon-btn:hover { background: rgba(79,140,255,.25); color: #fff; }
+    .sbx-mobile-only { display: none; }
+
+    .sbx-search { position: relative; margin: 4px 14px 10px; }
+    .sbx-search > i { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: #8b98ad; font-size: .85rem; pointer-events: none; }
+    .sbx-search input { width: 100%; height: 38px; border-radius: 10px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.06);
+        color: #fff; padding: 0 38px 0 34px; font-size: .85rem; outline: none; transition: border-color .2s, background .2s; }
+    .sbx-search input::placeholder { color: #8b98ad; }
+    .sbx-search input:focus { border-color: #4f8cff; background: rgba(255,255,255,.1); }
+    .sbx-search input::-webkit-search-cancel-button { filter: invert(1); opacity: .6; cursor: pointer; }
+    .sbx-search kbd { position: absolute; right: 9px; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,.1); color: #aab4c6;
+        border-radius: 5px; padding: 1px 7px; font-size: .68rem; border: 0; pointer-events: none; }
+    .sbx-search input:focus ~ kbd, .sbx-search input:not(:placeholder-shown) ~ kbd { display: none; }
+    #sbxSearchIcon { display: none; }
+
+    .sbx-scroll { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 4px 10px 12px; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.18) transparent; }
+    .sbx-scroll::-webkit-scrollbar { width: 6px; }
+    .sbx-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,.18); border-radius: 6px; }
+    .sbx-label-cap { font-size: .64rem; letter-spacing: 1.2px; text-transform: uppercase; color: #6f7d94; font-weight: 700; padding: 8px 10px 6px; white-space: nowrap; }
+
+    .sbx-item { width: 100%; display: flex; align-items: center; gap: 12px; border: 0; background: transparent; color: #d7deea;
+        padding: 10px 12px; border-radius: 10px; font-size: .86rem; font-weight: 500; text-align: left; cursor: pointer;
+        position: relative; transition: background .18s, color .18s; white-space: nowrap; }
+    .sbx-item > i:first-child { font-size: 1.05rem; flex: 0 0 20px; text-align: center; }
+    .sbx-item:hover { background: rgba(255,255,255,.07); color: #fff; }
+    .sbx-item:focus-visible { outline: 2px solid #4f8cff; outline-offset: -2px; }
+    .sbx-text { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+    .sbx-chev { font-size: .75rem; transition: transform .25s; color: #8b98ad; }
+    .sbx-group.open > .sbx-head .sbx-chev { transform: rotate(180deg); }
+    .sbx-group.has-active > .sbx-head { color: #dbe8ff; }
+    .sbx-group.has-active > .sbx-head > i:first-child { color: #4f8cff; }
+
+    .sbx-children { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .25s ease; }
+    .sbx-group.open > .sbx-children, #sbxNav.searching .sbx-children { grid-template-rows: 1fr; }
+    .sbx-children > div { overflow: hidden; margin-left: 20px; border-left: 1px solid rgba(255,255,255,.1); padding-left: 6px; }
+    .sbx-children .sbx-item { padding: 8px 10px; font-size: .82rem; margin: 2px 0; }
+
+    .sbx-item.active { background: rgba(79,140,255,.16); color: #dbe8ff; font-weight: 600; }
+    .sbx-item.active::before { content: ''; position: absolute; left: -7px; top: 8px; bottom: 8px; width: 3px; border-radius: 3px; background: #4f8cff; }
+    .sbx-group > .sbx-leaf.active::before { left: -10px; }
+    .sbx-item.active > i:first-child { color: #4f8cff; }
+
+    .sbx-badge { font-size: .65rem; font-weight: 700; padding: 2px 7px; border-radius: 20px; color: #fff; line-height: 1.3; }
+    .sbx-badge.b-success { background: #2ecc71; } .sbx-badge.b-primary { background: #3498db; }
+    .sbx-badge.b-warning { background: #f39c12; color: #1a1a1a; } .sbx-badge.b-danger { background: #e74c3c; }
+    .sbx-badge.sbx-zero { display: none; }
+
+    .sbx-hide { display: none !important; }
+    #sbxEmpty { display: none; text-align: center; color: #8b98ad; font-size: .82rem; padding: 22px 8px; }
+    #sbxEmpty i { display: block; font-size: 1.6rem; margin-bottom: 6px; opacity: .6; }
+
+    .sbx-foot { display: flex; gap: 8px; padding: 10px 12px 14px; border-top: 1px solid rgba(255,255,255,.08); }
+    .sbx-foot .sbx-item { padding: 9px 10px; justify-content: center; background: rgba(255,255,255,.06); font-size: .78rem; gap: 8px; }
+    .sbx-foot .sbx-item:hover { background: rgba(79,140,255,.22); }
+    .sbx-foot .sbx-logout:hover { background: rgba(231,76,60,.35); }
+
+    #sbxBackdrop, #sbxHamburger { display: none; }
+
+    /* ===== DESKTOP: mode ciut (ikon saja) ===== */
+    @media (min-width: 992px) {
+        body.sbx-collapsed { --sbx-w: 76px; }
+        body.sbx-collapsed .sbx-brand-text, body.sbx-collapsed .sbx-text, body.sbx-collapsed .sbx-chev,
+        body.sbx-collapsed .sbx-badge, body.sbx-collapsed .sbx-search, body.sbx-collapsed .sbx-children,
+        body.sbx-collapsed .sbx-label-cap, body.sbx-collapsed .sbx-foot .sbx-text { display: none !important; }
+        body.sbx-collapsed .sbx-top { flex-direction: column; padding: 14px 0 8px; gap: 10px; }
+        body.sbx-collapsed .sbx-brand { flex: 0; }
+        body.sbx-collapsed #sbxCollapseBtn i { transform: rotate(180deg); }
+        body.sbx-collapsed #sbxSearchIcon { display: flex; margin: 0 10px 6px; width: calc(100% - 20px); justify-content: center; background: rgba(255,255,255,.06); }
+        body.sbx-collapsed .sbx-item { justify-content: center; padding: 11px 0; }
+        body.sbx-collapsed .sbx-item.active::before { left: -10px; }
+        body.sbx-collapsed .sbx-foot { flex-direction: column; }
+    }
+
+    /* ===== MOBILE / TABLET: sidebar geser dari kiri ===== */
+    @media (max-width: 991.98px) {
+        .app-wrapper.visible { margin-left: 0; padding-top: 58px; }
+        #appSidebar { width: 288px; transform: translateX(-104%); z-index: 1046; }
+        body.sbx-open #appSidebar { transform: none; }
+        .sbx-mobile-only { display: grid; }
+        #sbxCollapseBtn { display: none; }
+        #sbxBackdrop { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 1045; }
+        body.sbx-open #sbxBackdrop { display: block; }
+        body.sbx-on #sbxHamburger { display: grid; position: fixed; top: 10px; left: 10px; z-index: 1039; width: 42px; height: 42px;
+            place-items: center; border: 0; border-radius: 12px; font-size: 1.5rem; cursor: pointer;
+            background: linear-gradient(135deg, #1a2639, #2c3e50); color: #dbe8ff; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+    }
+    @media print { #appSidebar, #sbxHamburger, #sbxBackdrop { display: none !important; } .app-wrapper.visible { margin-left: 0 !important; padding-top: 0 !important; } }
+</style>
+<style>
+/* ===== PEMBARUAN TAMPILAN: LOGIN, HEADER & SIDEBAR ===== */
+
+/* ---- Sidebar: navy elegan, pola titik halus, aksen emas ---- */
+#appSidebar {
+    background:
+        radial-gradient(circle at 100% 0%, rgba(79,140,255,0.12) 0%, transparent 45%),
+        radial-gradient(rgba(79,140,255,0.07) 1px, transparent 1px) 0 0 / 18px 18px,
+        linear-gradient(180deg, #0a1628 0%, #102542 55%, #0b1c33 100%);
+    border-right: 1px solid rgba(79,140,255,0.22);
+    box-shadow: 6px 0 30px rgba(10,22,40,0.25);
+}
+#appSidebar .sbx-item.active {
+    background: linear-gradient(90deg, rgba(79,140,255,0.24), rgba(79,140,255,0.06));
+}
+#appSidebar .sbx-foot {
+    border-top: 1px solid rgba(79,140,255,0.18);
+}
+body.sbx-on #sbxHamburger {
+    background: linear-gradient(135deg, #0a1628, #14336b);
+    color: #dbe8ff;
+    border: 1px solid rgba(79,140,255,0.4);
+}
+
+/* ---- Header (kop surat): gradien navy-biru dengan garis emas bawah ---- */
+.kop-surat {
+    background:
+        radial-gradient(circle at 0% 0%, rgba(255,255,255,0.10) 0%, transparent 42%),
+        radial-gradient(circle at 100% 100%, rgba(79,140,255,0.18) 0%, transparent 40%),
+        linear-gradient(120deg, #0a1628 0%, #14336b 55%, #1d4f91 100%);
+    border: 1px solid rgba(79,140,255,0.30);
+    border-radius: 16px;
+    box-shadow: 0 12px 34px rgba(10,22,40,0.30);
+    padding: 26px 32px;
+}
+.kop-surat::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #4f8cff 25%, #dbe8ff 50%, #4f8cff 75%, transparent);
+}
+.kop-surat h2 {
+    letter-spacing: 1.5px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+.kop-surat h4 {
+    color: #bcd6ff;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+.kop-surat p {
+    color: rgba(255,255,255,0.82);
+}
+[data-theme="dark"] .kop-surat {
+    background:
+        radial-gradient(circle at 100% 100%, rgba(79,140,255,0.12) 0%, transparent 40%),
+        linear-gradient(120deg, #050d1a 0%, #0c2148 55%, #12306b 100%) !important;
+    border: 1px solid rgba(79,140,255,0.25) !important;
+}
+
+/* ---- Login: kartu putih bersih di atas latar navy ---- */
+.login-modal.modal {
+    background:
+        radial-gradient(circle at 15% 20%, rgba(79,140,255,0.12) 0%, transparent 40%),
+        linear-gradient(160deg, #0a1628 0%, #14336b 60%, #1d4f91 100%);
+}
+.login-modal .modal-content {
+    background: #ffffff;
+    border: 1px solid rgba(79,140,255,0.25);
+    border-radius: 22px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.45);
+    overflow: hidden;
+}
+.login-header {
+    background:
+        radial-gradient(circle at 100% 0%, rgba(79,140,255,0.18) 0%, transparent 45%),
+        linear-gradient(135deg, #0a1628 0%, #14336b 60%, #1d4f91 100%);
+    padding: 40px 32px 32px;
+}
+.login-header::before {
+    background: radial-gradient(circle, rgba(79,140,255,0.22) 0%, transparent 70%);
+}
+.login-header::after {
+    background: radial-gradient(circle, rgba(219,232,255,0.12) 0%, transparent 70%);
+}
+.login-logo {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4f8cff, #dbe8ff 55%, #4f8cff);
+    border: 3px solid rgba(219,232,255,0.9);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.35), 0 0 0 6px rgba(79,140,255,0.18);
+    margin: 0 auto 18px;
+}
+.login-logo i {
+    color: #0a1628;
+    font-size: 36px;
+    text-shadow: none;
+}
+.login-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+    background: #ffffff;
+    padding: 6px;
+}
+.login-header h4 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+}
+.login-header p {
+    color: #bcd6ff;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 4px;
+}
+.login-header .badge {
+    background: rgba(79,140,255,0.16) !important;
+    color: #dbe8ff !important;
+    border: 1px solid rgba(79,140,255,0.5);
+    font-size: 0.72rem;
+    padding: 0.45em 0.9em;
+    border-radius: 30px;
+}
+.login-modal .modal-body {
+    background: #ffffff;
+    padding: 34px 34px 20px;
+}
+.login-welcome {
+    text-align: center;
+    color: #5b6b82;
+    font-size: 0.9rem;
+    margin: 0 0 22px;
+}
+.login-form .form-group {
+    margin-bottom: 18px;
+}
+.login-form .form-group label {
+    color: #14336b;
+    font-weight: 600;
+    font-size: 0.82rem;
+    letter-spacing: 0.3px;
+    margin-bottom: 7px;
+}
+.login-form .form-group .form-control {
+    padding: 13px 16px 13px 46px;
+    border: 1.5px solid #d5dfee;
+    border-radius: 12px;
+    background: #f7f9fc;
+    color: #0a1628;
+    box-shadow: none;
+    font-size: 0.95rem;
+}
+.login-form .form-group .form-control::placeholder {
+    color: #9aa6b8;
+}
+.login-form .form-group .form-control:focus {
+    background: #ffffff;
+    border-color: #4f8cff;
+    box-shadow: 0 0 0 4px rgba(79,140,255,0.18);
+}
+.login-form .form-group .input-icon {
+    top: auto;
+    bottom: 17px;
+    transform: none;
+    left: 16px;
+    color: #7d8ca3;
+    font-size: 1rem;
+    line-height: 1;
+    transition: color 0.25s;
+}
+.login-form .form-group:focus-within .input-icon {
+    color: #3b6fd4;
+}
+.login-modal .modal-footer {
+    background: #ffffff;
+    border: none;
+    padding: 0 34px 30px;
+    border-radius: 0 0 22px 22px;
+}
+.login-btn {
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 0.98rem;
+    letter-spacing: 0.6px;
+    background: linear-gradient(135deg, #0a1628 0%, #14336b 60%, #1d4f91 100%);
+    border: 1px solid rgba(79,140,255,0.45);
+    box-shadow: 0 10px 24px rgba(10,22,40,0.30);
+}
+.login-btn:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #14336b 0%, #1d4f91 100%);
+    box-shadow: 0 14px 30px rgba(10,22,40,0.40), 0 0 0 3px rgba(79,140,255,0.18);
+}
+.login-footer-text {
+    color: #7d8ca3;
+    font-weight: 500;
+    font-size: 0.78rem;
+    margin-top: 14px;
+}
+.login-footer-text i {
+    color: #4f8cff;
+}
+@media (max-width: 575.98px) {
+    .login-header { padding: 32px 22px 26px; }
+    .login-modal .modal-body { padding: 28px 22px 16px; }
+    .login-modal .modal-footer { padding: 0 22px 24px; }
+}
+
+/* ---- Login mode gelap ---- */
+[data-theme="dark"] .login-modal .modal-content {
+    background: #0f1a2b;
+    border-color: rgba(79,140,255,0.22);
+}
+[data-theme="dark"] .login-modal .modal-body {
+    background: #0f1a2b;
+}
+[data-theme="dark"] .login-modal .modal-footer {
+    background: #0f1a2b;
+}
+[data-theme="dark"] .login-welcome {
+    color: #9fb0c8;
+}
+[data-theme="dark"] .login-form .form-group label {
+    color: #bcd6ff;
+}
+[data-theme="dark"] .login-form .form-group .form-control {
+    background: #0a1628;
+    color: #e8eef7;
+    border-color: #22395c;
+}
+[data-theme="dark"] .login-form .form-group .form-control:focus {
+    background: #0a1628;
+    border-color: #4f8cff;
+    box-shadow: 0 0 0 4px rgba(79,140,255,0.2);
+}
+[data-theme="dark"] .login-footer-text {
+    color: #7d8ca3;
+}
+</style>
+<style>
+/* ===== TOOLBAR SUB-TAB SANTRI AKTIF: DIKELOMPOKKAN PER FUNGSI ===== */
+#subtab-aktif .tab-toolbar {
+    padding: 16px 20px 18px;
+    gap: 12px;
+    align-items: stretch;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+}
+#subtab-aktif .tb-section {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 12px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--bg-card-hover);
+}
+#subtab-aktif .tb-section::before {
+    content: attr(data-label);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding-left: 2px;
+    white-space: nowrap;
+}
+#subtab-aktif .tb-btns {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+}
+#subtab-aktif .tb-btns .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 9px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+    margin: 0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+#subtab-aktif .tb-btns .btn i {
+    font-size: 0.9rem;
+}
+#subtab-aktif .tb-btns .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.14);
+}
+#subtab-aktif .tb-btns .btn input[type="file"] {
+    display: none;
+}
+@media (max-width: 767.98px) {
+    #subtab-aktif .tab-toolbar {
+        padding: 12px 14px 16px;
+    }
+}
+</style>
+<style>
+/* ===== SELARASKAN WARNA DENGAN DATABASE GURU ===== */
+/* latar halaman terang: #f1f4f9 (mode gelap tidak diubah) */
+:root:not([data-theme="dark"]) {
+    --bg-body: #f1f4f9;
+    --light-bg: #f1f4f9;
+}
+
+/* sidebar: gradien navy yang sama dengan Database Guru */
+#appSidebar {
+    background: linear-gradient(180deg, #0a1e3c 0%, #153a6b 50%, #1a4a7a 100%);
+    box-shadow: 4px 0 30px rgba(10,30,60,0.3);
+}
+
+/* header (kop surat): gradien navy yang sama dengan sidebar */
+.kop-surat {
+    background:
+        radial-gradient(circle at 0% 0%, rgba(255,255,255,0.08) 0%, transparent 42%),
+        linear-gradient(120deg, #0a1e3c 0%, #153a6b 55%, #1a4a7a 100%);
+}
+
+/* login: latar dan header sama dengan halaman login Database Guru */
+.login-modal.modal {
+    background: linear-gradient(135deg, #0a1e3c 0%, #153a6b 50%, #1a4a7a 100%);
+}
+.login-header {
+    background:
+        radial-gradient(circle at 100% 0%, rgba(79,140,255,0.16) 0%, transparent 45%),
+        linear-gradient(135deg, #0a1e3c 0%, #153a6b 55%, #1a4a7a 100%);
+}
+</style>
+<style>
+/* ===== MENU AKTIF SIDEBAR: BIRU SEPERTI DATABASE GURU ===== */
+#appSidebar .sbx-item.active {
+    background: rgba(79,140,255,0.25);
+    color: #ffffff;
+    box-shadow: inset 3px 0 0 #4f8cff;
+}
+#appSidebar .sbx-item.active::before {
+    background: #4f8cff;
+}
+#appSidebar .sbx-item.active > i:first-child {
+    color: #4f8cff;
+}
+#appSidebar .sbx-group.has-active > .sbx-head {
+    color: #ffffff;
+}
+#appSidebar .sbx-group.has-active > .sbx-head > i:first-child {
+    color: #4f8cff;
+}
+</style>
+<style>
+/* ===== SEMUA AKSEN DIUBAH KE BIRU (sidebar, header, login) ===== */
+
+/* ---- Sidebar ---- */
+#appSidebar .sbx-brand-text small {
+    color: #7fb0ff;
+}
+#appSidebar .sbx-logo {
+    background: linear-gradient(135deg, #4f8cff, #6c5ce7);
+    border: 2px solid #7fb0ff;
+    color: #ffffff;
+}
+#appSidebar .sbx-logo:hover {
+    box-shadow: 0 0 0 3px rgba(79,140,255,0.35);
+}
+#appSidebar .sbx-logo-edit {
+    color: #dbe8ff;
+}
+#appSidebar .sbx-icon-btn:hover {
+    background: rgba(79,140,255,0.28);
+    color: #ffffff;
+}
+#appSidebar .sbx-search input:focus {
+    border-color: #4f8cff;
+}
+#appSidebar .sbx-item:focus-visible {
+    outline-color: #4f8cff;
+}
+#appSidebar .sbx-foot .sbx-item:hover {
+    background: rgba(79,140,255,0.28);
+}
+#appSidebar .sbx-foot {
+    border-top-color: rgba(79,140,255,0.2);
+}
+#appSidebar {
+    border-right-color: rgba(79,140,255,0.22);
+}
+body.sbx-on #sbxHamburger {
+    background: linear-gradient(135deg, #0a1e3c, #1a4a7a);
+    color: #dbe8ff;
+    border-color: rgba(79,140,255,0.45);
+}
+
+/* ---- Header (kop surat) ---- */
+.kop-surat {
+    border-color: rgba(79,140,255,0.35);
+    box-shadow: 0 12px 34px rgba(10,30,60,0.30);
+}
+.kop-surat::after {
+    background: linear-gradient(90deg, transparent, #4f8cff 25%, #bcd6ff 50%, #4f8cff 75%, transparent);
+}
+.kop-surat h4 {
+    color: #bcd6ff;
+}
+[data-theme="dark"] .kop-surat {
+    border-color: rgba(79,140,255,0.3) !important;
+}
+
+/* ---- Login ---- */
+.login-header {
+    background:
+        radial-gradient(circle at 100% 0%, rgba(79,140,255,0.18) 0%, transparent 45%),
+        linear-gradient(135deg, #0a1e3c 0%, #153a6b 55%, #1a4a7a 100%);
+}
+.login-header::before {
+    background: radial-gradient(circle, rgba(79,140,255,0.25) 0%, transparent 70%);
+}
+.login-header::after {
+    background: radial-gradient(circle, rgba(188,214,255,0.12) 0%, transparent 70%);
+}
+.login-modal .modal-content {
+    border-color: rgba(79,140,255,0.28);
+}
+.login-logo {
+    background: linear-gradient(135deg, #4f8cff, #6c5ce7);
+    border: 3px solid rgba(188,214,255,0.9);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.35), 0 0 0 6px rgba(79,140,255,0.2);
+}
+.login-logo i {
+    color: #ffffff;
+}
+.login-header p {
+    color: #bcd6ff;
+}
+.login-header .badge {
+    background: rgba(79,140,255,0.2) !important;
+    color: #dbe8ff !important;
+    border-color: rgba(79,140,255,0.55);
+}
+.login-form .form-group .form-control:focus {
+    border-color: #4f8cff;
+    box-shadow: 0 0 0 4px rgba(79,140,255,0.18);
+}
+.login-form .form-group:focus-within .input-icon {
+    color: #4f8cff;
+}
+.login-btn {
+    border-color: rgba(79,140,255,0.45);
+    box-shadow: 0 10px 24px rgba(10,30,60,0.30);
+}
+.login-btn:hover {
+    box-shadow: 0 14px 30px rgba(10,30,60,0.40), 0 0 0 3px rgba(79,140,255,0.2);
+}
+.login-footer-text i {
+    color: #4f8cff;
+}
+[data-theme="dark"] .login-modal .modal-content {
+    border-color: rgba(79,140,255,0.25);
+}
+[data-theme="dark"] .login-form .form-group label {
+    color: #bcd6ff;
+}
+[data-theme="dark"] .login-form .form-group .form-control:focus {
+    border-color: #4f8cff;
+    box-shadow: 0 0 0 4px rgba(79,140,255,0.2);
+}
+</style>
+<style>
+/* ===== TRANSISI HALUS: SIDEBAR, SUBMENU, DAN TAB ===== */
+:root {
+    --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-out-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ---- Tab utama & submenu (nav-tabs / nav-pills) ---- */
+.nav-tabs .nav-link,
+.nav-pills .nav-link {
+    transition: background-color 0.3s var(--ease-smooth),
+                color 0.3s var(--ease-smooth),
+                border-color 0.3s var(--ease-smooth),
+                box-shadow 0.3s var(--ease-smooth),
+                transform 0.3s var(--ease-smooth);
+}
+.nav-tabs .nav-link i,
+.nav-pills .nav-link i {
+    transition: color 0.3s var(--ease-smooth);
+}
+
+/* ---- Isi tab: muncul perlahan saat dipilih ---- */
+@keyframes tabContentIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.tab-pane.active {
+    animation: tabContentIn 0.35s var(--ease-out-soft);
+}
+
+/* ---- Sidebar: item, grup, dan indikator aktif ---- */
+#appSidebar {
+    transition: width 0.3s var(--ease-smooth), transform 0.3s var(--ease-smooth), background-color 0.3s var(--ease-smooth);
+}
+#appSidebar .sbx-item {
+    transition: background-color 0.3s var(--ease-smooth),
+                color 0.3s var(--ease-smooth),
+                box-shadow 0.3s var(--ease-smooth);
+}
+#appSidebar .sbx-item > i:first-child,
+#appSidebar .sbx-chev {
+    transition: color 0.3s var(--ease-smooth), transform 0.3s var(--ease-smooth);
+}
+#appSidebar .sbx-head,
+#appSidebar .sbx-group {
+    transition: color 0.3s var(--ease-smooth);
+}
+#appSidebar .sbx-children {
+    transition: grid-template-rows 0.35s var(--ease-smooth);
+}
+#appSidebar .sbx-children > div {
+    transition: opacity 0.3s var(--ease-smooth);
+}
+#appSidebar .sbx-group:not(.open) > .sbx-children > div {
+    opacity: 0;
+}
+#appSidebar .sbx-group.open > .sbx-children > div,
+#appSidebar #sbxNav.searching .sbx-children > div {
+    opacity: 1;
+}
+@keyframes sbxBarIn {
+    from { transform: scaleY(0); opacity: 0; }
+    to   { transform: scaleY(1); opacity: 1; }
+}
+#appSidebar .sbx-item.active::before {
+    animation: sbxBarIn 0.35s var(--ease-smooth);
+    transform-origin: center;
+}
+#appSidebar .sbx-item.active {
+    transition: background-color 0.35s var(--ease-smooth), color 0.35s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth);
+}
+
+/* ---- Mode ciut & slide mobile ---- */
+body.sbx-collapsed .sbx-item {
+    transition: background-color 0.3s var(--ease-smooth), color 0.3s var(--ease-smooth);
+}
+
+/* ---- Hormati pengaturan "kurangi gerakan" di perangkat ---- */
+@media (prefers-reduced-motion: reduce) {
+    .tab-pane.active,
+    #appSidebar .sbx-item.active::before {
+        animation: none !important;
+    }
+    .nav-tabs .nav-link,
+    .nav-pills .nav-link,
+    #appSidebar *,
+    #appSidebar .sbx-children {
+        transition-duration: 0.01ms !important;
+    }
+}
+</style>
+<style>
+/* ===== DASHBOARD: TAMPILAN SERAGAM & BIRU ===== */
+
+/* ---- Header ---- */
+.dashboard-header h4 {
+    color: #0a1e3c;
+    font-size: 1.35rem;
+    font-weight: 800;
+}
+[data-theme="dark"] .dashboard-header h4 {
+    color: var(--text-primary);
+}
+.dash-subtitle {
+    margin: 3px 0 0;
+    font-size: 0.8rem;
+    color: #6c757d;
+}
+.dash-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.dashboard-header .badge-date {
+    background: linear-gradient(135deg, #4f8cff, #3b6fd4) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 14px rgba(79,140,255,0.3);
+}
+.dash-refresh {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid rgba(79,140,255,0.3);
+    background: #ffffff;
+    color: #3b6fd4;
+    display: grid;
+    place-items: center;
+    transition: background-color 0.3s var(--ease-smooth), color 0.3s var(--ease-smooth), transform 0.3s var(--ease-smooth);
+}
+.dash-refresh i {
+    transition: transform 0.5s var(--ease-smooth);
+}
+.dash-refresh:hover {
+    background: #4f8cff;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+.dash-refresh:hover i {
+    transform: rotate(180deg);
+}
+[data-theme="dark"] .dash-refresh {
+    background: var(--bg-card);
+}
+
+/* ---- Kartu ringkasan ---- */
+.card-gradient-primary {
+    background: linear-gradient(145deg, #0a1e3c 0%, #1a4a7a 100%) !important;
+}
+.card-gradient-gold {
+    background: linear-gradient(145deg, #1a4a7a 0%, #4f8cff 100%) !important;
+}
+.card-gradient-green {
+    background: linear-gradient(145deg, #153a6b 0%, #3b6fd4 100%) !important;
+}
+.card-gradient-blue {
+    background: linear-gradient(145deg, #2c5aa0 0%, #7fb0ff 100%) !important;
+}
+.card-dashboard-premium .stat-number {
+    font-variant-numeric: tabular-nums;
+}
+.card-dashboard-premium .stat-label {
+    letter-spacing: 1px;
+}
+
+/* ---- Kartu putih: warna badge, ikon, dan dekorasi seragam ---- */
+.dashboard-container .card-gradient-white .badge-float {
+    background: rgba(79,140,255,0.12) !important;
+    color: #3b6fd4 !important;
+    border: 1px solid rgba(79,140,255,0.2) !important;
+}
+.dashboard-container .card-gradient-white .stat-icon {
+    color: rgba(79,140,255,0.08) !important;
+}
+.dashboard-container .card-gradient-white .corner-decor {
+    background: radial-gradient(circle at top right, rgba(79,140,255,0.08) 0%, transparent 70%) !important;
+}
+.dashboard-container .card-gradient-white .stat-label {
+    color: #5b6b82 !important;
+    opacity: 1;
+}
+.dashboard-container .card-gradient-white .program-name i {
+    color: #4f8cff !important;
+}
+.dashboard-container .card-gradient-white .program-item {
+    transition: background-color 0.3s var(--ease-smooth);
+    border-radius: 10px;
+}
+.dashboard-container .card-gradient-white .program-item:hover {
+    background: #f1f6ff;
+}
+.dashboard-container .card-gradient-white .table-distribution .progress-thin-custom .bar {
+    background: linear-gradient(90deg, #4f8cff, #3b6fd4) !important;
+}
+
+/* ---- Panel grafik ---- */
+.dash-panel {
+    height: 100%;
+    background: #ffffff;
+    border: 1px solid #eef2f8;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    padding: 18px 20px 16px;
+    transition: transform 0.4s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth);
+}
+.dash-panel:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 40px rgba(10,30,60,0.10);
+}
+.dash-panel-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #5b6b82;
+    margin-bottom: 12px;
+}
+.dash-panel-head i {
+    color: #4f8cff;
+    font-size: 0.95rem;
+}
+.dash-chart {
+    position: relative;
+    height: 240px;
+}
+.dash-chart-wide {
+    height: 300px;
+}
+[data-theme="dark"] .dash-panel {
+    background: var(--bg-card);
+    border-color: var(--border-color);
+}
+[data-theme="dark"] .dash-panel-head {
+    color: var(--text-muted);
+}
+
+/* ---- Tabel distribusi per kelas ---- */
+.dashboard-container .table-distribution td {
+    padding: 6px 4px;
+}
+.dashboard-container .table-distribution .progress-thin-custom {
+    background: #eaf1fc;
+}
+</style>
+<style>
+/* ===== PREVIEW KTS LANDSCAPE: FOTO KIRI, IDENTITAS KANAN ===== */
+.kts-card.kts-ls {
+    width: 330px;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 85.6 / 54;
+    flex-direction: row;
+    gap: 12px;
+    padding: 10px 12px;
+    text-align: left;
+    box-sizing: border-box;
+}
+.kts-card.kts-ls .kts-ls-left {
+    flex: 0 0 36%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border-right: 1px dashed rgba(79,140,255, 0.25);
+    padding-right: 10px;
+    min-width: 0;
+    position: relative;
+    z-index: 1;
+}
+.kts-card.kts-ls .kts-ls-right {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 1;
+}
+.kts-card.kts-ls .kts-foto {
+    width: 84px;
+    height: 100px;
+}
+.kts-card.kts-ls .kts-badge {
+    position: static !important;
+    margin-top: 2px;
+}
+.kts-card.kts-ls .kts-footer {
+    margin-top: auto;
+}
+.kts-card.kts-ls .kts-ls-left {
+    justify-content: space-between;
+}
+.kts-card.kts-ls .kts-ls-left .kts-header {
+    font-size: 7px;
+    margin-bottom: 2px;
+}
+.kts-card.kts-ls .kts-ls-right .kts-nama {
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 2px;
+}
+.kts-card.kts-ls .kts-ls-right .kts-nisn,
+.kts-card.kts-ls .kts-ls-right .kts-nik {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.kts-card.kts-ls .kts-ls-right .kts-alamat {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 2px;
+}
+</style>
+<style>
+/* ===== KTS LANDSCAPE: TITIK DUA SEJAJAR (preview) ===== */
+.kts-card.kts-ls .kts-row {
+    display: grid;
+    grid-template-columns: 30px 8px 1fr;
+    font-size: 7px;
+    line-height: 1.6;
+    color: #495057;
+    margin-bottom: 0;
+}
+.kts-card.kts-ls .kts-row span:first-child {
+    font-weight: 600;
+}
+.kts-card.kts-ls .kts-row span:nth-child(2) {
+    text-align: center;
+}
+.kts-card.kts-ls .kts-row span:last-child {
+    color: #6c757d;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+</style>
+<style>
+/* ===== ALAMAT: TITIK DUA SEJAJAR (landscape preview) ===== */
+.kts-card.kts-ls .kts-alamat-row {
+    align-items: start;
+}
+.kts-card.kts-ls .kts-alamat-row span:last-child {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.4;
+}
+</style>
+<style>
+/* ===== WATERMARK KTS ===== */
+.kts-wm-box {
+    background: var(--bg-card-hover, #f8fafc);
+    border: 1px dashed rgba(79,140,255, 0.35);
+    border-radius: 12px;
+    padding: 12px 14px;
+}
+</style>
+<style>/* ===== LOGO LOGIN BULAT ===== */
+.login-logo {
+    border-radius: 50% !important;
+    overflow: hidden;
+}
+.login-logo img {
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 50% !important;
+    object-fit: contain;
+}
+</style>
+
+<aside id="appSidebar" aria-label="Menu utama">
+    <div class="sbx-top">
+        <div class="sbx-brand">
+            <button type="button" class="sbx-logo" id="sbxLogoBtn" title="Logo lembaga - klik untuk mengganti (Struktur & TTD)"><img id="sbxLogoImg" alt="Logo" src=""><i class="bi bi-mortarboard-fill sbx-logo-ico"></i><span class="sbx-logo-edit"><i class="bi bi-pencil-fill"></i></span></button>
+            <span class="sbx-brand-text"><b>Database Santri</b><small>PPS. Ibnul Jauzy</small></span>
+        </div>
+        <button type="button" id="sbxCollapseBtn" class="sbx-icon-btn" title="Ciutkan / lebarkan sidebar"><i class="bi bi-chevron-double-left"></i></button>
+        <button type="button" id="sbxCloseBtn" class="sbx-icon-btn sbx-mobile-only" title="Tutup menu"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="sbx-search">
+        <i class="bi bi-search"></i>
+        <input type="search" id="sbxSearch" placeholder="Cari menu..." autocomplete="off" aria-label="Cari menu">
+        <kbd>/</kbd>
+    </div>
+    <button type="button" id="sbxSearchIcon" class="sbx-item" title="Cari menu"><i class="bi bi-search"></i></button>
+    <div class="sbx-scroll">
+        <div class="sbx-label-cap">Menu</div>
+        <nav id="sbxNav"></nav>
+        <div id="sbxEmpty"><i class="bi bi-search"></i>Menu tidak ditemukan</div>
+    </div>
+    <div class="sbx-foot">
+        <button type="button" class="sbx-item" id="sbxDark" title="Mode gelap / terang"><i class="bi bi-moon-stars-fill"></i><span class="sbx-text">Tema</span></button>
+        <button type="button" class="sbx-item sbx-logout" id="sbxLogout" title="Keluar"><i class="bi bi-box-arrow-right"></i><span class="sbx-text">Keluar</span></button>
+    </div>
+</aside>
+<div id="sbxBackdrop"></div>
+<button type="button" id="sbxHamburger" aria-label="Buka menu"><i class="bi bi-list"></i></button>
+
+<script>
+(function () {
+    // ----- Konfigurasi menu: setiap item memicu tombol tab yang sudah ada -----
+    var GROUPS = [
+        { id: 'dashboard', label: 'Dashboard', icon: 'bi-grid-1x2-fill', main: '#tab-dashboard', kw: 'beranda ringkasan statistik grafik' },
+        { id: 'data', label: 'Data Santri', icon: 'bi-people-fill', main: '#tab-input', nav: '#dataSubTab', kw: 'database input tambah edit',
+          children: [
+            { label: 'Santri Aktif', icon: 'bi-person-check-fill', sub: 'subtab-aktif-btn', badge: 'badge-count-aktif', cls: 'b-success', kw: 'murid siswa' },
+            { label: 'Data Lulus', icon: 'bi-mortarboard-fill', sub: 'subtab-lulus-btn', badge: 'badge-count-lulus', cls: 'b-primary', kw: 'alumni kelulusan' },
+            { label: 'Data Mutasi', icon: 'bi-arrow-left-right', sub: 'subtab-mutasi-btn', badge: 'badge-count-mutasi', cls: 'b-warning', kw: 'pindah keluar' }
+          ] },
+        { id: 'struktur', label: 'Struktur & Cetak', icon: 'bi-printer-fill', main: '#tab-struktur-cetak', nav: '#strukturCetakSubTab', kw: 'print dokumen',
+          children: [
+            { label: 'Struktur & TTD', icon: 'bi-person-badge', sub: 'subtab-struktur-btn', kw: 'tanda tangan kepala pimpinan lembaga' },
+            { label: 'Cetak KTS', icon: 'bi-credit-card-2-front', sub: 'subtab-kts-btn', kw: 'kartu tanda santri id card' },
+            { label: 'Cetak Surat', icon: 'bi-envelope-paper', sub: 'subtab-surat-btn', kw: 'skbb ska mutasi keterangan' }
+          ] },
+        { id: 'analisis', label: 'Analisis', icon: 'bi-bar-chart-line', main: '#tab-analisis', nav: '#analisisSubTab', kw: 'laporan statistik monitoring',
+          children: [
+            { label: 'Tren Pertumbuhan', icon: 'bi-graph-up-arrow', sub: 'sub-analisis-pertumbuhan', kw: 'jumlah santri tahun naik' },
+            { label: 'Tren Kelulusan', icon: 'bi-trophy', sub: 'sub-analisis-kelulusan', kw: 'lulus alumni tahun' },
+            { label: 'Monitoring NIK & NISN', icon: 'bi-clipboard2-check', sub: 'sub-analisis-monitoring', kw: 'identitas nomor induk kependudukan' },
+            { label: 'Masalah VervalPD', icon: 'bi-shield-exclamation', sub: 'sub-analisis-vervalpd', badge: 'badge-count-vervalpd', cls: 'b-danger', kw: 'verval dapodik error' },
+            { label: 'Kelengkapan Kolom', icon: 'bi-clipboard-data', sub: 'sub-analisis-kelengkapan', badge: 'badge-count-kelengkapan', cls: 'b-warning', kw: 'data kosong isian' },
+            { label: 'Berkas Santri', icon: 'bi-folder-check', sub: 'sub-analisis-berkas', badge: 'badge-count-berkas', cls: 'b-danger', kw: 'ceklis checklist kk akta ijazah skl ktp foto rekap dokumen' }
+          ] }
+    ];
+
+    // pindahkan elemen sidebar ke <body> agar tidak terpengaruh struktur wrapper
+    ['appSidebar', 'sbxBackdrop', 'sbxHamburger'].forEach(function (id) {
+        var el = document.getElementById(id); if (el) document.body.appendChild(el);
+    });
+    // tampilkan sidebar hanya saat aplikasi sudah login (app-wrapper.visible)
+    var wrap = document.querySelector('.app-wrapper');
+    function syncVisible() { document.body.classList.toggle('sbx-on', !!(wrap && wrap.classList.contains('visible'))); }
+    if (wrap) new MutationObserver(syncVisible).observe(wrap, { attributes: true, attributeFilter: ['class'] });
+    syncVisible();
+
+    // logo sidebar = logo hasil upload di Struktur & TTD ("Logo Halaman Login", #previewLogoLogin)
+    var logoSrc = document.getElementById('previewLogoLogin');
+    var logoImg = document.getElementById('sbxLogoImg'), logoBtn = document.getElementById('sbxLogoBtn');
+    function syncLogo() {
+        var ok = !!(logoSrc && logoSrc.getAttribute('src') && logoSrc.style.display !== 'none');
+        if (ok) logoImg.src = logoSrc.src;
+        logoBtn.classList.toggle('has-logo', ok);
+    }
+    if (logoSrc) {
+        new MutationObserver(syncLogo).observe(logoSrc, { attributes: true, attributeFilter: ['src', 'style'] });
+        syncLogo();
+    }
+    // logo kop (cetak) -> pratinjau di halaman Struktur & TTD
+    var kopSrc = document.getElementById('logoPreview'), kopPrev = document.getElementById('previewLogoKop');
+    function syncKop() { if (kopSrc && kopPrev && kopSrc.getAttribute('src')) kopPrev.src = kopSrc.src; }
+    if (kopSrc && kopPrev) { new MutationObserver(syncKop).observe(kopSrc, { attributes: true, attributeFilter: ['src'] }); syncKop(); }
+    // klik logo sidebar -> buka Struktur & TTD (tempat mengganti logo)
+    logoBtn.addEventListener('click', function () {
+        go(GROUPS.filter(function (x) { return x.id === 'struktur'; })[0], 0);
+    });
+
+    var nav = document.getElementById('sbxNav');
+    var search = document.getElementById('sbxSearch');
+    var empty = document.getElementById('sbxEmpty');
+    var body = document.body;
+    var isMobile = function () { return window.matchMedia('(max-width: 991.98px)').matches; };
+
+    // ----- Bangun menu -----
+    function build() {
+        nav.innerHTML = GROUPS.map(function (g) {
+            if (!g.children) {
+                return '<div class="sbx-group" data-g="' + g.id + '"><button type="button" class="sbx-item sbx-leaf" title="' + g.label + '"><i class="bi ' + g.icon + '"></i><span class="sbx-text">' + g.label + '</span></button></div>';
+            }
+            return '<div class="sbx-group" data-g="' + g.id + '">' +
+                '<button type="button" class="sbx-item sbx-head" title="' + g.label + '" aria-expanded="false"><i class="bi ' + g.icon + '"></i><span class="sbx-text">' + g.label + '</span><i class="bi bi-chevron-down sbx-chev"></i></button>' +
+                '<div class="sbx-children"><div>' + g.children.map(function (c, i) {
+                    return '<button type="button" class="sbx-item sbx-leaf" data-i="' + i + '" title="' + c.label + '"><i class="bi ' + c.icon + '"></i><span class="sbx-text">' + c.label + '</span>' +
+                        (c.badge ? '<span class="sbx-badge ' + c.cls + ' sbx-zero" data-src="' + c.badge + '">0</span>' : '') + '</button>';
+                }).join('') + '</div></div></div>';
+        }).join('');
+    }
+
+    function groupEl(id) { return nav.querySelector('.sbx-group[data-g="' + id + '"]'); }
+
+    function openGroup(id, force) {
+        nav.querySelectorAll('.sbx-group').forEach(function (el) {
+            var open = el.dataset.g === id && (force !== false);
+            el.classList.toggle('open', open);
+            var h = el.querySelector('.sbx-head'); if (h) h.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+    }
+
+    // ----- Navigasi: memicu tombol tab yang sudah ada -----
+    function go(g, ci) {
+        var mainBtn = document.querySelector('#myTab [data-bs-target="' + g.main + '"]');
+        if (!mainBtn) return;
+        var wasActive = mainBtn.classList.contains('active');
+        if (!wasActive) mainBtn.click();
+        if (ci != null) {
+            var sb = document.getElementById(g.children[ci].sub);
+            if (sb && (!wasActive || !sb.classList.contains('active'))) sb.click();
+        }
+        if (isMobile()) body.classList.remove('sbx-open');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ----- Sinkron status aktif dari DOM -----
+    function sync() {
+        var mainBtn = document.querySelector('#myTab .nav-link.active');
+        var target = mainBtn && mainBtn.getAttribute('data-bs-target');
+        nav.querySelectorAll('.active').forEach(function (e) { e.classList.remove('active'); });
+        nav.querySelectorAll('.has-active').forEach(function (e) { e.classList.remove('has-active'); });
+        var g = GROUPS.filter(function (x) { return x.main === target; })[0];
+        if (!g) return;
+        var gEl = groupEl(g.id);
+        gEl.classList.add('has-active');
+        if (!g.children) { gEl.querySelector('.sbx-leaf').classList.add('active'); openGroup(null); return; }
+        var act = document.querySelector(g.nav + ' .nav-link.active');
+        g.children.forEach(function (c, i) {
+            if (act && act.id === c.sub) gEl.querySelector('.sbx-leaf[data-i="' + i + '"]').classList.add('active');
+        });
+        openGroup(g.id);
+    }
+
+    // ----- Badge ikut angka dari tab lama -----
+    function bindBadges() {
+        nav.querySelectorAll('.sbx-badge').forEach(function (b) {
+            var srcEl = document.getElementById(b.dataset.src);
+            if (!srcEl) return;
+            var upd = function () {
+                var t = (srcEl.textContent || '').trim();
+                b.textContent = t;
+                b.classList.toggle('sbx-zero', !t || t === '0');
+            };
+            upd();
+            new MutationObserver(upd).observe(srcEl, { childList: true, characterData: true, subtree: true });
+        });
+    }
+
+    // ----- Pencarian menu -----
+    function match(x, q) { return (x.label + ' ' + (x.kw || '')).toLowerCase().indexOf(q) > -1; }
+    function doSearch() {
+        var q = search.value.trim().toLowerCase();
+        nav.classList.toggle('searching', !!q);
+        var any = false;
+        GROUPS.forEach(function (g) {
+            var gEl = groupEl(g.id), show;
+            if (g.children) {
+                var gm = !q || match(g, q), vis = false;
+                g.children.forEach(function (c, i) {
+                    var m = !q || gm || match(c, q);
+                    gEl.querySelector('.sbx-leaf[data-i="' + i + '"]').classList.toggle('sbx-hide', !m);
+                    if (m) vis = true;
+                });
+                show = vis;
+            } else { show = !q || match(g, q); }
+            gEl.classList.toggle('sbx-hide', !show);
+            if (show) any = true;
+        });
+        empty.style.display = any ? 'none' : 'block';
+    }
+    function clearSearch() { search.value = ''; doSearch(); }
+    function focusSearch() {
+        if (isMobile()) body.classList.add('sbx-open');
+        else if (body.classList.contains('sbx-collapsed')) setCollapsed(false);
+        setTimeout(function () { search.focus(); search.select(); }, 60);
+    }
+
+    function setCollapsed(v) {
+        body.classList.toggle('sbx-collapsed', v);
+        try { localStorage.setItem('sbxCollapsed', v ? '1' : '0'); } catch (e) {}
+    }
+
+    // ----- Event -----
+    build();
+    nav.addEventListener('click', function (e) {
+        var leaf = e.target.closest('.sbx-leaf'), head = e.target.closest('.sbx-head');
+        if (leaf) {
+            var gid = leaf.closest('.sbx-group').dataset.g;
+            var g = GROUPS.filter(function (x) { return x.id === gid; })[0];
+            go(g, leaf.dataset.i != null ? parseInt(leaf.dataset.i, 10) : null);
+            if (search.value) clearSearch();
+        } else if (head) {
+            var el = head.closest('.sbx-group');
+            if (!isMobile() && body.classList.contains('sbx-collapsed')) { setCollapsed(false); openGroup(el.dataset.g); return; }
+            openGroup(el.dataset.g, !el.classList.contains('open'));
+        }
+    });
+    search.addEventListener('input', doSearch);
+    search.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+            var first = nav.querySelector('.sbx-group:not(.sbx-hide) .sbx-leaf:not(.sbx-hide)');
+            if (first) { first.click(); search.blur(); }
+        } else if (e.key === 'Escape') { clearSearch(); search.blur(); }
+    });
+    document.addEventListener('keydown', function (e) {
+        var t = e.target, typing = t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable);
+        if ((e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
+            if (!document.querySelector('.app-wrapper.visible')) return;
+            if (document.querySelector('.modal.show')) return;
+            e.preventDefault(); focusSearch();
+        }
+    });
+    document.getElementById('sbxSearchIcon').addEventListener('click', focusSearch);
+    document.getElementById('sbxCollapseBtn').addEventListener('click', function () { setCollapsed(!body.classList.contains('sbx-collapsed')); });
+    document.getElementById('sbxHamburger').addEventListener('click', function () { body.classList.add('sbx-open'); });
+    document.getElementById('sbxCloseBtn').addEventListener('click', function () { body.classList.remove('sbx-open'); });
+    document.getElementById('sbxBackdrop').addEventListener('click', function () { body.classList.remove('sbx-open'); });
+    window.addEventListener('resize', function () { if (!isMobile()) body.classList.remove('sbx-open'); });
+    document.getElementById('sbxDark').addEventListener('click', function () { var b = document.getElementById('darkModeToggle'); if (b) b.click(); });
+    document.getElementById('sbxLogout').addEventListener('click', function () { var b = document.getElementById('logoutBtn'); if (b) b.click(); });
+
+    try { if (localStorage.getItem('sbxCollapsed') === '1') body.classList.add('sbx-collapsed'); } catch (e) {}
+
+    // sinkron saat tab apa pun berganti
+    ['#myTab', '#dataSubTab', '#strukturCetakSubTab', '#analisisSubTab'].forEach(function (s) {
+        var el = document.querySelector(s);
+        if (el) new MutationObserver(sync).observe(el, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    });
+    bindBadges();
+    sync();
+})();
+</script>
+
+
     <!-- ===== MODAL ZOOM CHART ===== -->
     <div class="modal fade chart-fullscreen-modal" id="chartZoomModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-fullscreen">
@@ -10536,7 +12034,7 @@ window.refreshMonitoringIfActive = function() {
             } else {
                 appWrapper.classList.remove('visible');
                 logoutBtn.classList.add('d-none');
-                loginModal.show();
+                window.tampilkanModalLogin();
                 loginBtn.classList.remove('loading');
                 loginBtn.disabled = false;
             }
@@ -10606,7 +12104,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 
                 // Tampilkan login modal setelah modal logout tertutup
                 setTimeout(() => {
-                    loginModal.show();
+                    window.tampilkanModalLogin();
                 }, 300);
                 
             } catch (error) {
@@ -10937,7 +12435,105 @@ window.updateDataSubTabBadges = async function() {
             tbody.innerHTML = html;
         }
 
+        // ===== GRAFIK & ANIMASI DASHBOARD =====
+        function dashMakeChart(id, config) {
+            const el = document.getElementById(id);
+            if (!el || typeof Chart === 'undefined') return;
+            if (el._dashChart) el._dashChart.destroy();
+            el._dashChart = new Chart(el, config);
+        }
+
+        function renderDashboardCharts(stats) {
+            if (typeof Chart === 'undefined') return;
+            Chart.defaults.font.family = "'Inter', sans-serif";
+            Chart.defaults.color = getComputedStyle(document.documentElement).getPropertyValue('--text-muted').trim() || '#6c757d';
+
+            const donutOpts = {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '66%',
+                animation: { animateRotate: true, duration: 900, easing: 'easeOutQuart' },
+                plugins: {
+                    legend: { position: 'bottom', labels: { usePointStyle: true, padding: 14, font: { size: 11, weight: '600' } } }
+                }
+            };
+
+            dashMakeChart('chartGender', {
+                type: 'doughnut',
+                data: { labels: ['Laki-laki', 'Perempuan'],
+                        datasets: [{ data: [stats.L, stats.P], backgroundColor: ['#1a4a7a', '#7fb0ff'], borderWidth: 0, hoverOffset: 8 }] },
+                options: donutOpts
+            });
+
+            dashMakeChart('chartProgram', {
+                type: 'doughnut',
+                data: { labels: ['Reguler', 'Tahfidz', 'Bahasa Arab'],
+                        datasets: [{ data: [stats.prog.reguler, stats.prog.tahfidz, stats.prog.arab],
+                                     backgroundColor: ['#1a4a7a', '#4f8cff', '#bcd6ff'], borderWidth: 0, hoverOffset: 8 }] },
+                options: donutOpts
+            });
+
+            dashMakeChart('chartEmis', {
+                type: 'doughnut',
+                data: { labels: ['Masuk EMIS', 'Belum Masuk'],
+                        datasets: [{ data: [stats.emis.masuk, stats.emis.tidak], backgroundColor: ['#4f8cff', '#dbe3f0'], borderWidth: 0, hoverOffset: 8 }] },
+                options: donutOpts
+            });
+
+            const kelasKeys = Object.keys(stats.kelas).sort((a, b) => {
+                const na = parseInt(a), nb = parseInt(b);
+                if (!isNaN(na) && !isNaN(nb)) return na - nb;
+                return a.localeCompare(b);
+            });
+            const blues = ['#0a1e3c', '#1a4a7a', '#3b6fd4', '#4f8cff', '#7fb0ff', '#bcd6ff'];
+            dashMakeChart('chartKelas', {
+                type: 'bar',
+                data: {
+                    labels: kelasKeys,
+                    datasets: [{
+                        label: 'Jumlah santri',
+                        data: kelasKeys.map(k => stats.kelas[k]),
+                        backgroundColor: kelasKeys.map((_, i) => blues[i % blues.length]),
+                        borderRadius: 8,
+                        maxBarThickness: 56
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: { duration: 900, easing: 'easeOutQuart' },
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: 'rgba(120,130,150,0.12)' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        function animateDashboardCounts() {
+            const ids = ['stat-total', 'stat-l-total', 'stat-p-total', 'stat-lulus', 'stat-mutasi',
+                         'total-wustha', 'total-ulya', 'w-l', 'w-p', 'u-l', 'u-p',
+                         'p-reguler', 'p-tahfidz', 'p-arab', 'stat-emis-masuk', 'stat-emis-tidak'];
+            ids.forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const target = parseInt(el.textContent, 10);
+                if (isNaN(target)) return;
+                const start = performance.now();
+                const dur = 900;
+                const step = (now) => {
+                    const t = Math.min((now - start) / dur, 1);
+                    el.textContent = Math.round(target * (1 - Math.pow(1 - t, 3)));
+                    if (t < 1) requestAnimationFrame(step);
+                };
+                el.textContent = 0;
+                requestAnimationFrame(step);
+            });
+        }
+
         window.renderDashboard = async () => {
+            loadKTSWatermark();
             const loader = document.getElementById('loader');
             loader.style.display = 'flex';
 
@@ -11035,7 +12631,7 @@ window.updateDataSubTabBadges = async function() {
                     'linear-gradient(90deg, #9b59b6, #8e44ad)',
                     'linear-gradient(90deg, #1abc9c, #16a085)',
                     'linear-gradient(90deg, #e74c3c, #c0392b)',
-                    'linear-gradient(90deg, #c9a84c, #a8893a)'
+                    'linear-gradient(90deg, #4f8cff, #3b6fd4)'
                 ];
                 let colorIndex = 0;
 
@@ -11064,6 +12660,8 @@ window.updateDataSubTabBadges = async function() {
                     });
 
                 renderGenderPerKelas(snapshot.docs);
+                renderDashboardCharts(stats);
+                animateDashboardCounts();
 
             } catch (error) {
                 console.error("Dashboard Error:", error);
@@ -13041,6 +14639,8 @@ window.switchAnalisisSubTab = async function(tab) {
             if (btn) { btn.style.display = 'inline-flex'; btn.style.visibility = 'visible'; }
         } else if (tab === 'kelengkapan') {           // ⬅️ TAMBAHKAN INI
             await loadKelengkapanKolom();
+        } else if (tab === 'berkas') {
+            await loadBerkasSantri();
         }
     } catch (error) {
         console.error("Error switching analisis sub-tab:", error);
@@ -17989,7 +19589,7 @@ window.validateKodePos = async function(kodePosValue, fieldLabel = 'Kode Pos', f
                 
                 const loginLogo = document.querySelector('.login-logo');
                 if (loginLogo) {
-                    loginLogo.innerHTML = `<img src="${base64String}" style="width: 60px; height: 60px; object-fit: contain; border-radius: 12px;">`;
+                    loginLogo.innerHTML = `<img src="${base64String}" style="width: 100%; height: 100%; object-fit: contain; border-radius: 50%; background: #ffffff; padding: 6px; box-sizing: border-box;">`;
                 }
                 
                 alert('✅ Logo login berhasil disimpan!');
@@ -18009,7 +19609,7 @@ window.validateKodePos = async function(kodePosValue, fieldLabel = 'Kode Pos', f
                     if (logoData.logo) {
                         const loginLogo = document.querySelector('.login-logo');
                         if (loginLogo) {
-                            loginLogo.innerHTML = `<img src="${logoData.logo}" style="width: 60px; height: 60px; object-fit: contain; border-radius: 12px;">`;
+                            loginLogo.innerHTML = `<img src="${logoData.logo}" style="width: 100%; height: 100%; object-fit: contain; border-radius: 50%; background: #ffffff; padding: 6px; box-sizing: border-box;">`;
                         }
                         
                         const preview = document.getElementById('previewLogoLogin');
@@ -18043,6 +19643,168 @@ window.validateKodePos = async function(kodePosValue, fieldLabel = 'Kode Pos', f
                 alert('✅ Logo login berhasil dihapus!');
             } catch (error) {
                 alert('❌ Gagal menghapus logo: ' + error.message);
+            } finally {
+                loader.style.display = 'none';
+            }
+        };
+
+        // ===== BACKGROUND HALAMAN LOGIN =====
+        // Dokumen Firestore dibatasi ±1 MiB, jadi string gambar dibatasi ±900 KB
+        const BG_LOGIN_MAX_CHARS = 900000;
+
+        function applyLoginBackground(dataUrl) {
+            const modalEl = document.getElementById('loginModal');
+            if (!modalEl) return;
+            // simpan salinan lokal agar kunjungan berikutnya langsung memakai background ini
+            try {
+                if (dataUrl) localStorage.setItem('loginBgCache', dataUrl);
+                else localStorage.removeItem('loginBgCache');
+            } catch (e) {}
+            if (dataUrl) {
+                // lapisan gelap transparan di atas foto agar form tetap terbaca
+                modalEl.style.backgroundColor = '#0b1d3a';
+                modalEl.style.backgroundImage =
+                    `linear-gradient(rgba(10, 25, 60, 0.45), rgba(10, 25, 60, 0.45)), url("${dataUrl}")`;
+                modalEl.style.backgroundSize = 'cover'; // foto memenuhi seluruh layar/area aplikasi
+                modalEl.style.backgroundPosition = 'center';
+                modalEl.style.backgroundRepeat = 'no-repeat';
+                modalEl.classList.add('login-has-bg');
+            } else {
+                modalEl.style.backgroundColor = '';
+                modalEl.style.backgroundImage = '';
+                modalEl.style.backgroundSize = '';
+                modalEl.style.backgroundPosition = '';
+                modalEl.style.backgroundRepeat = '';
+                modalEl.classList.remove('login-has-bg');
+            }
+        }
+
+        // Perkecil dimensi & turunkan kualitas JPEG sampai string base64 muat di batas Firestore
+        function compressLoginBackground(file) {
+            return new Promise((resolve, reject) => {
+                const objectUrl = URL.createObjectURL(file);
+                const img = new Image();
+                img.onload = () => {
+                    URL.revokeObjectURL(objectUrl);
+                    let maxSide = 1920;
+                    let result = null;
+                    while (maxSide >= 640 && !result) {
+                        const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+                        const canvas = document.createElement('canvas');
+                        canvas.width = Math.round(img.width * scale);
+                        canvas.height = Math.round(img.height * scale);
+                        const ctx = canvas.getContext('2d');
+                        ctx.fillStyle = '#ffffff'; // PNG transparan tidak jadi hitam saat jadi JPEG
+                        ctx.fillRect(0, 0, canvas.width, canvas.height);
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        for (const q of [0.85, 0.75, 0.65, 0.55, 0.45]) {
+                            const candidate = canvas.toDataURL('image/jpeg', q);
+                            if (candidate.length <= BG_LOGIN_MAX_CHARS) { result = candidate; break; }
+                        }
+                        maxSide = Math.round(maxSide * 0.8);
+                    }
+                    if (result) resolve(result);
+                    else reject(new Error('Foto terlalu besar meski sudah dikompres. Coba foto lain.'));
+                };
+                img.onerror = () => {
+                    URL.revokeObjectURL(objectUrl);
+                    reject(new Error('Gambar tidak bisa dibaca.'));
+                };
+                img.src = objectUrl;
+            });
+        }
+
+        window.uploadBgLogin = async (event) => {
+            const file = event.target.files[0];
+            if (!file) return;
+            if (!file.type.startsWith('image/')) {
+                alert('Upload file gambar!');
+                event.target.value = '';
+                return;
+            }
+            if (file.size > 15 * 1024 * 1024) {
+                alert('Ukuran file maksimal 15MB.');
+                event.target.value = '';
+                return;
+            }
+
+            const loader = document.getElementById('loader');
+            loader.style.display = 'flex';
+
+            try {
+                const dataUrl = await compressLoginBackground(file);
+
+                await setDoc(doc(db, "konfigurasi", "login_background"), {
+                    image: dataUrl,
+                    fileName: file.name,
+                    updated_at: serverTimestamp()
+                });
+
+                const preview = document.getElementById('previewBgLogin');
+                preview.src = dataUrl;
+                preview.style.display = 'block';
+                applyLoginBackground(dataUrl);
+
+                alert('✅ Background login berhasil disimpan!');
+            } catch (error) {
+                alert('❌ Gagal menyimpan background: ' + error.message);
+            } finally {
+                loader.style.display = 'none';
+                event.target.value = '';
+            }
+        };
+
+        window.loadLoginBackground = async () => {
+            try {
+                const bgDoc = await getDoc(doc(db, "konfigurasi", "login_background"));
+                const image = bgDoc.exists() ? bgDoc.data().image : null;
+                applyLoginBackground(image || null);
+
+                const preview = document.getElementById('previewBgLogin');
+                if (preview) {
+                    preview.src = image || '';
+                    preview.style.display = image ? 'block' : 'none';
+                }
+            } catch (error) {
+                console.error("Gagal memuat background login:", error);
+            }
+        };
+
+        // Tampilkan modal login setelah background siap (tanpa background bawaan yang berganti)
+        window.tampilkanModalLogin = function() {
+            const tampil = () => bootstrap.Modal.getOrCreateInstance(document.getElementById('loginModal')).show();
+            const bgCache = localStorage.getItem('loginBgCache');
+            if (bgCache) {
+                applyLoginBackground(bgCache);   // langsung tampil dengan background terakhir
+                tampil();
+                window.loadLoginBackground();    // perbarui dari Firestore di belakang layar
+                window.loadLogoLogin();
+                return;
+            }
+            // kunjungan pertama: tunggu background & logo, maksimal 3 detik
+            Promise.race([
+                Promise.all([window.loadLoginBackground(), window.loadLogoLogin()]),
+                new Promise(resolve => setTimeout(resolve, 3000))
+            ]).then(tampil);
+        };
+
+        window.hapusBgLogin = async () => {
+            if (!confirm("Yakin ingin menghapus background login?")) return;
+
+            const loader = document.getElementById('loader');
+            loader.style.display = 'flex';
+
+            try {
+                await deleteDoc(doc(db, "konfigurasi", "login_background"));
+
+                applyLoginBackground(null);
+                const preview = document.getElementById('previewBgLogin');
+                preview.style.display = 'none';
+                preview.src = '';
+
+                alert('✅ Background login berhasil dihapus!');
+            } catch (error) {
+                alert('❌ Gagal menghapus background: ' + error.message);
             } finally {
                 loader.style.display = 'none';
             }
@@ -19234,7 +20996,287 @@ window.populateKTSSelect = async () => {
 };
 
 
+// ===== WATERMARK KTS =====
+let ktsWatermark = null;   // { image, w, h, opacity } — kondisi kerja (bisa belum disimpan)
+let ktsWmLoaded = false;
+let ktsWmDirty = false;
+
+function ktsWmRefreshPreview() {
+    if (document.querySelector('#ktsPreviewWrapper .kts-prev-item')) window.previewKTS();
+}
+
+function ktsWmStatusText() {
+    if (!ktsWatermark || !ktsWatermark.image) {
+        return ktsWmDirty ? 'Watermark dihapus (belum disimpan).' : 'Belum ada watermark.';
+    }
+    const info = `lebar ${ktsWatermark.w} mm × tinggi ${ktsWatermark.h} mm · transparansi ${Math.round(ktsWatermark.opacity * 100)}%`;
+    return ktsWmDirty ? `Perubahan belum disimpan ke database · ${info}` : `Tersimpan di database · ${info}`;
+}
+
+function ktsWmSetStatus() {
+    const el = document.getElementById('ktsWmStatus');
+    if (!el) return;
+    el.textContent = ktsWmStatusText();
+    el.className = `small d-block mt-2 ${ktsWmDirty ? 'text-warning' : 'text-muted'}`;
+}
+
+function ktsWmFillForm() {
+    const wEl = document.getElementById('ktsWmW');
+    const hEl = document.getElementById('ktsWmH');
+    const oEl = document.getElementById('ktsWmOpacity');
+    if (ktsWatermark && wEl) {
+        wEl.value = ktsWatermark.w;
+        hEl.value = ktsWatermark.h;
+        oEl.value = Math.round(ktsWatermark.opacity * 100);
+    }
+    ktsWmSetStatus();
+}
+
+function ktsWmReadInputs() {
+    const clamp = (v, min, max, def) => {
+        const n = parseFloat(v);
+        return isNaN(n) ? def : Math.min(max, Math.max(min, n));
+    };
+    return {
+        w: clamp(document.getElementById('ktsWmW').value, 3, 120, 50),
+        h: clamp(document.getElementById('ktsWmH').value, 3, 120, 30),
+        opacity: clamp(document.getElementById('ktsWmOpacity').value, 0, 100, 10) / 100
+    };
+}
+
+function ktsWmLoadImage(src) {
+    return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error('gambar tidak bisa dibaca'));
+        img.src = src;
+    });
+}
+
+// buang area kosong (transparan / putih) di tepi gambar agar tidak ada margin
+function ktsWmTrim(img) {
+    const s = Math.min(1, 400 / Math.max(img.width, img.height));
+    const w = Math.max(1, Math.round(img.width * s));
+    const h = Math.max(1, Math.round(img.height * s));
+    const probe = document.createElement('canvas');
+    probe.width = w;
+    probe.height = h;
+    const pctx = probe.getContext('2d', { willReadFrequently: true });
+    pctx.drawImage(img, 0, 0, w, h);
+    const px = pctx.getImageData(0, 0, w, h).data;
+
+    let minX = w, minY = h, maxX = -1, maxY = -1;
+    for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+            const i = (y * w + x) * 4;
+            if (px[i + 3] < 16) continue;                                   // transparan
+            if (px[i] > 240 && px[i + 1] > 240 && px[i + 2] > 240) continue; // putih
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+        }
+    }
+
+    const out = document.createElement('canvas');
+    if (maxX < 0) {
+        out.width = img.width;
+        out.height = img.height;
+        out.getContext('2d').drawImage(img, 0, 0);
+        return out;
+    }
+    const k = 1 / s;
+    const sx = Math.floor(minX * k);
+    const sy = Math.floor(minY * k);
+    const sw = Math.min(img.width - sx, Math.ceil((maxX + 1) * k) - sx);
+    const sh = Math.min(img.height - sy, Math.ceil((maxY + 1) * k) - sy);
+    out.width = sw;
+    out.height = sh;
+    out.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
+    return out;
+}
+
+// perkecil dan encode agar muat di Firestore (maks. ±700 KB)
+function ktsWmEncode(canvas) {
+    let out = null;
+    for (const max of [800, 600, 400]) {
+        const scale = Math.min(1, max / Math.max(canvas.width, canvas.height));
+        const c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(canvas.width * scale));
+        c.height = Math.max(1, Math.round(canvas.height * scale));
+        c.getContext('2d').drawImage(canvas, 0, 0, c.width, c.height);
+        out = c.toDataURL('image/png');
+        if (out.length <= 700000) break;
+        // JPEG tidak punya transparansi: isi latar putih dulu
+        const j = document.createElement('canvas');
+        j.width = c.width;
+        j.height = c.height;
+        const jx = j.getContext('2d');
+        jx.fillStyle = '#ffffff';
+        jx.fillRect(0, 0, j.width, j.height);
+        jx.drawImage(c, 0, 0);
+        out = j.toDataURL('image/jpeg', 0.85);
+        if (out.length <= 700000) break;
+    }
+    return out;
+}
+
+async function ktsWmResizeImage(file) {
+    const url = URL.createObjectURL(file);
+    try {
+        const img = await ktsWmLoadImage(url);
+        const trimmed = ktsWmTrim(img);
+        return { image: ktsWmEncode(trimmed), aspect: trimmed.width / trimmed.height };
+    } finally {
+        URL.revokeObjectURL(url);
+    }
+}
+
+window.loadKTSWatermark = async () => {
+    if (ktsWmLoaded) return;
+    ktsWmLoaded = true;
+    try {
+        const snap = await getDoc(doc(db, 'konfigurasi', 'kts_watermark'));
+        if (snap.exists() && snap.data().image && !ktsWmDirty) {
+            const d = snap.data();
+            const img = await ktsWmLoadImage(d.image);
+            const trimmed = ktsWmTrim(img);
+            const isTrimmed = trimmed.width !== img.width || trimmed.height !== img.height;
+            ktsWatermark = {
+                image: isTrimmed ? ktsWmEncode(trimmed) : d.image,
+                aspect: trimmed.width / trimmed.height,
+                w: d.w || 50,
+                h: d.h || 30,
+                opacity: typeof d.opacity === 'number' ? d.opacity : 0.1
+            };
+        }
+    } catch (e) {
+        console.error('Gagal memuat watermark KTS:', e);
+    }
+    if (!ktsWmDirty) ktsWmFillForm();
+    ktsWmRefreshPreview();
+};
+
+// simpan watermark ke database (konfigurasi/kts_watermark), bukan ke browser
+async function ktsWmPersist() {
+    if (!ktsWatermark || !ktsWatermark.image) return false;
+    const loader = document.getElementById('loader');
+    loader.style.display = 'flex';
+    try {
+        await setDoc(doc(db, 'konfigurasi', 'kts_watermark'), {
+            image: ktsWatermark.image,
+            w: ktsWatermark.w,
+            h: ktsWatermark.h,
+            opacity: ktsWatermark.opacity,
+            aspect: ktsWatermark.aspect || null,
+            updated_at: serverTimestamp()
+        });
+        ktsWmDirty = false;
+        ktsWmSetStatus();
+        ktsWmRefreshPreview();
+        return true;
+    } catch (e) {
+        ktsWmDirty = true;
+        ktsWmSetStatus();
+        alert('❌ Gagal menyimpan ke database: ' + e.message);
+        return false;
+    } finally {
+        loader.style.display = 'none';
+    }
+}
+
+window.ktsWmFileChanged = async (input) => {
+    const file = input.files[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+        alert('Pilih file gambar!');
+        input.value = '';
+        return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+        alert('Ukuran gambar maksimal 2MB.');
+        input.value = '';
+        return;
+    }
+    try {
+        const { image, aspect } = await ktsWmResizeImage(file);
+        ktsWatermark = { image, aspect, ...ktsWmReadInputs() };
+        if (document.getElementById('ktsWmLock').checked) {
+            ktsWatermark.h = Math.round((ktsWatermark.w / aspect) * 10) / 10;
+            document.getElementById('ktsWmH').value = ktsWatermark.h;
+        }
+        ktsWmDirty = true;
+        // langsung disimpan ke database setelah upload
+        const ok = await ktsWmPersist();
+        if (ok) {
+            input.value = '';
+            alert('✅ Watermark KTS berhasil diupload dan disimpan ke database.');
+        }
+    } catch (e) {
+        alert('Gagal memproses gambar: ' + e.message);
+    }
+};
+
+window.ktsWmDimChanged = (which) => {
+    const lock = document.getElementById('ktsWmLock').checked;
+    const aspect = ktsWatermark && ktsWatermark.aspect;
+    if (lock && aspect) {
+        const wEl = document.getElementById('ktsWmW');
+        const hEl = document.getElementById('ktsWmH');
+        if (which === 'w') {
+            const w = parseFloat(wEl.value);
+            if (!isNaN(w)) hEl.value = Math.round((w / aspect) * 10) / 10;
+        } else {
+            const h = parseFloat(hEl.value);
+            if (!isNaN(h)) wEl.value = Math.round((h * aspect) * 10) / 10;
+        }
+    }
+    window.ktsWmInputChanged();
+};
+
+window.ktsWmInputChanged = () => {
+    if (!ktsWatermark || !ktsWatermark.image) return;
+    ktsWatermark = { ...ktsWatermark, ...ktsWmReadInputs() };
+    ktsWmDirty = true;
+    ktsWmSetStatus();
+    ktsWmRefreshPreview();
+};
+
+window.saveKTSWatermark = async () => {
+    if (!ktsWatermark || !ktsWatermark.image) {
+        alert('Pilih gambar watermark terlebih dahulu.');
+        return;
+    }
+    const ok = await ktsWmPersist();
+    if (ok) alert('✅ Pengaturan watermark KTS berhasil disimpan ke database!');
+};
+
+window.removeKTSWatermark = async () => {
+    const ok = await showConfirmModal({
+        title: 'Hapus Watermark',
+        message: 'Hapus watermark dari semua kartu KTS?',
+        type: 'danger',
+        okText: 'Ya, Hapus'
+    });
+    if (!ok) return;
+    const loader = document.getElementById('loader');
+    loader.style.display = 'flex';
+    try {
+        await setDoc(doc(db, 'konfigurasi', 'kts_watermark'), { image: null, updated_at: serverTimestamp() });
+        ktsWatermark = null;
+        ktsWmDirty = false;
+        document.getElementById('ktsWmFile').value = '';
+        ktsWmFillForm();
+        ktsWmRefreshPreview();
+    } catch (e) {
+        alert('❌ Gagal menghapus watermark: ' + e.message);
+    } finally {
+        loader.style.display = 'none';
+    }
+};
+
 window.updateKTSData = async () => {
+    loadKTSWatermark();
     const status = document.getElementById('ktsStatus').value;
     const kelas = document.getElementById('ktsKelas').value;
     const jenjang = document.getElementById('ktsJenjang').value;
@@ -19309,7 +21351,7 @@ window.updateKTSData = async () => {
                     <div class="ornament orn-2">✦</div>
                     <div class="ornament orn-3">✦</div>
                     <div class="text-muted text-center w-100 py-5" style="color: rgba(255,255,255,0.4) !important; position: relative; z-index: 2;">
-                        <i class="bi bi-credit-card-2-front fs-1 d-block mb-3" style="color: rgba(201, 168, 76, 0.3);"></i>
+                        <i class="bi bi-credit-card-2-front fs-1 d-block mb-3" style="color: rgba(79,140,255, 0.3);"></i>
                         <p style="color: rgba(255,255,255,0.5);">Tidak ada data santri yang sesuai dengan filter</p>
                         <p class="small" style="color: rgba(255,255,255,0.3);">Ubah filter atau pilih santri lain</p>
                     </div>
@@ -19318,95 +21360,59 @@ window.updateKTSData = async () => {
             }
 
             let html = '';
+            const isLS = document.getElementById('ktsOrientasi').value === 'landscape';
             const logoImg = document.getElementById('logoPreview');
             const logoUrl = logoImg ? logoImg.src : '';
             const namaKepala = dataStrukturGlobal.namaKepala || 'Kepala PPS. Ibnul Jauzy';
             const ttdKepala = dataStrukturGlobal.ttdKepala || '';
             
             ktsDataCache.forEach((data) => {
-                const nama = data.nama || 'Tanpa Nama';
-                const kelas = data.kls_now || '-';
-                const nisn = data.nisn || '-';
-                const nik = data.nik || '-';
-                const ttl = `${data.tmp_lahir || '-'}, ${data.tgl_lahir || '-'}`;
-                const foto = data.foto || '';
-                const status = data.stat_akhir || 'Aktif';
-                const statusClass = status.toLowerCase().replace(' ', '-');
-                
-                const alamat = data.alamat || '';
-                const desa = data.desa || '';
-                const kec = data.kec || '';
-                const kab = data.kab || '';
-                const prov = data.prov || '';
-                
-                let alamatLengkap = '';
-                if (alamat) alamatLengkap += alamat;
-                if (desa) alamatLengkap += (alamatLengkap ? ', ' : '') + `Desa ${desa}`;
-                if (kec) alamatLengkap += (alamatLengkap ? ', ' : '') + `Kec. ${kec}`;
-                if (kab) alamatLengkap += (alamatLengkap ? ', ' : '') + `Kab. ${kab}`;
-                if (prov) alamatLengkap += (alamatLengkap ? ', ' : '') + prov;
-                
-                html += `
-                    <div class="kts-card">
-                        <div class="card-bg-pattern"></div>
-                        <div class="card-watermark">✦</div>
-                        <div class="kts-border-decor"></div>
-                        <div class="corner-accent tl"></div>
-                        <div class="corner-accent tr"></div>
-                        <div class="corner-accent bl"></div>
-                        <div class="corner-accent br"></div>
-                        
-                        ${logoUrl ? `<img src="${logoUrl}" class="kts-logo" alt="Logo">` : ''}
-                        <div class="kts-header">Kartu Tanda Santri</div>
-                        
-                        ${foto ? `<img src="${foto}" class="kts-foto" alt="Foto">` : `<div class="kts-foto" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg, #f8f9fa, #e9ecef);font-size:8px;color:#adb5bd;border:2px dashed #dee2e6;">No Foto</div>`}
-                        
-                        <div class="kts-nama">${nama}</div>
-                        <div class="kts-kelas">Kelas ${kelas}</div>
-                        <div class="kts-nisn">NISN: ${nisn}</div>
-                        <div class="kts-nik">NIK: ${nik}</div>
-                        <div class="kts-ttl">${ttl}</div>
-                        ${alamatLengkap ? `<div class="kts-alamat">${alamatLengkap}</div>` : ''}
-                        
-                        <div class="kts-badge ${statusClass}">${status}</div>
-                        
-                        <div class="kts-footer">
-                            <div class="kts-label-kepala">Diketahui oleh Kepala Sekolah</div>
-                            <div class="kts-ttd">
-                                ${ttdKepala ? `
-                                    <div style="display: flex; justify-content: center; align-items: center; width: 100%; max-height: 24px; overflow: hidden;">
-                                        <img src="${ttdKepala}" style="max-height: 24px; max-width: 55px; width: auto; height: auto; object-fit: contain;" alt="Tanda Tangan">
-                                    </div>
-                                ` : ''}
-                                <span class="kts-nama-kepala">${namaKepala}</span>
-                            </div>
-                            <div class="kts-lembaga">PPS. Ibnul Jauzy</div>
-                        </div>
-                    </div>
-                `;
+                const itemWidth = isLS ? '363px' : '170px';
+                html += `<div class="kts-prev-item" style="width: ${itemWidth}; max-width: 100%;">${buildKTSCardHTML(data, isLS, logoUrl, namaKepala, ttdKepala)}</div>`;
             });
 
             wrapper.innerHTML = html;
         };
 
         // ===== CETAK KTS =====
-        window.printKTS = () => {
-            if (ktsDataCache.length === 0) {
-                alert("Tidak ada data santri. Silakan filter atau pilih santri terlebih dahulu.");
-                return;
-            }
+        // ===== PENGATURAN LAYOUT CETAK KTS =====
+        const KTS_PAPER_MM = { A4: [210, 297], F4: [215, 330], Letter: [216, 279] }; // [lebar, tinggi] portrait
+        const KTS_CARD_H_MM = 65.6; // perkiraan tinggi satu KTS (min-height 248px)
 
+        function getKTSLayout() {
             const ukuran = document.getElementById('ktsUkuran').value;
-            const logoImg = document.getElementById('logoPreview');
-            const logoUrl = logoImg ? logoImg.src : '';
-            const namaKepala = dataStrukturGlobal.namaKepala || 'Kepala PPS. Ibnul Jauzy';
-            const ttdKepala = dataStrukturGlobal.ttdKepala || '';
-            
-            let printContent = `
-                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 10px; max-width: ${ukuran === 'A4' ? '210mm' : '215mm'}; margin: 0 auto;">
-            `;
-            
-            ktsDataCache.forEach((data) => {
+            const orient = document.getElementById('ktsOrientasi').value === 'landscape' ? 'landscape' : 'portrait';
+            const kolom = Math.min(6, Math.max(1, parseInt(document.getElementById('ktsKolom').value, 10) || 4));
+            const margin = Math.max(0, parseFloat(document.getElementById('ktsMargin').value) || 0);
+            const gap = Math.max(0, parseFloat(document.getElementById('ktsGap').value) || 0);
+            let [w, h] = KTS_PAPER_MM[ukuran] || KTS_PAPER_MM.A4;
+            if (orient === 'landscape') [w, h] = [h, w];
+            const usableW = w - margin * 2;
+            const usableH = h - margin * 2;
+            const cardW = (usableW - (kolom - 1) * gap) / kolom;
+            const cardH = orient === 'landscape' ? cardW * 54 / 85.6 : KTS_CARD_H_MM;
+            const baris = Math.max(1, Math.floor((usableH + gap) / (cardH + gap)));
+            return { ukuran, orient, kolom, margin, gap, usableW, usableH, pageW: w, pageH: h, perHalaman: baris * kolom };
+        }
+
+        function updateKTSLayoutInfo() {
+            const L = getKTSLayout();
+            const info = document.getElementById('ktsLayoutInfo');
+            const per = document.getElementById('ktsPerHalamanInfo');
+            if (info) info.textContent = `${L.ukuran} ${L.orient === 'landscape' ? 'Landscape' : 'Portrait'} · ${L.kolom} kolom · margin ${L.margin} mm · jarak ${L.gap} mm`;
+            if (per) per.textContent = L.perHalaman;
+        }
+        window.onKTSOrientasiChange = () => {
+            const o = document.getElementById('ktsOrientasi').value;
+            document.getElementById('ktsKolom').value = o === 'landscape' ? '3' : '4';
+            updateKTSLayoutInfo();
+            if (document.querySelector('#ktsPreviewWrapper .kts-prev-item')) window.previewKTS();
+        };
+        setTimeout(updateKTSLayoutInfo, 0);
+
+        // ===== KARTU KTS (dipakai untuk cetak & preview) =====
+        function buildKTSCardHTML(data, isLS, logoUrl, namaKepala, ttdKepala) {
+            let cardHTML = '';
                 const nama = data.nama || 'Tanpa Nama';
                 const kelas = data.kls_now || '-';
                 const nisn = data.nisn || '-';
@@ -19414,69 +21420,137 @@ window.updateKTSData = async () => {
                 const ttl = `${data.tmp_lahir || '-'}, ${data.tgl_lahir || '-'}`;
                 const foto = data.foto || '';
                 const status = data.stat_akhir || 'Aktif';
-                
+
                 const alamat = data.alamat || '';
                 const desa = data.desa || '';
                 const kec = data.kec || '';
                 const kab = data.kab || '';
                 const prov = data.prov || '';
-                
+
                 let alamatLengkap = '';
                 if (alamat) alamatLengkap += alamat;
                 if (desa) alamatLengkap += (alamatLengkap ? ', ' : '') + `Desa ${desa}`;
                 if (kec) alamatLengkap += (alamatLengkap ? ', ' : '') + `Kec. ${kec}`;
                 if (kab) alamatLengkap += (alamatLengkap ? ', ' : '') + `Kab. ${kab}`;
                 if (prov) alamatLengkap += (alamatLengkap ? ', ' : '') + prov;
-                
+
                 const bgColor = status === 'Aktif' ? '#d4edda' : status === 'Lulus' ? '#cce5ff' : '#fff3cd';
                 const textColor = status === 'Aktif' ? '#155724' : status === 'Lulus' ? '#004085' : '#856404';
-                
-                printContent += `
-                    <div style="
-                        border: 1px solid rgba(201, 168, 76, 0.15);
-                        border-radius: 18px;
-                        padding: 10px 8px;
-                        text-align: center;
-                        background: linear-gradient(170deg, #ffffff 0%, #fdfcf7 30%, #f8f5ee 70%, #f5f0e6 100%);
-                        box-shadow: 0 2px 12px rgba(0,0,0,0.04);
-                        display: flex;
-                        flex-direction: column;
-                        min-height: 248px;
-                        position: relative;
-                    ">
-                        ${logoUrl ? `<img src="${logoUrl}" style="width: 30px; height: 30px; object-fit: contain; margin: 0 auto 2px; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.06));" alt="Logo">` : ''}
-                        <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 7px; font-weight: 700; text-transform: uppercase; color: #1a2639; letter-spacing: 2px; border-bottom: 2px solid rgba(201, 168, 76, 0.15); padding-bottom: 3px; margin-bottom: 4px; position: relative; font-style: italic;">
-                            Kartu Tanda Santri
-                            <div style="position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%); font-size: 5px; color: #c9a84c; background: linear-gradient(170deg, #ffffff 0%, #fdfcf7 50%, #f8f5ee 100%); padding: 0 6px; letter-spacing: 3px;">✦ ✦ ✦</div>
-                        </div>
-                        
-                        ${foto ? `<img src="${foto}" style="width: 68px; height: 80px; object-fit: cover; border-radius: 12px; margin: 6px auto 4px; border: 2px solid rgba(201, 168, 76, 0.15); box-shadow: 0 4px 15px rgba(0,0,0,0.04);" alt="Foto">` : `<div style="width: 68px; height: 80px; margin: 6px auto 4px; border: 2px dashed #dee2e6; border-radius: 12px; background: linear-gradient(135deg, #f8f9fa, #e9ecef); display:flex;align-items:center;justify-content:center;font-size:7px;color:#adb5bd;">No Foto</div>`}
-                        
-                        <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 10.5px; font-weight: 700; line-height: 1.2; margin-bottom: 1px; color: #1a2639; letter-spacing: 0.5px;">${nama}</div>
-                        <div style="font-size: 8px; font-weight: 600; background: linear-gradient(135deg, #c9a84c, #a8893a); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 1px; letter-spacing: 0.5px;">Kelas ${kelas}</div>
-                        <div style="font-size: 6.5px; color: #6c757d; margin-bottom: 1px; font-weight: 500; letter-spacing: 0.5px;">NISN: ${nisn}</div>
-                        <div style="font-size: 6.5px; color: #6c757d; margin-bottom: 1px; font-weight: 500; letter-spacing: 0.5px;">NIK: ${nik}</div>
-                        <div style="font-size: 6.5px; color: #6c757d; line-height: 1.2; margin-bottom: 2px;">${ttl}</div>
-                        ${alamatLengkap ? `<div style="font-size: 5.8px; color: #495057; line-height: 1.3; margin-bottom: 2px; padding: 0 3px;">${alamatLengkap}</div>` : ''}
-                        
-                        <span style="font-size: 5.5px; padding: 2px 12px; border-radius: 20px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; display: inline-block; background: ${bgColor}; color: ${textColor}; border: 1px solid rgba(255,255,255,0.3); margin-bottom: 3px; backdrop-filter: blur(4px); box-shadow: 0 2px 12px rgba(0,0,0,0.04);">${status}</span>
-                        
-                        <div style="font-size: 4.8px; color: #6c757d; margin-top: auto; border-top: 1px solid rgba(201, 168, 76, 0.10); padding-top: 4px; background: linear-gradient(180deg, transparent, rgba(201, 168, 76, 0.02)); border-radius: 0 0 18px 18px;">
-                            <div style="font-size: 5.5px; font-weight: 600; color: #495057; margin-bottom: 2px; letter-spacing: 0.8px; text-transform: uppercase; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; opacity: 0.8;">Diketahui oleh Kepala Sekolah</div>
-                            <div style="display: flex; flex-direction: column; align-items: center;">
-                                ${ttdKepala ? `
-                                    <div style="display: flex; justify-content: center; align-items: center; width: 100%; max-height: 24px; overflow: hidden;">
-                                        <img src="${ttdKepala}" style="max-height: 24px; max-width: 55px; width: auto; height: auto; object-fit: contain; margin-bottom: 1px; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.04));" alt="TTD">
-                                    </div>
-                                ` : ''}
-                                <span style="font-size: 5.5px; font-weight: 700; color: #1a2639; font-family: 'Cormorant Garamond', Georgia, serif; letter-spacing: 0.5px;">${namaKepala}</span>
-                            </div>
-                            <div style="font-size: 4.8px; color: #6c757d; font-weight: 500; letter-spacing: 0.8px; margin-top: 1px; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic;">PPS. Ibnul Jauzy</div>
+
+                const navy = 'linear-gradient(135deg, #0a1e3c 0%, #153a6b 55%, #1a4a7a 100%)';
+                const wmHtml = ktsWatermark && ktsWatermark.image
+                    ? `<img src="${ktsWatermark.image}" alt="" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: ${ktsWatermark.w}mm; height: ${ktsWatermark.h}mm; object-fit: contain; opacity: ${ktsWatermark.opacity}; pointer-events: none; z-index: 0;">`
+                    : '';
+                const fotoW = isLS ? '78px' : '68px';
+                const fotoH = isLS ? '98px' : '80px';
+
+                const fotoBox = foto
+                    ? `<img src="${foto}" style="width: ${fotoW}; height: ${fotoH}; object-fit: cover; border-radius: 10px; border: 2px solid #ffffff; outline: 1px solid rgba(79,140,255, 0.35); box-shadow: 0 3px 10px rgba(10,30,60,0.18);" alt="Foto">`
+                    : `<div style="width: ${fotoW}; height: ${fotoH}; border-radius: 10px; border: 1.5px dashed #b8c4d6; background: linear-gradient(135deg, #f4f7fb, #e6ecf5); display: flex; align-items: center; justify-content: center; font-size: 7px; color: #8795ab;">No Foto</div>`;
+
+                // Kepala kartu: pita navy dengan logo dan judul
+                const band = `
+                    <div style="position: relative; z-index: 1; display: flex; align-items: center; gap: 7px; padding: 5px 10px; background: ${navy}; color: #ffffff;">
+                        ${logoUrl ? `<img src="${logoUrl}" style="width: 22px; height: 22px; object-fit: contain; border-radius: 50%; background: #ffffff; padding: 2px; flex-shrink: 0;" alt="Logo">` : ''}
+                        <div style="flex: 1; min-width: 0; text-align: ${isLS ? 'left' : 'center'};">
+                            <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 9.5px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; line-height: 1.1;">Kartu Tanda Santri</div>
+                            <div style="font-size: 5.5px; letter-spacing: 1.2px; text-transform: uppercase; color: #bcd6ff; margin-top: 1px;">PPS. Ibnul Jauzy</div>
                         </div>
                     </div>
                 `;
-            });
+
+                const statusBadge = `<span style="display: inline-block; font-size: 6px; padding: 2px 10px; border-radius: 20px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; background: ${bgColor}; color: ${textColor};">${status}</span>`;
+
+                // Kaki kartu: tanda tangan Kepala Sekolah
+                const ttdBlock = `
+                    <div style="position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 4px 10px; background: linear-gradient(180deg, #ffffff, #f1f6ff); border-top: 1px solid rgba(79,140,255, 0.22);">
+                        <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 6px; font-style: italic; color: #5b6b82; line-height: 1.2;">Diketahui oleh<br>Kepala Sekolah</div>
+                        <div style="display: flex; flex-direction: column; align-items: center; min-width: 0;">
+                            ${ttdKepala ? `<img src="${ttdKepala}" style="max-height: 20px; max-width: 50px; object-fit: contain;" alt="TTD">` : `<div style="height: 20px;"></div>`}
+                            <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 6.5px; font-weight: 700; color: #0a1e3c; border-top: 1px solid #0a1e3c; padding-top: 1px; white-space: nowrap;">${namaKepala}</div>
+                        </div>
+                    </div>
+                `;
+
+                const cardBase = "border: 1px solid rgba(79,140,255, 0.18); border-radius: 18px; background: linear-gradient(170deg, #ffffff 0%, #fdfcf7 35%, #f8f5ee 75%, #f5f0e6 100%); box-shadow: 0 2px 12px rgba(0,0,0,0.05); display: flex; position: relative; overflow: hidden; box-sizing: border-box;";
+
+                if (isLS) {
+                    // LANDSCAPE: pita di atas, foto & status di kiri, identitas di kanan, tanda tangan di bawah
+                    const row = (label, val) => `<div style="display: grid; grid-template-columns: 30px 8px 1fr; font-size: 6.5px; line-height: 1.6; color: #495057;"><span style="font-weight: 600; color: #1a4a7a;">${label}</span><span style="text-align: center;">:</span><span style="color: #5b6b82; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${val}</span></div>`;
+                    const alamatRow = alamatLengkap ? `<div style="display: grid; grid-template-columns: 30px 8px 1fr; align-items: start; font-size: 6.5px; line-height: 1.45; color: #495057;"><span style="font-weight: 600; color: #1a4a7a;">Alamat</span><span style="text-align: center;">:</span><span style="color: #5b6b82; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">${alamatLengkap}</span></div>` : '';
+
+                    cardHTML = `
+                    <div style="${cardBase} flex-direction: column; aspect-ratio: 85.6 / 54;">
+                        ${wmHtml}
+                        ${band}
+                        <div style="position: relative; z-index: 1; flex: 1; min-height: 0; display: flex; flex-direction: row; gap: 10px; padding: 8px 10px; align-items: center;">
+                            <div style="flex: 0 0 36%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border-right: 1px dashed rgba(79,140,255, 0.3); padding-right: 8px; align-self: stretch;">
+                                ${fotoBox}
+                                ${statusBadge}
+                            </div>
+                            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; text-align: left;">
+                                <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 13px; font-weight: 700; color: #0a1e3c; line-height: 1.1; letter-spacing: 0.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${nama}</div>
+                                <div style="margin: 3px 0 5px;"><span style="display: inline-block; font-size: 6.5px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: #ffffff; background: linear-gradient(135deg, #4f8cff, #3b6fd4); padding: 1px 9px; border-radius: 10px;">Kelas ${kelas}</span></div>
+                                <div style="margin-bottom: 3px;">
+                                    ${row('NISN', nisn)}
+                                    ${row('NIK', nik)}
+                                    ${row('TTL', ttl)}
+                                    ${alamatRow}
+                                </div>
+                            </div>
+                        </div>
+                        ${ttdBlock}
+                    </div>
+                `;
+                } else {
+                    // PORTRAIT: pita di atas, foto dan identitas di tengah, tanda tangan di bawah
+                    cardHTML = `
+                    <div style="${cardBase} flex-direction: column; text-align: center; min-height: 248px;">
+                        ${wmHtml}
+                        ${band}
+                        <div style="position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; align-items: center; padding: 6px 8px 4px;">
+                            ${fotoBox}
+                            <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 11px; font-weight: 700; line-height: 1.2; margin-top: 5px; color: #0a1e3c; letter-spacing: 0.4px;">${nama}</div>
+                            <div style="margin: 3px 0 4px;"><span style="display: inline-block; font-size: 6.5px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: #ffffff; background: linear-gradient(135deg, #4f8cff, #3b6fd4); padding: 1px 9px; border-radius: 10px;">Kelas ${kelas}</span></div>
+                            <div style="font-size: 6.5px; color: #495057; line-height: 1.6;">NISN: ${nisn}</div>
+                            <div style="font-size: 6.5px; color: #495057; line-height: 1.6;">NIK: ${nik}</div>
+                            <div style="font-size: 6.5px; color: #5b6b82; line-height: 1.5;">${ttl}</div>
+                            ${alamatLengkap ? `<div style="font-size: 5.8px; color: #5b6b82; line-height: 1.35; margin-top: 2px; padding: 0 3px;">${alamatLengkap}</div>` : ''}
+                            <div style="margin-top: 5px;">${statusBadge}</div>
+                        </div>
+                        ${ttdBlock}
+                    </div>
+                `;
+                }
+            return cardHTML;
+        }
+
+        window.printKTS = () => {
+            if (ktsDataCache.length === 0) {
+                alert("Tidak ada data santri. Silakan filter atau pilih santri terlebih dahulu.");
+                return;
+            }
+
+            const L = getKTSLayout();
+            const ukuran = L.ukuran;
+            // A4 & Letter pakai kata kunci standar + orientasi; F4 pakai ukuran mm
+            const pageSizeCss = ukuran === 'F4'
+                ? `${L.pageW}mm ${L.pageH}mm`
+                : `${ukuran} ${L.orient}`;
+            const logoImg = document.getElementById('logoPreview');
+            const logoUrl = logoImg ? logoImg.src : '';
+            const namaKepala = dataStrukturGlobal.namaKepala || 'Kepala PPS. Ibnul Jauzy';
+            const ttdKepala = dataStrukturGlobal.ttdKepala || '';
             
+            const isLS = L.orient === 'landscape';
+            let printContent = `
+                <div style="display: grid; grid-template-columns: repeat(${L.kolom}, 1fr); gap: ${L.gap}mm; max-width: ${L.usableW}mm; margin: 0 auto;">
+            `;
+
+            ktsDataCache.forEach((data) => {
+                printContent += buildKTSCardHTML(data, isLS, logoUrl, namaKepala, ttdKepala);
+            });
+
             printContent += '</div>';
             
             const printWindow = window.open('', '_blank', 'width=800,height=600');
@@ -19493,7 +21567,8 @@ window.updateKTSData = async () => {
                     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
                     <style>
                         body { margin: 0; padding: 0; background: white; font-family: 'Segoe UI', Arial, sans-serif; }
-                        @page { size: ${ukuran}; margin: 6px; }
+                        @page { size: ${pageSizeCss}; margin: ${L.margin}mm; }
+                        html, body { width: ${L.pageW}mm; }
                         @media print {
                             body { margin: 0; padding: 0; }
                             div { break-inside: avoid; page-break-inside: avoid; }
@@ -22334,8 +24409,8 @@ window.resetKTSFilter = function() {
         <div class="ornament orn-2">✦</div>
         <div class="ornament orn-3">✦</div>
         <div class="text-muted text-center w-100 py-5" style="color: rgba(255,255,255,0.4) !important; position: relative; z-index: 2;">
-            <i class="bi bi-credit-card-2-front fs-1 d-block mb-3" style="color: rgba(201, 168, 76, 0.3);"></i>
-            <p style="color: rgba(255,255,255,0.5);">Pilih filter dan klik <strong style="color: rgba(201, 168, 76, 0.7);">Preview</strong> untuk melihat tampilan KTS</p>
+            <i class="bi bi-credit-card-2-front fs-1 d-block mb-3" style="color: rgba(79,140,255, 0.3);"></i>
+            <p style="color: rgba(255,255,255,0.5);">Pilih filter dan klik <strong style="color: rgba(79,140,255, 0.7);">Preview</strong> untuk melihat tampilan KTS</p>
             <p class="small" style="color: rgba(255,255,255,0.3);">Setiap KTS akan ditampilkan sesuai data santri yang dipilih</p>
         </div>
     `;
@@ -26894,6 +28969,315 @@ function updateKelengkapanBadge() {
     badge.textContent = kolomKurang;
     badge.style.display = kolomKurang > 0 ? 'inline-block' : 'none';
 }
+
+// ============================================================
+// ===== CEKLIS & REKAP BERKAS SANTRI =====
+// Data disimpan di dokumen data_santri -> field "berkas" (map)
+// ============================================================
+const BRK_LIST = [
+    { key: 'kk',       label: 'Fc. KK',              short: 'KK' },
+    { key: 'akta',     label: 'Fc. Akta Kelahiran',  short: 'Akta' },
+    { key: 'ijazah',   label: 'Fc. Ijazah Terakhir', short: 'Ijazah' },
+    { key: 'skl',      label: 'SKL',                 short: 'SKL' },
+    { key: 'ktp_ayah', label: 'Fc. KTP Ayah',        short: 'KTP Ayah' },
+    { key: 'ktp_ibu',  label: 'Fc. KTP Ibu',         short: 'KTP Ibu' },
+    { key: 'foto',     label: 'Pas Foto',            short: 'Foto' }
+];
+let brkData = [];
+let brkFiltered = [];
+let brkPage = 1;
+const brkPageSize = 25;
+
+function brkEsc(v) {
+    return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function brkCount(s) { return BRK_LIST.filter(b => s.berkas && s.berkas[b.key] === true).length; }
+function brkIsLengkap(s) { return brkCount(s) === BRK_LIST.length; }
+function brkKelasLabel(s) { return (s.kls_now && String(s.kls_now).trim()) || 'Tanpa Kelas'; }
+function brkSortKelas(a, b) {
+    const na = parseInt(a), nb = parseInt(b);
+    if (!isNaN(na) && !isNaN(nb)) return na - nb;
+    if (!isNaN(na)) return -1;
+    if (!isNaN(nb)) return 1;
+    return String(a).localeCompare(String(b));
+}
+function brkBarColor(p) { return p >= 100 ? '#2ecc71' : p >= 60 ? '#f39c12' : '#e74c3c'; }
+
+window.loadBerkasSantri = async function() {
+    const loader = document.getElementById('loader');
+    if (loader) loader.style.display = 'flex';
+    try {
+        const snap = await getDocs(collection(db, 'data_santri'));
+        brkData = [];
+        snap.forEach(d => {
+            const x = d.data();
+            brkData.push({
+                docId: d.id,
+                nama: x.nama || '(tanpa nama)',
+                kode_absen: x.kode_absen || '',
+                kls_now: x.kls_now || '',
+                berkas: (x.berkas && typeof x.berkas === 'object') ? x.berkas : {}
+            });
+        });
+
+        // header tabel
+        document.getElementById('brk-thead').innerHTML =
+            '<tr><th class="text-center" style="width:44px;">No</th><th>Nama Santri</th><th class="text-center">Kelas</th>' +
+            BRK_LIST.map(b => `<th class="text-center">${brkEsc(b.short)}</th>`).join('') +
+            '<th class="text-center" style="min-width:120px;">Progres</th><th class="text-center">Aksi</th></tr>';
+
+        // opsi filter
+        const kelasList = [...new Set(brkData.map(brkKelasLabel))].sort(brkSortKelas);
+        const selKelas = document.getElementById('brkFilterKelas');
+        const curKelas = selKelas.value;
+        selKelas.innerHTML = '<option value="">Semua</option>' + kelasList.map(k => `<option value="${brkEsc(k)}">${brkEsc(k)}</option>`).join('');
+        if (kelasList.includes(curKelas)) selKelas.value = curKelas;
+
+        const selBerkas = document.getElementById('brkFilterBerkas');
+        const curB = selBerkas.value;
+        selBerkas.innerHTML = '<option value="all">Semua berkas</option>' +
+            BRK_LIST.map(b => `<option value="${b.key}">Belum ada ${brkEsc(b.label)}</option>`).join('');
+        if (BRK_LIST.some(b => b.key === curB)) selBerkas.value = curB;
+
+        brkRenderSummary();
+        brkApplyFilter();
+    } catch (err) {
+        console.error('Error load berkas santri:', err);
+        showToast({ title: 'Gagal', message: 'Data berkas gagal dimuat: ' + err.message, type: 'error' });
+    } finally {
+        if (loader) loader.style.display = 'none';
+    }
+};
+
+window.brkApplyFilter = function(keepPage) {
+    const q = (document.getElementById('brkSearch').value || '').toLowerCase().trim();
+    const kls = document.getElementById('brkFilterKelas').value;
+    const st = document.getElementById('brkFilterStatus').value;
+    const bk = document.getElementById('brkFilterBerkas').value;
+
+    brkFiltered = brkData.filter(s => {
+        if (q && !(s.nama.toLowerCase().includes(q) || String(s.kode_absen).toLowerCase().includes(q))) return false;
+        if (kls && brkKelasLabel(s) !== kls) return false;
+        if (st === 'lengkap' && !brkIsLengkap(s)) return false;
+        if (st === 'belum' && brkIsLengkap(s)) return false;
+        if (bk !== 'all' && s.berkas[bk] === true) return false;
+        return true;
+    }).sort((a, b) => brkSortKelas(brkKelasLabel(a), brkKelasLabel(b)) || a.nama.localeCompare(b.nama));
+
+    if (!keepPage) brkPage = 1;
+    brkRenderTable();
+};
+
+window.brkResetFilter = function() {
+    document.getElementById('brkSearch').value = '';
+    document.getElementById('brkFilterKelas').value = '';
+    document.getElementById('brkFilterStatus').value = 'all';
+    document.getElementById('brkFilterBerkas').value = 'all';
+    brkApplyFilter();
+};
+
+window.brkFilterByKelas = function(k) {
+    document.getElementById('brkFilterKelas').value = k;
+    brkApplyFilter();
+    document.getElementById('brk-thead').scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+
+window.brkGoPage = function(delta) {
+    const totalPage = Math.max(1, Math.ceil(brkFiltered.length / brkPageSize));
+    brkPage = Math.min(totalPage, Math.max(1, brkPage + delta));
+    brkRenderTable();
+};
+
+function brkRowHTML(s, no) {
+    const jml = brkCount(s), total = BRK_LIST.length, p = Math.round(jml / total * 100);
+    const cells = BRK_LIST.map(b =>
+        `<td class="text-center"><input type="checkbox" class="form-check-input brk-check" ${s.berkas[b.key] === true ? 'checked' : ''} onchange="brkToggle('${s.docId}','${b.key}',this.checked)"></td>`
+    ).join('');
+    return `<tr id="brk-row-${s.docId}">
+        <td class="text-center text-muted">${no}</td>
+        <td><div class="fw-semibold">${brkEsc(s.nama)}</div>${s.kode_absen ? `<div class="small text-muted">${brkEsc(s.kode_absen)}</div>` : ''}</td>
+        <td class="text-center">${brkEsc(brkKelasLabel(s))}</td>
+        ${cells}
+        <td class="brk-progress-cell">${brkProgressHTML(s)}</td>
+        <td class="text-center brk-action-cell">${brkActionHTML(s)}</td>
+    </tr>`;
+}
+function brkProgressHTML(s) {
+    const jml = brkCount(s), p = Math.round(jml / BRK_LIST.length * 100);
+    return `<div class="d-flex align-items-center gap-2"><div class="brk-bar flex-grow-1"><div style="width:${p}%;background:${brkBarColor(p)};"></div></div><span class="small fw-semibold" style="min-width:34px;">${jml}/${BRK_LIST.length}</span></div>`;
+}
+function brkActionHTML(s) {
+    return brkCount(s) === BRK_LIST.length
+        ? `<button class="btn btn-sm btn-outline-danger py-0 px-2" style="font-size:.7rem;" onclick="brkSetAll('${s.docId}',false)"><i class="bi bi-x-circle"></i> Kosongkan</button>`
+        : `<button class="btn btn-sm btn-outline-success py-0 px-2" style="font-size:.7rem;" onclick="brkSetAll('${s.docId}',true)"><i class="bi bi-check-all"></i> Semua</button>`;
+}
+
+function brkRenderTable() {
+    const tbody = document.getElementById('brk-tbody');
+    const totalPage = Math.max(1, Math.ceil(brkFiltered.length / brkPageSize));
+    if (brkPage > totalPage) brkPage = totalPage;
+    const from = (brkPage - 1) * brkPageSize;
+    const slice = brkFiltered.slice(from, from + brkPageSize);
+
+    tbody.innerHTML = slice.length
+        ? slice.map((s, i) => brkRowHTML(s, from + i + 1)).join('')
+        : `<tr><td colspan="${BRK_LIST.length + 5}" class="text-center text-muted py-4">Tidak ada data yang sesuai filter.</td></tr>`;
+
+    document.getElementById('brk-info').textContent = brkFiltered.length
+        ? `Menampilkan ${from + 1}–${from + slice.length} dari ${brkFiltered.length} santri`
+        : '0 santri';
+    document.getElementById('brk-page-label').textContent = `${brkPage} / ${totalPage}`;
+}
+
+function brkRefreshRow(s) {
+    const row = document.getElementById('brk-row-' + s.docId);
+    if (!row) return;
+    row.querySelector('.brk-progress-cell').innerHTML = brkProgressHTML(s);
+    row.querySelector('.brk-action-cell').innerHTML = brkActionHTML(s);
+    row.querySelectorAll('.brk-check').forEach((cb, i) => { cb.checked = s.berkas[BRK_LIST[i].key] === true; });
+}
+
+function brkRenderSummary() {
+    const n = brkData.length, K = BRK_LIST.length;
+    const lengkap = brkData.filter(brkIsLengkap).length;
+    const totalCek = brkData.reduce((a, s) => a + brkCount(s), 0);
+    const persen = n ? Math.round(totalCek / (n * K) * 100) : 0;
+    document.getElementById('brk-total').textContent = n;
+    document.getElementById('brk-lengkap').textContent = lengkap;
+    document.getElementById('brk-belum').textContent = n - lengkap;
+    document.getElementById('brk-persen').textContent = persen + '%';
+    const badge = document.getElementById('badge-count-berkas');
+    if (badge) badge.textContent = n - lengkap;
+
+    // per jenis berkas
+    document.getElementById('brk-rekap-berkas').innerHTML = BRK_LIST.map(b => {
+        const ada = brkData.filter(s => s.berkas[b.key] === true).length;
+        const p = n ? Math.round(ada / n * 100) : 0;
+        return `<div class="mb-3">
+            <div class="d-flex justify-content-between small mb-1" style="color:var(--text-primary);">
+                <span class="fw-semibold">${brkEsc(b.label)}</span>
+                <span><b>${ada}</b> ada · <span class="text-danger"><b>${n - ada}</b> belum</span> · ${p}%</span>
+            </div>
+            <div class="brk-bar"><div style="width:${p}%;background:${brkBarColor(p)};"></div></div>
+        </div>`;
+    }).join('');
+
+    // per kelas
+    const byKelas = {};
+    brkData.forEach(s => {
+        const k = brkKelasLabel(s);
+        (byKelas[k] = byKelas[k] || { n: 0, lengkap: 0, cek: 0 });
+        byKelas[k].n++; byKelas[k].cek += brkCount(s);
+        if (brkIsLengkap(s)) byKelas[k].lengkap++;
+    });
+    document.getElementById('brk-rekap-kelas').innerHTML = Object.keys(byKelas).sort(brkSortKelas).map(k => {
+        const r = byKelas[k], p = Math.round(r.cek / (r.n * K) * 100);
+        return `<tr class="brk-kelas-row" onclick="brkFilterByKelas(this.dataset.k)" data-k="${brkEsc(k)}">
+            <td class="fw-semibold">${brkEsc(k)}</td>
+            <td class="text-center">${r.n}</td>
+            <td class="text-center text-success fw-semibold">${r.lengkap}</td>
+            <td class="text-center text-danger fw-semibold">${r.n - r.lengkap}</td>
+            <td><div class="d-flex align-items-center gap-2"><div class="brk-bar flex-grow-1"><div style="width:${p}%;background:${brkBarColor(p)};"></div></div><span class="small">${p}%</span></div></td>
+        </tr>`;
+    }).join('');
+}
+
+// ---- simpan satu centang ----
+window.brkToggle = async function(docId, key, checked) {
+    const s = brkData.find(x => x.docId === docId);
+    if (!s) return;
+    const prev = s.berkas[key] === true;
+    s.berkas[key] = checked;
+    brkRefreshRow(s); brkRenderSummary();
+    try {
+        await updateDoc(doc(db, 'data_santri', docId), {
+            ['berkas.' + key]: checked,
+            berkas_lengkap: brkIsLengkap(s)
+        });
+    } catch (err) {
+        console.error(err);
+        s.berkas[key] = prev;
+        brkRefreshRow(s); brkRenderSummary();
+        showToast({ title: 'Gagal menyimpan', message: err.message, type: 'error' });
+    }
+};
+
+// ---- centang / kosongkan semua untuk satu santri ----
+window.brkSetAll = async function(docId, val) {
+    const s = brkData.find(x => x.docId === docId);
+    if (!s) return;
+    const prev = { ...s.berkas };
+    BRK_LIST.forEach(b => s.berkas[b.key] = val);
+    brkRefreshRow(s); brkRenderSummary();
+    try {
+        const upd = { berkas_lengkap: val };
+        BRK_LIST.forEach(b => upd['berkas.' + b.key] = val);
+        await updateDoc(doc(db, 'data_santri', docId), upd);
+    } catch (err) {
+        console.error(err);
+        s.berkas = prev;
+        brkRefreshRow(s); brkRenderSummary();
+        showToast({ title: 'Gagal menyimpan', message: err.message, type: 'error' });
+    }
+};
+
+// ---- export excel ----
+window.brkExport = function() {
+    if (!brkData.length) { showToast({ title: 'Kosong', message: 'Belum ada data untuk diexport', type: 'warning' }); return; }
+    const K = BRK_LIST.length;
+    const ceklis = brkFiltered.map((s, i) => {
+        const row = { 'No': i + 1, 'Kode Absen': s.kode_absen, 'Nama Santri': s.nama, 'Kelas': brkKelasLabel(s) };
+        BRK_LIST.forEach(b => row[b.label] = s.berkas[b.key] === true ? 'Lengkap' : 'Belum');
+        row['Jumlah'] = brkCount(s) + '/' + K;
+        row['Persen'] = Math.round(brkCount(s) / K * 100) + '%';
+        row['Status'] = brkIsLengkap(s) ? 'Lengkap' : 'Belum Lengkap';
+        row['Berkas Kurang'] = BRK_LIST.filter(b => s.berkas[b.key] !== true).map(b => b.label).join(', ');
+        return row;
+    });
+    const byKelas = {};
+    brkData.forEach(s => {
+        const k = brkKelasLabel(s);
+        (byKelas[k] = byKelas[k] || { n: 0, lengkap: 0, cek: 0 });
+        byKelas[k].n++; byKelas[k].cek += brkCount(s);
+        if (brkIsLengkap(s)) byKelas[k].lengkap++;
+    });
+    const rekapKelas = Object.keys(byKelas).sort(brkSortKelas).map(k => ({
+        'Kelas': k, 'Jumlah Santri': byKelas[k].n, 'Berkas Lengkap': byKelas[k].lengkap,
+        'Belum Lengkap': byKelas[k].n - byKelas[k].lengkap,
+        'Kelengkapan': Math.round(byKelas[k].cek / (byKelas[k].n * K) * 100) + '%'
+    }));
+    const rekapBerkas = BRK_LIST.map(b => {
+        const ada = brkData.filter(s => s.berkas[b.key] === true).length;
+        return { 'Jenis Berkas': b.label, 'Sudah Ada': ada, 'Belum Ada': brkData.length - ada,
+                 'Persentase': (brkData.length ? Math.round(ada / brkData.length * 100) : 0) + '%' };
+    });
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(ceklis), 'Ceklis Berkas');
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rekapKelas), 'Rekap per Kelas');
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rekapBerkas), 'Rekap per Berkas');
+    XLSX.writeFile(wb, `Rekap_Berkas_Santri_${new Date().toISOString().slice(0, 10)}.xlsx`);
+};
+
+// ---- cetak ceklis (sesuai filter aktif) ----
+window.brkPrint = function() {
+    if (!brkFiltered.length) { showToast({ title: 'Kosong', message: 'Tidak ada data untuk dicetak', type: 'warning' }); return; }
+    const kls = document.getElementById('brkFilterKelas').value;
+    const rows = brkFiltered.map((s, i) =>
+        `<tr><td style="text-align:center">${i + 1}</td><td>${brkEsc(s.nama)}</td><td style="text-align:center">${brkEsc(brkKelasLabel(s))}</td>` +
+        BRK_LIST.map(b => `<td style="text-align:center;font-size:14px">${s.berkas[b.key] === true ? '&#9745;' : '&#9744;'}</td>`).join('') +
+        `<td style="text-align:center">${brkCount(s)}/${BRK_LIST.length}</td></tr>`).join('');
+    const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Ceklis Berkas Santri</title>
+        <style>body{font-family:Arial,sans-serif;font-size:12px;margin:20px}h2{margin:0 0 2px}p{margin:0 0 12px;color:#555}
+        table{border-collapse:collapse;width:100%}th,td{border:1px solid #333;padding:4px 6px}th{background:#eee}
+        @media print{@page{size:A4 landscape;margin:12mm}}</style></head>
+        <body onload="window.print()"><h2>CEKLIS BERKAS SANTRI</h2>
+        <p>${kls ? 'Kelas: ' + brkEsc(kls) + ' · ' : ''}Dicetak: ${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })} · ${brkFiltered.length} santri</p>
+        <table><thead><tr><th>No</th><th>Nama Santri</th><th>Kelas</th>${BRK_LIST.map(b => `<th>${brkEsc(b.short)}</th>`).join('')}<th>Jml</th></tr></thead><tbody>${rows}</tbody></table></body></html>`;
+    const w = window.open('', '_blank');
+    if (!w) { showToast({ title: 'Diblokir', message: 'Izinkan pop-up untuk mencetak', type: 'warning' }); return; }
+    w.document.write(html); w.document.close();
+};
+
     </script>
 </body>
 </html>
