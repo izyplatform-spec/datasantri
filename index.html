@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Database Santri - Cetak KTS</title>
+    <title>Database Santri - Izy</title>
+    <link id="appFavicon" rel="icon" href="data:,">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
@@ -12144,9 +12145,80 @@ window.refreshMonitoringIfActive = function() {
             }
         };
 
+        // ===== PERAN PENGGUNA (admin / viewer) =====
+        // Peran dibaca dari koleksi peran_pengguna (ID dokumen = UID).
+        // Ini hanya untuk tampilan. Yang benar-benar mencegah penulisan adalah Firestore Rules.
+        async function ambilPeran(uid) {
+            try {
+                const snap = await getDoc(doc(db, "peran_pengguna", uid));
+                return snap.exists() ? (snap.data().peran || null) : null;
+            } catch (error) {
+                console.warn("Gagal membaca peran:", error.code || error.message);
+                return null;
+            }
+        }
+
+        let observerViewer = null;
+        let kunciTertunda = false;
+
+        // Nonaktifkan input tabel dan form struktur untuk viewer
+        function kunciUntukViewer() {
+            document.querySelectorAll(
+                '.editable-table input, .editable-table textarea, .editable-table select, ' +
+                '[onchange*="brkToggle"], #formStruktur input, #formStruktur textarea, #formStruktur select'
+            ).forEach(el => { el.disabled = true; });
+        }
+
+        // peran null = logout. Selain 'admin' diperlakukan sebagai viewer (hak paling kecil).
+        function terapkanPeran(peran) {
+            window.peranAktif = peran || null;
+            const perluKunci = !!peran && peran !== 'admin';
+            document.body.classList.toggle('mode-viewer', perluKunci);
+            if (!perluKunci) return;
+
+            kunciUntukViewer();
+            if (!observerViewer) {
+                // Tabel dirender ulang saat data berubah, jadi kunci diterapkan lagi (ditunda satu frame)
+                observerViewer = new MutationObserver(() => {
+                    if (kunciTertunda || !document.body.classList.contains('mode-viewer')) return;
+                    kunciTertunda = true;
+                    requestAnimationFrame(() => { kunciTertunda = false; kunciUntukViewer(); });
+                });
+                observerViewer.observe(document.body, { childList: true, subtree: true });
+            }
+        }
+
         // ===== AUTH STATE =====
-        onAuthStateChanged(auth, (user) => {
+        // Hak akses ditentukan oleh Firestore Rules (daftar adminEmails()), bukan oleh kode ini.
+        // Setelah login, aplikasi mencoba membaca dokumen yang hanya boleh dibaca admin.
+        // Jika rules menolak (permission-denied), user dikeluarkan dan tidak masuk aplikasi.
+        async function cekAksesAdmin() {
+            try {
+                await getDoc(doc(db, "struktur_lembaga", "konfigurasi"));
+                return true;
+            } catch (error) {
+                console.warn("Akses admin ditolak:", error.code || error.message);
+                return false;
+            }
+        }
+
+        let pesanAksesDitolak = '';
+
+        onAuthStateChanged(auth, async (user) => {
             if (user) {
+                const adaAkses = await cekAksesAdmin();
+                if (!adaAkses) {
+                    pesanAksesDitolak = 'Akun ini tidak memiliki akses admin. Hubungi administrator.';
+                    await signOut(auth);
+                    return;
+                }
+                const peran = await ambilPeran(user.uid);
+                if (!peran) {
+                    pesanAksesDitolak = 'Akun ini belum memiliki peran di sistem. Hubungi administrator.';
+                    await signOut(auth);
+                    return;
+                }
+                terapkanPeran(peran);
                 showApp();
                 logoutBtn.classList.remove('d-none');
                 loginBtn.classList.remove('loading');
@@ -12155,9 +12227,15 @@ window.refreshMonitoringIfActive = function() {
                 appWrapper.classList.remove('visible');
                 logoutBtn.classList.add('d-none');
                 stopLiveListeners();
+                terapkanPeran(null);
                 window.tampilkanModalLogin();
                 loginBtn.classList.remove('loading');
                 loginBtn.disabled = false;
+                if (pesanAksesDitolak) {
+                    loginAlertText.innerText = pesanAksesDitolak;
+                    loginAlert.classList.add('show');
+                    pesanAksesDitolak = '';
+                }
             }
         });
 
@@ -19732,6 +19810,7 @@ window.validateKodePos = async function(kodePosValue, fieldLabel = 'Kode Pos', f
 
                 document.getElementById('previewLogoLogin').src = base64String;
                 document.getElementById('previewLogoLogin').style.display = 'block';
+                window.setFavicon(base64String);
                 
                 const loginLogo = document.querySelector('.login-logo');
                 if (loginLogo) {
@@ -19747,12 +19826,30 @@ window.validateKodePos = async function(kodePosValue, fieldLabel = 'Kode Pos', f
             }
         };
 
+        window.setFavicon = (dataUrl) => {
+            const link = document.getElementById('appFavicon');
+            if (!link) return;
+            if (!dataUrl) { link.href = 'data:,'; return; }
+            const img = new Image();
+            img.onload = () => {
+                const size = 64;
+                const canvas = document.createElement('canvas');
+                canvas.width = canvas.height = size;
+                const ctx = canvas.getContext('2d');
+                const scale = Math.min(size / img.width, size / img.height);
+                const w = img.width * scale, h = img.height * scale;
+                ctx.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
+                link.href = canvas.toDataURL('image/png');
+            };
+            img.src = dataUrl;
+        };
         window.loadLogoLogin = async () => {
             try {
                 const logoDoc = await getDocShimLS("konfigurasi", "logo_login");
                 if (logoDoc.exists()) {
                     const logoData = logoDoc.data();
                     if (logoData.logo) {
+                        window.setFavicon(logoData.logo);
                         const loginLogo = document.querySelector('.login-logo');
                         if (loginLogo) {
                             loginLogo.innerHTML = `<img src="${logoData.logo}" style="width: 100%; height: 100%; object-fit: contain; border-radius: 50%; background: #ffffff; padding: 6px; box-sizing: border-box;">`;
@@ -19785,6 +19882,7 @@ window.validateKodePos = async function(kodePosValue, fieldLabel = 'Kode Pos', f
                 }
                 document.getElementById('previewLogoLogin').style.display = 'none';
                 document.getElementById('previewLogoLogin').src = '';
+                window.setFavicon(null);
                 
                 alert('✅ Logo login berhasil dihapus!');
             } catch (error) {
@@ -30131,5 +30229,34 @@ window.brkPrint = function() {
 </style>
 
 
+<style id="gaya-mode-viewer">
+/* Mode viewer: sembunyikan semua tombol dan kontrol yang menulis ke Firestore.
+   Ini hanya tampilan. Penolakan sebenarnya dilakukan oleh Firestore Rules. */
+body.mode-viewer [onclick*="simpan" i],
+body.mode-viewer [onclick*="saveAllData"],
+body.mode-viewer [onclick*="saveTabSpecificData"],
+body.mode-viewer [onclick*="saveKTS" i],
+body.mode-viewer [onclick*="hapus" i],
+body.mode-viewer [onclick*="deleteRow"],
+body.mode-viewer [onclick*="bulk" i],
+body.mode-viewer [onclick*="tambah" i],
+body.mode-viewer [onclick*="import" i],
+body.mode-viewer [onclick*="upload" i],
+body.mode-viewer [onclick*="removeKTS"],
+body.mode-viewer [onclick*="executePromotion"],
+body.mode-viewer [onclick*="openEditModal"],
+body.mode-viewer [onclick*="brkSetAll"],
+body.mode-viewer [onclick*="validateAndFixAllDates"],
+body.mode-viewer [onclick*=".click()"],
+body.mode-viewer [data-bs-target="#modalTambahData"],
+body.mode-viewer [data-bs-target="#modalPromotion"],
+body.mode-viewer [data-bs-target^="#edit-tab-"],
+body.mode-viewer #formStruktur button[type="submit"],
+body.mode-viewer input[type="file"],
+body.mode-viewer label:has(input[type="file"]),
+body.mode-viewer [title="Hapus watermark"] {
+    display: none !important;
+}
+</style>
 </body>
 </html>
