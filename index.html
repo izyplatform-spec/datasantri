@@ -6478,6 +6478,12 @@ div:has(> #tableVervalPD)::-webkit-scrollbar-thumb:hover {
                         <i class="bi bi-bar-chart-line"></i> Analisis
                     </button>
                 </li>
+                <li class="nav-item">
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-laporan" type="button"
+                            onclick="toggleDashboardView(false); toggleElementsForTab('tab-laporan')">
+                        <i class="bi bi-file-earmark-pdf-fill"></i> Laporan
+                    </button>
+                </li>
             </ul>
 
             <!-- FILTER TOGGLE BUTTON -->
@@ -7074,6 +7080,72 @@ div:has(> #tableVervalPD)::-webkit-scrollbar-thumb:hover {
                 <form id="formStruktur" onsubmit="saveStrukturLembaga(event)">
                     <div class="row g-4">
                         <div class="col-12 border-bottom pb-4">
+                            <h6 class="fw-bold text-dark mb-3"><i class="bi bi-building me-2"></i> IDENTITAS LEMBAGA (KOP & TANDA TANGAN)</h6>
+                            <div class="row g-2">
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold">Nama Lembaga (baris 1)</label>
+                                    <input type="text" id="identNama1" class="form-control form-control-sm" placeholder="DATABASE INDUK SANTRI">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold">Nama Pesantren (baris 2)</label>
+                                    <input type="text" id="identNama2" class="form-control form-control-sm" placeholder="PPS. IBNUL JAUZY">
+                                </div>
+                                <div class="col-md-8">
+                                    <label class="form-label small fw-bold">Alamat Lengkap</label>
+                                    <input type="text" id="identAlamat" class="form-control form-control-sm" placeholder="Jln. ..., Kec. ..., Kab. ...">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label small fw-bold">Kota (untuk tanggal TTD)</label>
+                                    <input type="text" id="identKota" class="form-control form-control-sm" placeholder="Langkat">
+                                </div>
+                            </div>
+                            <small class="text-muted">Kosongkan untuk memakai nilai bawaan.</small>
+                        </div>
+                        <div class="col-12 border-bottom pb-4">
+                            <h6 class="fw-bold text-dark mb-3"><i class="bi bi-pen me-2"></i> UKURAN & POSISI TANDA TANGAN</h6>
+                            <div class="row g-2">
+                                <div class="col-md-3">
+                                    <label class="form-label small fw-bold">Lebar TTD (mm)</label>
+                                    <input type="number" id="cfgTtdLebar" class="form-control form-control-sm" min="10" max="100" step="1" value="45">
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label small fw-bold">Tinggi Gambar TTD (mm)</label>
+                                    <input type="number" id="cfgTtdTinggi" class="form-control form-control-sm" min="8" max="60" step="1" value="22">
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label small fw-bold">Posisi Horizontal</label>
+                                    <select id="cfgTtdPosisi" class="form-select form-select-sm">
+                                        <option value="kiri">Kiri</option>
+                                        <option value="tengah">Tengah</option>
+                                        <option value="kanan" selected>Kanan</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label small fw-bold">Tinggi Blok TTD (mm)</label>
+                                    <input type="number" id="cfgTtdTinggiBlok" class="form-control form-control-sm" min="20" max="120" step="1" value="46">
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label small fw-bold">Geser Horizontal (mm)</label>
+                                    <input type="number" id="cfgTtdGeserX" class="form-control form-control-sm" step="1" value="0">
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label small fw-bold">Geser Vertikal (mm)</label>
+                                    <input type="number" id="cfgTtdGeserY" class="form-control form-control-sm" step="1" value="0">
+                                </div>
+                            </div>
+                            <div class="row g-2 mt-1">
+                                <div class="col-md-3">
+                                    <label class="form-label small fw-bold">Geser Gambar TTD Horizontal (mm)</label>
+                                    <input type="number" id="cfgTtdImgX" class="form-control form-control-sm" step="1" value="0">
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label small fw-bold">Geser Gambar TTD Vertikal (mm)</label>
+                                    <input type="number" id="cfgTtdImgY" class="form-control form-control-sm" step="1" value="0">
+                                </div>
+                            </div>
+                            <small class="text-muted">Geser horizontal: negatif = ke kiri, positif = ke kanan. Geser vertikal: negatif = ke atas, positif = ke bawah.</small>
+                        </div>
+                        <div class="col-12 border-bottom pb-4">
                             <h6 class="fw-bold text-dark mb-3"><i class="bi bi-image me-2"></i> KOP SURAT LEMBAGA</h6>
                             <div class="row align-items-center">
                                 <div class="col-md-6">
@@ -7501,6 +7573,122 @@ div:has(> #tableVervalPD)::-webkit-scrollbar-thumb:hover {
 </div><!-- end tab-struktur-cetak -->
 
                 <!-- ===== TAB ANALISIS (GABUNGAN TREN + MONITORING) ===== -->
+<div class="tab-pane fade" id="tab-laporan" role="tabpanel">
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <h4><i class="bi bi-file-earmark-pdf-fill"></i> Laporan & Cetak PDF</h4>
+            <div class="d-flex align-items-center gap-2">
+                <span class="badge-date">
+                    <i class="bi bi-calendar3 me-1"></i>
+                    <span>Kop surat & TTD kepala sekolah otomatis</span>
+                </span>
+            </div>
+        </div>
+
+        <ul class="nav nav-tabs" id="laporanSubTab" role="tablist" style="border-bottom: none; gap: 4px; padding: 0; margin-bottom: 20px;">
+            <li class="nav-item">
+                <button class="nav-link active" id="lap-berkas" data-bs-toggle="tab" data-bs-target="#lap-berkas-pane" type="button">
+                    <i class="bi bi-folder-check me-1"></i> Berkas Santri
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" id="lap-kelengkapan" data-bs-toggle="tab" data-bs-target="#lap-kelengkapan-pane" type="button">
+                    <i class="bi bi-clipboard-data me-1"></i> Kelengkapan Kolom
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" id="lap-aktif" data-bs-toggle="tab" data-bs-target="#lap-aktif-pane" type="button">
+                    <i class="bi bi-person-check-fill me-1"></i> Data Santri Aktif
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" id="lap-tren-pertumbuhan" data-bs-toggle="tab" data-bs-target="#lap-tren-pertumbuhan-pane" type="button">
+                    <i class="bi bi-graph-up-arrow me-1"></i> Tren Pertumbuhan Santri
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" id="lap-tren-kelulusan" data-bs-toggle="tab" data-bs-target="#lap-tren-kelulusan-pane" type="button">
+                    <i class="bi bi-trophy me-1"></i> Tren Kelulusan
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" id="lap-monitoring" data-bs-toggle="tab" data-bs-target="#lap-monitoring-pane" type="button">
+                    <i class="bi bi-clipboard2-check me-1"></i> Monitoring NIK & NISN
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="laporanSubTabContent">
+        <div class="tab-pane fade show active" id="lap-berkas-pane" role="tabpanel">
+            <div class="card-dashboard-premium card-gradient-white p-4" style="border-radius: 12px; background: var(--bg-card);">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <i class="bi bi-folder-check fs-4 text-danger"></i>
+                    <h5 class="fw-bold mb-0">Berkas Santri</h5>
+                </div>
+                <p class="text-muted mb-3">Ceklis dan rekap kelengkapan berkas (KK, akta, ijazah, SKL, KTP, foto) untuk setiap santri, lengkap dengan jumlah berkas dan status.</p>
+                <p class="small text-muted mb-3"><i class="bi bi-info-circle me-1"></i>Laporan memakai seluruh data, tanpa filter dari tab Analisis.</p>
+                <button class="btn btn-danger" onclick="laporanUnduh('berkas')"><i class="bi bi-file-earmark-pdf"></i> Unduh Laporan PDF</button>
+            </div>
+        </div>
+        <div class="tab-pane fade" id="lap-kelengkapan-pane" role="tabpanel">
+            <div class="card-dashboard-premium card-gradient-white p-4" style="border-radius: 12px; background: var(--bg-card);">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <i class="bi bi-clipboard-data fs-4 text-danger"></i>
+                    <h5 class="fw-bold mb-0">Kelengkapan Kolom</h5>
+                </div>
+                <p class="text-muted mb-3">Persentase data santri yang sudah terisi dan yang masih kosong untuk setiap kolom, dikelompokkan per kategori.</p>
+                <p class="small text-muted mb-3"><i class="bi bi-info-circle me-1"></i>Laporan memakai seluruh data, tanpa filter dari tab Analisis.</p>
+                <button class="btn btn-danger" onclick="laporanUnduh('kelengkapan')"><i class="bi bi-file-earmark-pdf"></i> Unduh Laporan PDF</button>
+            </div>
+        </div>
+        <div class="tab-pane fade" id="lap-aktif-pane" role="tabpanel">
+            <div class="card-dashboard-premium card-gradient-white p-4" style="border-radius: 12px; background: var(--bg-card);">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <i class="bi bi-person-check-fill fs-4 text-danger"></i>
+                    <h5 class="fw-bold mb-0">Data Santri Aktif</h5>
+                </div>
+                <p class="text-muted mb-3">Daftar seluruh santri aktif beserta kode absen, nama, jenjang, kelas berjalan, jenis kelamin, NISN, dan NIK.</p>
+                <p class="small text-muted mb-3"><i class="bi bi-info-circle me-1"></i>Laporan memakai seluruh data, tanpa filter dari tab Analisis.</p>
+                <button class="btn btn-danger" onclick="laporanUnduh('aktif')"><i class="bi bi-file-earmark-pdf"></i> Unduh Laporan PDF</button>
+            </div>
+        </div>
+        <div class="tab-pane fade" id="lap-tren-pertumbuhan-pane" role="tabpanel">
+            <div class="card-dashboard-premium card-gradient-white p-4" style="border-radius: 12px; background: var(--bg-card);">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <i class="bi bi-graph-up-arrow fs-4 text-danger"></i>
+                    <h5 class="fw-bold mb-0">Tren Pertumbuhan Santri</h5>
+                </div>
+                <p class="text-muted mb-3">Jumlah santri per tahun ajaran, per jenjang, dan per kelas serta jenis kelamin.</p>
+                <p class="small text-muted mb-3"><i class="bi bi-info-circle me-1"></i>Laporan memakai seluruh data, tanpa filter dari tab Analisis.</p>
+                <button class="btn btn-danger" onclick="laporanUnduh('tren-pertumbuhan')"><i class="bi bi-file-earmark-pdf"></i> Unduh Laporan PDF</button>
+            </div>
+        </div>
+        <div class="tab-pane fade" id="lap-tren-kelulusan-pane" role="tabpanel">
+            <div class="card-dashboard-premium card-gradient-white p-4" style="border-radius: 12px; background: var(--bg-card);">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <i class="bi bi-trophy fs-4 text-danger"></i>
+                    <h5 class="fw-bold mb-0">Tren Kelulusan</h5>
+                </div>
+                <p class="text-muted mb-3">Jumlah santri lulus per tahun ajaran, per jenjang, dan per jenis kelamin.</p>
+                <p class="small text-muted mb-3"><i class="bi bi-info-circle me-1"></i>Laporan memakai seluruh data, tanpa filter dari tab Analisis.</p>
+                <button class="btn btn-danger" onclick="laporanUnduh('tren-kelulusan')"><i class="bi bi-file-earmark-pdf"></i> Unduh Laporan PDF</button>
+            </div>
+        </div>
+        <div class="tab-pane fade" id="lap-monitoring-pane" role="tabpanel">
+            <div class="card-dashboard-premium card-gradient-white p-4" style="border-radius: 12px; background: var(--bg-card);">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <i class="bi bi-clipboard2-check fs-4 text-danger"></i>
+                    <h5 class="fw-bold mb-0">Monitoring NIK & NISN</h5>
+                </div>
+                <p class="text-muted mb-3">Status kelengkapan NIK dan NISN setiap santri, dengan ringkasan jumlah yang masih kosong.</p>
+                <p class="small text-muted mb-3"><i class="bi bi-info-circle me-1"></i>Laporan memakai seluruh data, tanpa filter dari tab Analisis.</p>
+                <button class="btn btn-danger" onclick="laporanUnduh('monitoring')"><i class="bi bi-file-earmark-pdf"></i> Unduh Laporan PDF</button>
+            </div>
+        </div>
+        </div>
+    </div>
+</div>
+
 <div class="tab-pane fade" id="tab-analisis" role="tabpanel">
     <div class="dashboard-container">
         <!-- HEADER -->
@@ -11600,6 +11788,15 @@ body.sbx-collapsed .sbx-item {
             { label: 'Masalah VervalPD', icon: 'bi-shield-exclamation', sub: 'sub-analisis-vervalpd', badge: 'badge-count-vervalpd', cls: 'b-danger', kw: 'verval dapodik error' },
             { label: 'Kelengkapan Kolom', icon: 'bi-clipboard-data', sub: 'sub-analisis-kelengkapan', badge: 'badge-count-kelengkapan', cls: 'b-warning', kw: 'data kosong isian' },
             { label: 'Berkas Santri', icon: 'bi-folder-check', sub: 'sub-analisis-berkas', badge: 'badge-count-berkas', cls: 'b-danger', kw: 'ceklis checklist kk akta ijazah skl ktp foto rekap dokumen' }
+          ] },
+        { id: 'laporan', label: 'Laporan', icon: 'bi-file-earmark-pdf-fill', main: '#tab-laporan', nav: '#laporanSubTab', kw: 'laporan pdf cetak report rekap kop ttd kepala sekolah',
+          children: [
+            { label: 'Berkas Santri', icon: 'bi-folder-check', sub: 'lap-berkas', kw: 'ceklis checklist berkas kk akta ijazah' },
+            { label: 'Kelengkapan Kolom', icon: 'bi-clipboard-data', sub: 'lap-kelengkapan', kw: 'data kosong isian' },
+            { label: 'Data Santri Aktif', icon: 'bi-person-check-fill', sub: 'lap-aktif', kw: 'murid siswa daftar santri' },
+            { label: 'Tren Pertumbuhan', icon: 'bi-graph-up-arrow', sub: 'lap-tren-pertumbuhan', kw: 'jumlah santri tahun naik' },
+            { label: 'Tren Kelulusan', icon: 'bi-trophy', sub: 'lap-tren-kelulusan', kw: 'lulus alumni tahun' },
+            { label: 'Monitoring NIK & NISN', icon: 'bi-clipboard2-check', sub: 'lap-monitoring', kw: 'identitas nomor induk kependudukan' }
           ] }
     ];
 
@@ -11786,7 +11983,7 @@ body.sbx-collapsed .sbx-item {
     try { if (localStorage.getItem('sbxCollapsed') === '1') body.classList.add('sbx-collapsed'); } catch (e) {}
 
     // sinkron saat tab apa pun berganti
-    ['#myTab', '#dataSubTab', '#strukturCetakSubTab', '#analisisSubTab'].forEach(function (s) {
+    ['#myTab', '#dataSubTab', '#strukturCetakSubTab', '#analisisSubTab', '#laporanSubTab'].forEach(function (s) {
         var el = document.querySelector(s);
         if (el) new MutationObserver(sync).observe(el, { subtree: true, attributes: true, attributeFilter: ['class'] });
     });
@@ -12094,6 +12291,18 @@ window.refreshMonitoringIfActive = function() {
                 namaKepala: document.getElementById('namaKepala').value,
                 jabatanKepala: document.getElementById('jabatanKepala').value,
                 nikKepala: document.getElementById('nikKepala').value,
+                namaLembaga1: document.getElementById('identNama1').value.trim(),
+                namaLembaga2: document.getElementById('identNama2').value.trim(),
+                alamatLembaga: document.getElementById('identAlamat').value.trim(),
+                kotaTtd: document.getElementById('identKota').value.trim(),
+                cfgTtdLebar: Number(document.getElementById('cfgTtdLebar').value) || 45,
+                cfgTtdTinggi: Number(document.getElementById('cfgTtdTinggi').value) || 22,
+                cfgTtdPosisi: document.getElementById('cfgTtdPosisi').value,
+                cfgTtdGeserX: Number(document.getElementById('cfgTtdGeserX').value) || 0,
+                cfgTtdGeserY: Number(document.getElementById('cfgTtdGeserY').value) || 0,
+                cfgTtdImgX: Number(document.getElementById('cfgTtdImgX').value) || 0,
+                cfgTtdImgY: Number(document.getElementById('cfgTtdImgY').value) || 0,
+                cfgTtdTinggiBlok: Number(document.getElementById('cfgTtdTinggiBlok').value) || 46,
                 namaStaff: document.getElementById('namaStaff').value,
                 jabatanStaff: document.getElementById('jabatanStaff').value,
                 nikStaff: document.getElementById('nikStaff').value,
@@ -12355,6 +12564,18 @@ document.addEventListener('DOMContentLoaded', function() {
                     document.getElementById('namaKepala').value = data.namaKepala || '';
                     document.getElementById('jabatanKepala').value = data.jabatanKepala || '';
                     document.getElementById('nikKepala').value = data.nikKepala || '';
+                    document.getElementById('identNama1').value = data.namaLembaga1 || '';
+                    document.getElementById('identNama2').value = data.namaLembaga2 || '';
+                    document.getElementById('identAlamat').value = data.alamatLembaga || '';
+                    document.getElementById('identKota').value = data.kotaTtd || '';
+                    document.getElementById('cfgTtdLebar').value = data.cfgTtdLebar ?? 45;
+                    document.getElementById('cfgTtdTinggi').value = data.cfgTtdTinggi ?? 22;
+                    document.getElementById('cfgTtdPosisi').value = data.cfgTtdPosisi || 'kanan';
+                    document.getElementById('cfgTtdGeserX').value = data.cfgTtdGeserX ?? 0;
+                    document.getElementById('cfgTtdGeserY').value = data.cfgTtdGeserY ?? 0;
+                    document.getElementById('cfgTtdImgX').value = data.cfgTtdImgX ?? 0;
+                    document.getElementById('cfgTtdImgY').value = data.cfgTtdImgY ?? 0;
+                    document.getElementById('cfgTtdTinggiBlok').value = data.cfgTtdTinggiBlok ?? 46;
                     document.getElementById('namaStaff').value = data.namaStaff || '';
                     document.getElementById('jabatanStaff').value = data.jabatanStaff || '';
                     document.getElementById('nikStaff').value = data.nikStaff || '';
@@ -12380,6 +12601,18 @@ document.addEventListener('DOMContentLoaded', function() {
                 namaKepala: document.getElementById('namaKepala').value,
                 jabatanKepala: document.getElementById('jabatanKepala').value,
                 nikKepala: document.getElementById('nikKepala').value,
+                namaLembaga1: document.getElementById('identNama1').value.trim(),
+                namaLembaga2: document.getElementById('identNama2').value.trim(),
+                alamatLembaga: document.getElementById('identAlamat').value.trim(),
+                kotaTtd: document.getElementById('identKota').value.trim(),
+                cfgTtdLebar: Number(document.getElementById('cfgTtdLebar').value) || 45,
+                cfgTtdTinggi: Number(document.getElementById('cfgTtdTinggi').value) || 22,
+                cfgTtdPosisi: document.getElementById('cfgTtdPosisi').value,
+                cfgTtdGeserX: Number(document.getElementById('cfgTtdGeserX').value) || 0,
+                cfgTtdGeserY: Number(document.getElementById('cfgTtdGeserY').value) || 0,
+                cfgTtdImgX: Number(document.getElementById('cfgTtdImgX').value) || 0,
+                cfgTtdImgY: Number(document.getElementById('cfgTtdImgY').value) || 0,
+                cfgTtdTinggiBlok: Number(document.getElementById('cfgTtdTinggiBlok').value) || 46,
                 namaStaff: document.getElementById('namaStaff').value,
                 jabatanStaff: document.getElementById('jabatanStaff').value,
                 nikStaff: document.getElementById('nikStaff').value,
@@ -12390,6 +12623,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
             try {
                 await setKonfDoc("struktur_lembaga", "konfigurasi", data);
+                dataStrukturGlobal = { ...dataStrukturGlobal, ...data };
                 alert("Data struktur berhasil disimpan!");
                 if (typeof dataStrukturGlobal !== 'undefined') {
                     dataStrukturGlobal = { ...dataStrukturGlobal, ...data };
@@ -12493,7 +12727,8 @@ const hideTabs = [
     'tab-cetak-kts',
     'tab-tren',
     'tab-monitoring',
-    'tab-analisis'
+    'tab-analisis',
+'tab-laporan'
 ];
 if (hideTabs.includes(activeTab)) {
     document.body.classList.add('hide-elements');
@@ -20338,6 +20573,7 @@ window.handleBulkPhotoUpload = async (input) => {
 
             const { jsPDF } = window.jspdf;
             const doc = new jsPDF('p', 'mm', 'a4');
+            const ID = identitasLembaga();
 
             const PAGE_WIDTH = doc.internal.pageSize.width;
             const TEXT_X = 25;
@@ -20357,12 +20593,12 @@ window.handleBulkPhotoUpload = async (input) => {
                 }
                 doc.setFont("times", "bold");
                 doc.setFontSize(14);
-                doc.text("DATABASE INDUK SANTRI", PAGE_WIDTH / 2, 17, { align: "center" });
+                doc.text(ID.nama1, PAGE_WIDTH / 2, 17, { align: "center" });
                 doc.setFontSize(16);
-                doc.text("PPS. IBNUL JAUZY", PAGE_WIDTH / 2, 23, { align: "center" });
+                doc.text(ID.nama2, PAGE_WIDTH / 2, 23, { align: "center" });
                 doc.setFont("times", "normal");
                 doc.setFontSize(10);
-                doc.text("Jln. Sudama, Dusun VII, Desa Perdamaian, Kec. Binjai, Kab. Langkat, Sumatera Utara", PAGE_WIDTH / 2, 29, { align: "center" });
+                doc.text(ID.alamat, PAGE_WIDTH / 2, 29, { align: "center" });
                 doc.setLineWidth(0.8);
                 doc.line(TEXT_X, 34, TEXT_X + TEXT_WIDTH, 34);
                 doc.setLineWidth(0.2);
@@ -20542,64 +20778,9 @@ window.handleBulkPhotoUpload = async (input) => {
             const tanggalCetak = today.toLocaleDateString('id-ID', options);
             
             const ttdWidth = 65;
-            const ttdX = TEXT_X + TEXT_WIDTH - ttdWidth - 10;
-            const ttdImageOffset = 15;
-            const ttdImageX = ttdX - ttdImageOffset;
+            const ttdX = lpXBlokTtd(TEXT_X, TEXT_X + TEXT_WIDTH - 10, ttdWidth, ttdConfig().posisi);
             const ttdY = Math.max(currentY + 10, 195);
-
-            doc.setFont("times", "normal");
-            doc.setFontSize(10);
-            doc.text(`Langkat, ${tanggalCetak}`, ttdX + ttdWidth/2, ttdY, { align: "center" });
-            doc.text(kepalaJabatan, ttdX + ttdWidth/2, ttdY + 6, { align: "center" });
-
-            if (ttdKepalaBase64 && ttdKepalaBase64.startsWith('data:image')) {
-                try {
-                    const img = new Image();
-                    img.src = ttdKepalaBase64;
-                    await new Promise((resolve) => {
-                        img.onload = resolve;
-                        img.onerror = resolve;
-                    });
-                    
-                    let ttdImgWidth = 80;
-                    let ttdImgHeight = 45;
-                    
-                    if (img.width && img.height && img.width > 0 && img.height > 0) {
-                        const ratio = img.width / img.height;
-                        if (ratio > 1.5) {
-                            ttdImgWidth = 80;
-                            ttdImgHeight = 80 / ratio;
-                        } else if (ratio > 1) {
-                            ttdImgWidth = 75;
-                            ttdImgHeight = 75 / ratio;
-                        } else if (ratio < 0.7) {
-                            ttdImgHeight = 45;
-                            ttdImgWidth = 45 * ratio;
-                        } else {
-                            ttdImgWidth = 70;
-                            ttdImgHeight = 70 / ratio;
-                        }
-                    }
-                    
-                    ttdImgWidth = Math.min(ttdImgWidth, 85);
-                    ttdImgHeight = Math.min(ttdImgHeight, 48);
-                    
-                    const ttdXPos = ttdImageX + (ttdWidth - ttdImgWidth) / 2;
-                    const ttdYPos = ttdY + 6 + (14 - ttdImgHeight / 2);
-                    doc.addImage(ttdKepalaBase64, 'PNG', ttdXPos, ttdYPos, ttdImgWidth, ttdImgHeight);
-                } catch (e) {
-                    console.error('Error adding TTD:', e);
-                }
-            }
-
-            doc.setFont("times", "bold");
-            doc.setFontSize(10);
-            doc.text(kepalaNama, ttdX + ttdWidth/2, ttdY + 36, { align: "center" });
-            doc.setLineWidth(0.3);
-            doc.line(ttdX, ttdY + 37.5, ttdX + ttdWidth, ttdY + 37.5);
-            doc.setFont("times", "normal");
-            doc.setFontSize(9);
-            doc.text("NIK. " + kepalaNik, ttdX + ttdWidth/2, ttdY + 43, { align: "center" });
+            await lpTandaTangan(doc, ttdX, ttdY, ttdWidth);
 
             doc.setFont("times", "normal");
             doc.setFontSize(8);
@@ -21212,7 +21393,8 @@ window.toggleElementsForTab = (tabId) => {
         'tab-tren',
         'tab-tren-kelulusan',
         'tab-monitoring',
-        'tab-analisis'
+        'tab-analisis',
+    'tab-laporan'
     ];
     
     if (hideTabs.includes(tabId)) {
@@ -30148,6 +30330,521 @@ window.brkPrint = function() {
     const w = window.open('', '_blank');
     if (!w) { showToast({ title: 'Diblokir', message: 'Izinkan pop-up untuk mencetak', type: 'warning' }); return; }
     w.document.write(html); w.document.close();
+};
+
+// =====================================================================
+// ===== LAPORAN PDF: kop surat, tabel, dan TTD kepala di kanan bawah =====
+// =====================================================================
+const LP_MARGIN = 14;
+
+function lpFormat(src) {
+    return /^data:image\/jpe?g/i.test(src || '') ? 'JPEG' : 'PNG';
+}
+function lpLoadImage(src) {
+    return new Promise((resolve) => {
+        if (!src || !src.startsWith('data:image')) return resolve(null);
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+    });
+}
+function lpTanggal() {
+    return new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+function lpTglFile() {
+    return new Date().toISOString().slice(0, 10);
+}
+function lpToastKosong(pesan) {
+    if (typeof showToast === 'function') {
+        showToast({ title: 'Tidak Ada Data', message: pesan, type: 'warning', duration: 3000, icon: 'bi-info-circle-fill' });
+    }
+}
+
+// Identitas lembaga untuk kop & tanda tangan (diisi di Struktur & TTD, ada nilai bawaan)
+const LP_IDENTITAS_BAWAAN = {
+    nama1: 'DATABASE INDUK SANTRI',
+    nama2: 'PPS. IBNUL JAUZY',
+    alamat: 'Jln. Sudama, Dusun VII, Desa Perdamaian, Kec. Binjai, Kab. Langkat, Sumatera Utara',
+    kota: 'Langkat'
+};
+function identitasLembaga() {
+    const S = dataStrukturGlobal || {};
+    return {
+        nama1: S.namaLembaga1 || LP_IDENTITAS_BAWAAN.nama1,
+        nama2: S.namaLembaga2 || LP_IDENTITAS_BAWAAN.nama2,
+        alamat: S.alamatLembaga || LP_IDENTITAS_BAWAAN.alamat,
+        kota: S.kotaTtd || LP_IDENTITAS_BAWAAN.kota
+    };
+}
+
+// Logo kop (dari menu Struktur & TTD) -> dipakai di kiri atas semua laporan
+async function lpSiapkanLogo() {
+    const logoEl = document.getElementById('logoPreview');
+    const src = logoEl ? logoEl.src : '';
+    const img = await lpLoadImage(src);
+    if (!img || !img.width || !img.height) return null;
+    return { src, ratio: img.width / img.height };
+}
+
+// Logo digambar di dalam kotak persegi (menjaga proporsi)
+function lpBoxLogo(doc, logo, x, y, box) {
+    let w = box, h = box / logo.ratio;
+    if (h > box) { h = box; w = box * logo.ratio; }
+    doc.addImage(logo.src, lpFormat(logo.src), x + (box - w) / 2, y + (box - h) / 2, w, h);
+}
+
+async function lpGambarKop(doc, W, logo) {
+    const M = LP_MARGIN;
+    const ID = identitasLembaga();
+    const BOX = 22;
+    let teksX = M;
+    if (logo) {
+        lpBoxLogo(doc, logo, M, 8, BOX);
+        teksX = M + BOX + 6;
+    }
+    const lebarTeks = W - M - teksX;
+
+    doc.setTextColor(0);
+    doc.setFont('times', 'bold');
+    doc.setFontSize(14);
+    doc.text(ID.nama1, teksX, 14);
+    doc.setFontSize(16);
+    doc.text(ID.nama2, teksX, 21);
+    doc.setFont('times', 'normal');
+    doc.setFontSize(9);
+    const alamat = doc.splitTextToSize(ID.alamat, lebarTeks);
+    alamat.forEach((baris, i) => doc.text(baris, teksX, 26 + i * 4));
+
+    const yGaris = Math.max(logo ? 8 + BOX + 3 : 0, 26 + (alamat.length - 1) * 4 + 4);
+    doc.setLineWidth(0.8);
+    doc.line(M, yGaris, W - M, yGaris);
+    doc.setLineWidth(0.2);
+    doc.line(M, yGaris + 1.5, W - M, yGaris + 1.5);
+    return yGaris + 7;
+}
+
+// ----- Pengaturan TTD dari menu Struktur & TTD -----
+// Tinggi blok tanda tangan dibuat tetap (mm), tidak berubah walaupun ukuran gambar TTD diubah
+const LP_TTD_TINGGI_BLOK = 46;
+
+function lpNum(v, bawaan) {
+    if (v === undefined || v === null || v === '') return bawaan;
+    const n = Number(v);
+    return Number.isFinite(n) ? n : bawaan;
+}
+function ttdConfig() {
+    const S = dataStrukturGlobal || {};
+    return {
+        lebar: lpNum(S.cfgTtdLebar, 45),
+        tinggi: lpNum(S.cfgTtdTinggi, 22),
+        posisi: ['kiri', 'tengah', 'kanan'].includes(S.cfgTtdPosisi) ? S.cfgTtdPosisi : 'kanan',
+        geserX: lpNum(S.cfgTtdGeserX, 0),
+        geserY: lpNum(S.cfgTtdGeserY, 0),
+        imgX: lpNum(S.cfgTtdImgX, 0),
+        imgY: lpNum(S.cfgTtdImgY, 0),
+        tinggiBlok: Math.max(20, lpNum(S.cfgTtdTinggiBlok, LP_TTD_TINGGI_BLOK))
+    };
+}
+function ttdTinggiBlok() {
+    return ttdConfig().tinggiBlok;
+}
+// posisi x blok TTD di antara batas kiri dan kanan area cetak
+function lpXBlokTtd(kiriM, kananM, w, posisi) {
+    if (posisi === 'kiri') return kiriM;
+    if (posisi === 'tengah') return (kiriM + kananM - w) / 2;
+    return kananM - w;
+}
+
+// Blok tanda tangan kepala sekolah. Tata letak teks tetap:
+// kota (y), jabatan (y+5), nama (y+37), garis (y+38.5), NIK (y+43).
+// Gambar TTD digambar paling akhir, jadi boleh menimpa jabatan/nama/garis bila dibuat lebih besar.
+async function lpTandaTangan(doc, x, y, w) {
+    const S = dataStrukturGlobal || {};
+    const ID = identitasLembaga();
+    const cfg = ttdConfig();
+    x += cfg.geserX;
+    y += cfg.geserY;
+
+    const nama = S.namaKepala || 'Kepala Lembaga';
+    const jabatan = S.jabatanKepala || 'Kepala PPS. Ibnul Jauzy';
+    const cx = x + w / 2;
+    // nama & garis mengikuti tinggi blok; NIK 6 mm di bawah nama
+    const yNama = y + cfg.tinggiBlok - 9;
+
+    doc.setFont('times', 'normal');
+    doc.setFontSize(10);
+    doc.setTextColor(0);
+    doc.text(`${ID.kota}, ${lpTanggal()}`, cx, y, { align: 'center' });
+    doc.text(jabatan, cx, y + 5, { align: 'center' });
+
+    doc.setFont('times', 'bold');
+    doc.setFontSize(10);
+    doc.text(nama, cx, yNama, { align: 'center' });
+    doc.setLineWidth(0.3);
+    doc.line(x, yNama + 1.5, x + w, yNama + 1.5);
+    if (S.nikKepala) {
+        doc.setFont('times', 'normal');
+        doc.setFontSize(9);
+        doc.text('NIK. ' + S.nikKepala, cx, yNama + 6, { align: 'center' });
+    }
+
+    const img = await lpLoadImage(S.ttdKepala);
+    if (img && img.width && img.height) {
+        // kotak gambar: lebar & tinggi dari pengaturan, dimulai tepat di bawah baris jabatan
+        const boxY = y + 7 + cfg.imgY;
+        const ratio = img.width / img.height;
+        let iw = cfg.lebar, ih = iw / ratio;
+        if (ih > cfg.tinggi) { ih = cfg.tinggi; iw = ih * ratio; }
+        const xImg = cx - iw / 2 + cfg.imgX;
+        const yImg = boxY + (cfg.tinggi - ih) / 2;
+        doc.addImage(S.ttdKepala, lpFormat(S.ttdKepala), xImg, yImg, iw, ih);
+    } else {
+        // belum ada TTD: kotak putus-putus sebagai pengingat (ukuran tetap)
+        doc.setDrawColor(160);
+        doc.setLineDashPattern([1.2, 1.2], 0);
+        doc.rect(cx - 22, y + 8, 44, 22);
+        doc.setLineDashPattern([], 0);
+        doc.setDrawColor(0);
+        doc.setFont('helvetica', 'italic');
+        doc.setFontSize(7);
+        doc.setTextColor(140);
+        doc.text('TTD belum diunggah', cx, y + 19, { align: 'center' });
+        doc.setTextColor(0);
+    }
+}
+
+// Kerangka laporan umum: kop -> judul -> ringkasan -> tabel -> TTD -> footer halaman
+async function lpBuatLaporan(opt) {
+    if (!window.jspdf || !window.jspdf.jsPDF) {
+        alert('Library PDF belum termuat. Coba muat ulang halaman.');
+        return;
+    }
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF(opt.orientasi || 'l', 'mm', 'a4');
+    if (typeof doc.autoTable !== 'function') {
+        alert('Plugin tabel PDF belum termuat. Coba muat ulang halaman.');
+        return;
+    }
+    const W = doc.internal.pageSize.getWidth();
+    const H = doc.internal.pageSize.getHeight();
+    const M = LP_MARGIN;
+    const loader = document.getElementById('loader');
+    if (loader) loader.style.display = 'flex';
+
+    try {
+        const S = dataStrukturGlobal || {};
+        const kurang = [];
+        if (!S.ttdKepala) kurang.push('TTD kepala');
+        if (!S.namaKepala) kurang.push('nama kepala');
+        if (kurang.length && typeof showToast === 'function') {
+            showToast({ title: 'Perhatian', message: kurang.join(' dan ') + ' belum diisi di menu Struktur & TTD. PDF tetap dibuat.', type: 'warning', duration: 5000, icon: 'bi-exclamation-triangle-fill' });
+        }
+        const logo = await lpSiapkanLogo();
+        let y = await lpGambarKop(doc, W, logo);
+
+        doc.setFont('times', 'bold');
+        doc.setFontSize(12);
+        doc.setTextColor(0);
+        doc.text(opt.judul.toUpperCase(), W / 2, y + 6, { align: 'center' });
+        doc.setFont('times', 'normal');
+        doc.setFontSize(9);
+        doc.setTextColor(80);
+        doc.text(opt.subjudul || '', W / 2, y + 11, { align: 'center' });
+        doc.setTextColor(0);
+        y += 15;
+
+        if (opt.ringkasan && opt.ringkasan.length) {
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(8.5);
+            doc.text(opt.ringkasan.map(r => `${r.label}: ${r.nilai}`).join('     |     '), M, y + 3);
+            y += 7;
+        }
+
+        // kolom teks (nama, dst.) rata kiri, sisanya rata tengah
+        const kolomKiri = opt.kolomKiri || [1];
+        const columnStyles = {};
+        opt.headers.forEach((_, i) => {
+            columnStyles[i] = Object.assign(
+                { halign: kolomKiri.includes(i) ? 'left' : 'center' },
+                (opt.columnStyles && opt.columnStyles[i]) || {}
+            );
+        });
+
+        doc.autoTable({
+            head: [opt.headers],
+            body: opt.body,
+            startY: y,
+            margin: { left: M, right: M, top: 22, bottom: 16 },
+            theme: 'grid',
+            styles: {
+                font: 'helvetica',
+                fontSize: opt.fontSize || 7.5,
+                cellPadding: 1.6,
+                lineColor: [170, 170, 170],
+                lineWidth: 0.1,
+                valign: 'middle',
+                overflow: 'linebreak',
+                textColor: [30, 30, 30]
+            },
+            headStyles: { fillColor: [44, 62, 80], textColor: 255, halign: 'center', fontStyle: 'bold' },
+            alternateRowStyles: { fillColor: [245, 247, 250] },
+            columnStyles,
+            didDrawPage: (data) => {
+                if (data.pageNumber > 1) {
+                    let teksX = M;
+                    if (logo) {
+                        lpBoxLogo(doc, logo, M, 5, 11);
+                        teksX = M + 14;
+                    }
+                    doc.setFont('times', 'bold');
+                    doc.setFontSize(9);
+                    doc.setTextColor(60);
+                    doc.text(opt.judul, teksX, 11);
+                    doc.setDrawColor(180);
+                    doc.setLineWidth(0.2);
+                    doc.line(M, 17.5, W - M, 17.5);
+                    doc.setTextColor(0);
+                    doc.setDrawColor(0);
+                }
+            }
+        });
+
+        // TTD kepala sekolah di kanan bawah, dengan jarak atas dan bawah yang seimbang
+        const TTD_W = 75;
+        const batasBawah = H - 16;                       // batas konten, di atas footer
+        const yTabelSelesai = doc.lastAutoTable.finalY;
+        let yTtd;
+        const sisa = batasBawah - yTabelSelesai - ttdTinggiBlok() - Math.max(0, ttdConfig().geserY);
+        if (sisa >= 20) {
+            // sisa ruang dibagi dua: sama di atas blok dan di bawah blok
+            yTtd = yTabelSelesai + sisa / 2;
+        } else {
+            // tidak cukup di halaman ini: blok pindah ke halaman baru, mulai dari atas
+            doc.addPage();
+            yTtd = 30;
+        }
+        await lpTandaTangan(doc, lpXBlokTtd(M, W - M, TTD_W, ttdConfig().posisi), yTtd, TTD_W);
+
+        // footer: tanggal cetak & nomor halaman
+        const total = doc.getNumberOfPages();
+        for (let i = 1; i <= total; i++) {
+            doc.setPage(i);
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(7.5);
+            doc.setTextColor(120);
+            doc.text('Dicetak: ' + lpTanggal(), M, H - 7);
+            doc.text(`Halaman ${i} dari ${total}`, W - M, H - 7, { align: 'right' });
+        }
+
+        doc.save(`${opt.namaFile}.pdf`);
+    } catch (err) {
+        console.error('Gagal membuat laporan PDF:', err);
+        alert('❌ Gagal membuat laporan PDF: ' + err.message);
+    } finally {
+        if (loader) loader.style.display = 'none';
+    }
+}
+
+// ---- 1. Laporan Berkas Santri ----
+window.brkExportPdf = function(opts = {}) {
+    const brkTampil = opts.semua ? brkData : brkFiltered;
+    if (!brkTampil.length) return lpToastKosong('Tidak ada data berkas untuk dicetak.');
+    const K = BRK_LIST.length;
+    const kls = opts.semua ? '' : (document.getElementById('brkFilterKelas')?.value || '');
+    const lengkap = brkTampil.filter(s => brkIsLengkap(s)).length;
+    lpBuatLaporan({
+        judul: 'Laporan Ceklis & Rekap Berkas Santri',
+        subjudul: (kls ? `Kelas: ${kls}  ·  ` : '') + `${brkTampil.length} santri`,
+        orientasi: 'l',
+        headers: ['No', 'Nama Santri', 'Kelas', ...BRK_LIST.map(b => b.short || b.label), 'Jumlah', 'Status'],
+        body: brkTampil.map((s, i) => [
+            i + 1,
+            s.nama || '-',
+            brkKelasLabel(s),
+            ...BRK_LIST.map(b => (s.berkas && s.berkas[b.key] === true) ? 'Ada' : '-'),
+            `${brkCount(s)}/${K}`,
+            brkIsLengkap(s) ? 'Lengkap' : 'Belum Lengkap'
+        ]),
+        ringkasan: [
+            { label: 'Jumlah santri', nilai: brkTampil.length },
+            { label: 'Berkas lengkap', nilai: lengkap },
+            { label: 'Belum lengkap', nilai: brkTampil.length - lengkap }
+        ],
+        fontSize: 7,
+        namaFile: `Laporan_Berkas_Santri_${lpTglFile()}`
+    });
+};
+
+// ---- 2. Laporan Kelengkapan Kolom ----
+window.kelengkapanExportPdf = async function() {
+    await loadKelengkapanKolom();   // selalu muat ulang agar angka tidak tertinggal
+    if (!kelengkapanStatsCache.length) return lpToastKosong('Tidak ada data kelengkapan untuk dicetak.');
+
+    const kategoriOf = (field) => {
+        if (typeof KELENGKAPAN_TAB_CONFIG === 'undefined') return '-';
+        for (const key of Object.keys(KELENGKAPAN_TAB_CONFIG)) {
+            if (KELENGKAPAN_TAB_CONFIG[key].fields.includes(field)) return KELENGKAPAN_TAB_CONFIG[key].label;
+        }
+        return 'Lainnya';
+    };
+    const pctOf = (s) => s.total ? Math.round(s.terisi / s.total * 100) : 0;
+    const rata = Math.round(kelengkapanStatsCache.reduce((a, s) => a + pctOf(s), 0) / kelengkapanStatsCache.length);
+
+    lpBuatLaporan({
+        judul: 'Laporan Kelengkapan Kolom Data Santri',
+        subjudul: `${kelengkapanDataCache.length} santri · ${kelengkapanStatsCache.length} kolom dicek`,
+        orientasi: 'l',
+        headers: ['No', 'Kategori', 'Nama Kolom', 'Terisi', 'Kosong', 'Total', 'Persentase'],
+        body: kelengkapanStatsCache.map((s, i) => [
+            i + 1, kategoriOf(s.field), s.label, s.terisi, s.kosong, s.total, pctOf(s) + '%'
+        ]),
+        ringkasan: [{ label: 'Rata-rata kelengkapan', nilai: rata + '%' }],
+        kolomKiri: [1, 2],
+        namaFile: `Laporan_Kelengkapan_Kolom_${lpTglFile()}`
+    });
+};
+
+// ---- 3. Laporan Data Santri Aktif ----
+window.santriAktifExportPdf = async function() {
+    const snap = await getSnapCached('data_santri');
+    const list = snap.docs
+        .map(d => d.data())
+        .sort((a, b) => String(a.kls_now || '').localeCompare(String(b.kls_now || ''), 'id')
+                     || String(a.nama || '').localeCompare(String(b.nama || ''), 'id'));
+    if (!list.length) return lpToastKosong('Belum ada data santri aktif.');
+
+    const v = (x) => (x === undefined || x === null || String(x).trim() === '') ? '-' : String(x);
+    lpBuatLaporan({
+        judul: 'Laporan Data Santri Aktif',
+        subjudul: `Total ${list.length} santri aktif`,
+        orientasi: 'l',
+        headers: ['No', 'Kode Absen', 'Nama Lengkap', 'Jenjang', 'Kelas Berjalan', 'Jenis Kelamin', 'NISN', 'NIK'],
+        body: list.map((s, i) => [i + 1, v(s.kode_absen), v(s.nama), v(s.jenjang), v(s.kls_now), v(s.jk), v(s.nisn), v(s.nik)]),
+        kolomKiri: [2],
+        namaFile: `Laporan_Santri_Aktif_${lpTglFile()}`
+    });
+};
+
+// ---- 4a. Laporan Analisis: Tren Pertumbuhan ----
+window.trenPertumbuhanExportPdf = function(opts = {}) {
+    const pakaiFilter = !opts.semua && trenFilterActive;
+    const data = pakaiFilter ? trenDataFiltered : trenData;
+    if (!data || !data.length) return lpToastKosong('Belum ada data tren pertumbuhan.');
+    const tahunNum = (t) => parseInt(String(t.tahun || '0').split('/')[0]) || 0;
+    const sorted = [...data].sort((a, b) => tahunNum(b) - tahunNum(a));
+    const n = (x) => x || 0;
+
+    lpBuatLaporan({
+        judul: 'Laporan Tren Pertumbuhan Santri',
+        subjudul: pakaiFilter ? 'Sesuai filter tahun ajaran' : 'Seluruh tahun ajaran',
+        orientasi: 'l',
+        headers: ['Tahun Ajaran', 'Putra', 'Putri', 'SMP', 'SMA',
+                  'Kls 7 Pa', 'Kls 7 Pi', 'Kls 8 Pa', 'Kls 8 Pi', 'Kls 9 Pa', 'Kls 9 Pi',
+                  'Kls 10 Pa', 'Kls 10 Pi', 'Kls 11 Pa', 'Kls 11 Pi', 'Kls 12 Pa', 'Kls 12 Pi', 'Total'],
+        body: sorted.map(r => [
+            r.tahun || '-', n(r.putra), n(r.putri), n(r.smp), n(r.sma),
+            n(r.kls7pa), n(r.kls7pi), n(r.kls8pa), n(r.kls8pi), n(r.kls9pa), n(r.kls9pi),
+            n(r.kls10pa), n(r.kls10pi), n(r.kls11pa), n(r.kls11pi), n(r.kls12pa), n(r.kls12pi),
+            n(r.putra) + n(r.putri)
+        ]),
+        ringkasan: [{ label: 'Jumlah tahun ajaran', nilai: sorted.length }],
+        fontSize: 7,
+        kolomKiri: [0],
+        namaFile: `Laporan_Tren_Pertumbuhan_${lpTglFile()}`
+    });
+};
+
+// ---- 4b. Laporan Analisis: Tren Kelulusan ----
+window.trenKelulusanExportPdf = function(opts = {}) {
+    const pakaiFilter = !opts.semua && kelFilterActive;
+    const data = pakaiFilter ? kelDataFiltered : kelData;
+    if (!data || !data.length) return lpToastKosong('Belum ada data tren kelulusan.');
+    const n = (x) => x || 0;
+
+    lpBuatLaporan({
+        judul: 'Laporan Tren Kelulusan Santri',
+        subjudul: pakaiFilter ? 'Sesuai filter tahun ajaran' : 'Seluruh tahun ajaran',
+        orientasi: 'l',
+        headers: ['Tahun Ajaran', 'Lulus Putra', 'Lulus Putri', 'Lulus SMP', 'Lulus SMA',
+                  'SMP Putra', 'SMP Putri', 'SMA Putra', 'SMA Putri', 'Total'],
+        body: data.map(r => [
+            r.tahun || '-', n(r.putra), n(r.putri), n(r.smp), n(r.sma),
+            n(r.smpPa), n(r.smpPi), n(r.smaPa), n(r.smaPi),
+            n(r.putra) + n(r.putri)
+        ]),
+        ringkasan: [{ label: 'Jumlah tahun ajaran', nilai: data.length }],
+        kolomKiri: [0],
+        namaFile: `Laporan_Tren_Kelulusan_${lpTglFile()}`
+    });
+};
+
+// ---- 4c. Laporan Analisis: Monitoring NIK & NISN (ikut filter yang sedang aktif) ----
+window.monitoringExportPdf = function(opts = {}) {
+    const filterKelas = opts.semua ? '' : (document.getElementById('monFilterKelas')?.value || '');
+    const filterJenjang = opts.semua ? '' : (document.getElementById('monFilterJenjang')?.value || '');
+    const filterStatus = opts.semua ? 'all' : (document.getElementById('monFilterStatus')?.value || 'all');
+    const searchNama = opts.semua ? '' : (document.getElementById('monSearchNama')?.value || '').toLowerCase().trim();
+
+    let list = [...monitoringDataCache];
+    if (filterKelas) list = list.filter(d => d.kelas === filterKelas);
+    if (filterJenjang) list = list.filter(d => d.jenjang === filterJenjang);
+    if (filterStatus !== 'all') {
+        if (filterStatus === 'nik_kosong') list = list.filter(d => !d.hasNik);
+        else if (filterStatus === 'nisn_kosong') list = list.filter(d => !d.hasNisn);
+        else list = list.filter(d => d.status === filterStatus);
+    }
+    if (searchNama) list = list.filter(d => (d.nama || '').toLowerCase().includes(searchNama));
+    if (!list.length) return lpToastKosong('Tidak ada data monitoring untuk dicetak.');
+
+    list.sort((a, b) => String(a.nama || '').localeCompare(String(b.nama || ''), 'id'));
+    const statusLabel = { lengkap: 'Lengkap', sebagian: 'Sebagian', kosong: 'Kosong' };
+    const nikKosong = list.filter(d => !d.hasNik).length;
+    const nisnKosong = list.filter(d => !d.hasNisn).length;
+    const subjudul = [
+        filterKelas && `Kelas: ${filterKelas}`,
+        filterJenjang && `Jenjang: ${filterJenjang}`,
+        searchNama && `Pencarian: "${searchNama}"`
+    ].filter(Boolean).join('  ·  ') || 'Seluruh santri';
+
+    lpBuatLaporan({
+        judul: 'Laporan Monitoring NIK & NISN',
+        subjudul,
+        orientasi: 'p',
+        headers: ['No', 'Nama Santri', 'Kelas', 'Jenjang', 'NIK', 'NISN', 'Status'],
+        body: list.map((d, i) => [
+            i + 1, d.nama || '-', d.kelas || '-', d.jenjang || '-',
+            d.hasNik ? 'Ada' : 'Kosong', d.hasNisn ? 'Ada' : 'Kosong',
+            statusLabel[d.status] || d.status || '-'
+        ]),
+        ringkasan: [
+            { label: 'Jumlah santri', nilai: list.length },
+            { label: 'NIK kosong', nilai: nikKosong },
+            { label: 'NISN kosong', nilai: nisnKosong }
+        ],
+        kolomKiri: [1],
+        namaFile: `Laporan_Monitoring_NIK_NISN_${lpTglFile()}`
+    });
+};
+
+
+// ===== MENU LAPORAN: muat data lalu unduh PDF (selalu seluruh data) =====
+window.laporanUnduh = async function(jenis) {
+    const aksi = {
+        'berkas': async () => { await loadBerkasSantri(); return brkExportPdf({ semua: true }); },
+        'kelengkapan': async () => kelengkapanExportPdf(),
+        'aktif': async () => santriAktifExportPdf(),
+        'tren-pertumbuhan': async () => { await loadTrenTahunan(); return trenPertumbuhanExportPdf({ semua: true }); },
+        'tren-kelulusan': async () => { await loadTrenKelulusan(); return trenKelulusanExportPdf({ semua: true }); },
+        'monitoring': async () => { await loadMonitoringIdentitas(); return monitoringExportPdf({ semua: true }); }
+    };
+    if (!aksi[jenis]) return;
+    try {
+        await aksi[jenis]();
+    } catch (err) {
+        console.error('Gagal menyiapkan laporan:', err);
+        alert('❌ Gagal menyiapkan laporan: ' + err.message);
+    }
 };
 
     </script>
